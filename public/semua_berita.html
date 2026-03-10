@@ -1,0 +1,862 @@
+<!doctype html>
+<html lang="id">
+<head>
+<style id="body-hidden">body{opacity:0!important;transition:none!important}</style>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Berita & Informasi — Desa Lambai</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Nunito:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+  <style>
+    /* ─────────────────────────────────────────
+       PORTAL BERITA — semua_berita.css
+    ───────────────────────────────────────── */
+    :root {
+      --portal-accent: #5A9E6A;
+      --portal-gold:   #E0A848;
+      --portal-teal:   #1A8898;
+    }
+
+    /* fade-in helper */
+    .pb-fi { opacity:0; transform:translateY(18px); transition:opacity .5s cubic-bezier(.22,1,.36,1), transform .5s cubic-bezier(.22,1,.36,1); }
+    .pb-fi.in { opacity:1; transform:none; }
+
+    /* ══ TOP-TICKER ══ */
+    .pb-ticker {
+      background:rgba(90,158,106,.08); border-bottom:1px solid rgba(90,158,106,.18);
+      display:flex; align-items:center; overflow:hidden; height:34px;
+      margin-top: 70px;
+    }
+    .pb-ticker-lbl { flex-shrink:0; background:var(--portal-accent); color:#fff; font-family:var(--font-display); font-size:10px; font-weight:800; letter-spacing:1.5px; text-transform:uppercase; padding:0 14px; height:100%; display:flex; align-items:center; }
+    .pb-ticker-track { flex:1; overflow:hidden; position:relative; }
+    .pb-ticker-inner { display:flex; gap:48px; white-space:nowrap; font-family:var(--font-display); font-size:11px; font-weight:600; color:var(--text-secondary); animation:tickerScroll 28s linear infinite; }
+    @keyframes tickerScroll { from{transform:translateX(100%)} to{transform:translateX(-100%)} }
+
+    /* ══ HERO / MASTHEAD ══ */
+    .pb-masthead { padding:80px 0 40px; position:relative; overflow:hidden; }
+    .pb-masthead-bg {
+      position:absolute; inset:0;
+      background:
+        radial-gradient(ellipse 55% 55% at 0% 40%, rgba(90,158,106,.1) 0%, transparent 55%),
+        radial-gradient(ellipse 40% 40% at 100% 60%, rgba(26,136,152,.08) 0%, transparent 55%),
+        linear-gradient(180deg, var(--bg-base) 0%, var(--bg-alt) 100%);
+    }
+    .pb-masthead .container { position:relative; z-index:1; }
+    .pb-breadcrumb { display:flex; align-items:center; gap:7px; font-family:var(--font-display); font-size:11px; font-weight:700; letter-spacing:1px; text-transform:uppercase; color:var(--text-dim); margin-bottom:18px; }
+    .pb-breadcrumb a { color:var(--portal-accent); text-decoration:none; }
+    .pb-masthead-row { display:flex; align-items:flex-end; justify-content:space-between; gap:24px; flex-wrap:wrap; margin-bottom:28px; }
+    .pb-masthead h1 { font-family:var(--font-display); font-size:clamp(24px,3.5vw,44px); font-weight:900; letter-spacing:-.03em; color:var(--text-bright); }
+    .pb-masthead h1 span { color:var(--portal-accent); }
+    .pb-masthead-meta { font-family:var(--font-display); font-size:11px; font-weight:700; color:var(--text-muted); text-align:right; line-height:1.7; }
+
+    /* stat pills */
+    .pb-stat-row { display:flex; gap:8px; flex-wrap:wrap; }
+    .pb-stat-pill { display:inline-flex; align-items:center; gap:7px; background:rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.09); border-radius:10px; padding:7px 14px; font-family:var(--font-display); font-size:11px; font-weight:700; color:var(--text-secondary); }
+    .pb-stat-pill b { color:var(--text-bright); }
+
+    /* ══ STICKY FILTER BAR ══ */
+    .pb-filter-bar { position:sticky; top:0; z-index:60; background:rgba(12,10,8,.9); backdrop-filter:blur(16px); border-bottom:1px solid rgba(255,255,255,.07); }
+    .pb-filter-inner { display:flex; align-items:center; gap:10px; padding:10px 0; overflow-x:auto; scrollbar-width:none; flex-wrap:nowrap; }
+    .pb-filter-inner::-webkit-scrollbar { display:none; }
+
+    .pb-cat { display:inline-flex; align-items:center; gap:6px; font-family:var(--font-display); font-size:11px; font-weight:700; padding:7px 14px; border-radius:99px; white-space:nowrap; cursor:pointer; border:1px solid rgba(255,255,255,.09); background:rgba(255,255,255,.04); color:var(--text-secondary); transition:all .2s ease; }
+    .pb-cat:hover { background:rgba(255,255,255,.08); color:var(--text-bright); }
+    .pb-cat.active { background:rgba(90,158,106,.14); border-color:rgba(90,158,106,.32); color:var(--portal-accent); }
+    .pb-cat-dot { width:7px; height:7px; border-radius:50%; flex-shrink:0; }
+
+    .pb-search-wrap { position:relative; margin-left:auto; flex-shrink:0; }
+    .pb-search { background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.1); border-radius:9px; padding:7px 12px 7px 30px; font-family:var(--font-body); font-size:12px; color:var(--text-bright); outline:none; width:180px; transition:all .2s; }
+    .pb-search::placeholder { color:var(--text-muted); }
+    .pb-search:focus { border-color:rgba(90,158,106,.4); width:220px; }
+    .pb-search-ico { position:absolute; left:10px; top:50%; transform:translateY(-50%); color:var(--text-muted); pointer-events:none; }
+
+    /* ══ MAIN LAYOUT ══ */
+    .pb-layout { display:grid; grid-template-columns:1fr 320px; gap:24px; padding:32px 0 80px; align-items:start; }
+
+    /* ══ FEATURED (kiri atas) ══ */
+    .pb-featured { margin-bottom:28px; display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+    .pb-feat-main {
+      grid-column:1/-1;
+      border-radius:16px; overflow:hidden; position:relative; height:280px;
+      background:linear-gradient(135deg,#0A1A0A,#1A3018);
+      cursor:pointer; transition:transform .3s ease;
+    }
+    .pb-feat-main:hover { transform:scale(1.01); }
+    .pb-feat-bg { position:absolute; inset:0; font-size:80px; display:flex; align-items:center; justify-content:center; opacity:.25; }
+    .pb-feat-overlay { position:absolute; inset:0; background:linear-gradient(to top, rgba(0,0,0,.85) 0%, transparent 55%); }
+    .pb-feat-content { position:absolute; bottom:0; left:0; right:0; padding:22px; }
+    .pb-feat-cat { display:inline-flex; align-items:center; gap:5px; font-family:var(--font-display); font-size:9px; font-weight:800; letter-spacing:1.5px; text-transform:uppercase; background:var(--portal-accent); color:#fff; padding:3px 9px; border-radius:99px; margin-bottom:8px; }
+    .pb-feat-title { font-family:var(--font-display); font-size:18px; font-weight:900; color:#fff; line-height:1.3; margin-bottom:6px; }
+    .pb-feat-meta { font-family:var(--font-display); font-size:10px; font-weight:700; color:rgba(255,255,255,.55); display:flex; gap:10px; }
+
+    .pb-feat-sm {
+      border-radius:14px; overflow:hidden; position:relative; height:170px;
+      cursor:pointer; transition:all .3s ease;
+    }
+    .pb-feat-sm:hover { transform:translateY(-3px); box-shadow:0 10px 30px rgba(0,0,0,.25); }
+    .pb-feat-sm .pb-feat-bg { font-size:48px; }
+    .pb-feat-sm .pb-feat-title { font-size:14px; }
+
+    /* ══ POST LIST ══ */
+    .pb-post-list { display:flex; flex-direction:column; gap:0; }
+    .pb-post {
+      display:flex; gap:14px; align-items:flex-start;
+      padding:16px 0; border-bottom:1px solid rgba(255,255,255,.06);
+      cursor:pointer; transition:all .2s ease;
+    }
+    .pb-post:last-child { border-bottom:none; }
+    .pb-post:hover { background:rgba(255,255,255,.025); margin:0 -12px; padding:16px 12px; border-radius:10px; border-bottom-color:transparent; }
+
+    .pb-post-thumb { width:88px; height:70px; border-radius:10px; flex-shrink:0; display:flex; align-items:center; justify-content:center; font-size:30px; }
+    .pb-post-body { flex:1; min-width:0; }
+    .pb-post-cat-badge { display:inline-flex; align-items:center; gap:4px; font-family:var(--font-display); font-size:9px; font-weight:800; letter-spacing:1px; text-transform:uppercase; padding:2px 7px; border-radius:99px; margin-bottom:5px; }
+    .pb-post-title { font-family:var(--font-display); font-size:14px; font-weight:800; color:var(--text-bright); line-height:1.35; margin-bottom:4px; }
+    .pb-post-excerpt { font-family:var(--font-body); font-size:12px; color:var(--text-muted); line-height:1.6; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+    .pb-post-meta-row { display:flex; align-items:center; gap:10px; margin-top:6px; }
+    .pb-post-date { font-family:var(--font-display); font-size:10px; font-weight:700; color:var(--text-dim); }
+    .pb-post-likes { display:flex; align-items:center; gap:4px; font-family:var(--font-display); font-size:10px; font-weight:700; color:var(--text-muted); cursor:pointer; padding:3px 7px; border-radius:99px; background:rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.07); transition:all .2s; }
+    .pb-post-likes:hover { background:rgba(255,100,100,.1); border-color:rgba(255,100,100,.2); color:#FF8888; }
+    .pb-post-likes.liked { background:rgba(255,100,100,.1); border-color:rgba(255,100,100,.2); color:#FF7070; }
+    .pb-post-comments { display:flex; align-items:center; gap:4px; font-family:var(--font-display); font-size:10px; font-weight:700; color:var(--text-muted); }
+    .pb-post-share { display:flex; align-items:center; gap:4px; font-family:var(--font-display); font-size:10px; font-weight:700; color:var(--text-muted); cursor:pointer; padding:3px 7px; border-radius:99px; background:rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.07); transition:all .2s; margin-left:auto; }
+    .pb-post-share:hover { background:rgba(90,158,106,.1); border-color:rgba(90,158,106,.2); color:var(--portal-accent); }
+
+    /* empty */
+    .pb-empty { text-align:center; padding:48px 0; font-family:var(--font-body); font-size:14px; color:var(--text-muted); display:none; }
+    .pb-empty.show { display:block; }
+    .pb-empty-ico { font-size:40px; margin-bottom:10px; }
+
+    /* load more */
+    .pb-loadmore { text-align:center; padding:20px 0 10px; }
+    .pb-loadmore-btn { font-family:var(--font-display); font-size:12px; font-weight:700; padding:10px 24px; border-radius:10px; background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.1); color:var(--text-secondary); cursor:pointer; transition:all .2s ease; }
+    .pb-loadmore-btn:hover { background:rgba(255,255,255,.09); color:var(--text-bright); }
+
+    /* ══ RIGHT SIDEBAR ══ */
+    .pb-sidebar { display:flex; flex-direction:column; gap:16px; }
+
+    /* Widget frame */
+    .pb-widget { background:rgba(255,255,255,.03); border:1px solid rgba(255,255,255,.08); border-radius:16px; overflow:hidden; }
+    .pb-widget-head { padding:14px 18px 12px; border-bottom:1px solid rgba(255,255,255,.06); display:flex; align-items:center; justify-content:space-between; }
+    .pb-widget-title { font-family:var(--font-display); font-size:12px; font-weight:900; letter-spacing:.5px; text-transform:uppercase; color:var(--text-bright); display:flex; align-items:center; gap:7px; }
+    .pb-widget-title::before { content:''; width:14px; height:2px; background:var(--portal-accent); border-radius:2px; }
+    .pb-widget-more { font-family:var(--font-display); font-size:10px; font-weight:700; color:var(--text-muted); cursor:pointer; }
+    .pb-widget-more:hover { color:var(--portal-accent); }
+    .pb-widget-body { padding:14px 18px; }
+
+    /* Trending */
+    .pb-trend-item { display:flex; align-items:flex-start; gap:10px; padding:8px 0; border-bottom:1px solid rgba(255,255,255,.05); cursor:pointer; }
+    .pb-trend-item:last-child { border-bottom:none; }
+    .pb-trend-item:hover .pb-trend-title { color:var(--portal-accent); }
+    .pb-trend-num { font-family:var(--font-display); font-size:18px; font-weight:900; color:rgba(255,255,255,.07); line-height:1; flex-shrink:0; width:24px; }
+    .pb-trend-title { font-family:var(--font-display); font-size:12px; font-weight:700; color:var(--text-secondary); line-height:1.4; transition:color .2s; }
+    .pb-trend-cat { font-family:var(--font-display); font-size:9px; font-weight:700; letter-spacing:.5px; text-transform:uppercase; color:var(--text-dim); margin-top:2px; }
+
+    /* Sosmed post composer */
+    .pb-composer { padding:14px 18px; border-bottom:1px solid rgba(255,255,255,.06); }
+    .pb-composer-row { display:flex; gap:10px; align-items:flex-start; }
+    .pb-composer-avatar { width:34px; height:34px; border-radius:50%; background:linear-gradient(135deg,rgba(90,158,106,.3),rgba(26,136,152,.3)); border:1.5px solid rgba(90,158,106,.3); display:flex; align-items:center; justify-content:center; font-size:16px; flex-shrink:0; }
+    .pb-composer-input { flex:1; background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.09); border-radius:10px; padding:9px 12px; font-family:var(--font-body); font-size:13px; color:var(--text-bright); outline:none; resize:none; min-height:40px; transition:all .2s; line-height:1.6; }
+    .pb-composer-input::placeholder { color:var(--text-muted); }
+    .pb-composer-input:focus { border-color:rgba(90,158,106,.4); min-height:72px; }
+    .pb-composer-foot { display:flex; align-items:center; gap:8px; margin-top:8px; padding-left:44px; }
+    .pb-composer-cat-sel { flex:1; background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.09); border-radius:8px; padding:6px 10px; font-family:var(--font-display); font-size:10px; font-weight:700; color:var(--text-secondary); outline:none; cursor:pointer; }
+    .pb-composer-cat-sel option { background:#1A1810; }
+    .pb-composer-send { background:var(--portal-accent); color:#fff; font-family:var(--font-display); font-size:11px; font-weight:800; padding:7px 14px; border-radius:8px; border:none; cursor:pointer; transition:all .2s ease; white-space:nowrap; }
+    .pb-composer-send:hover { background:#4A8E5A; transform:translateY(-1px); }
+
+    /* ══ MODAL: artikel lengkap ══ */
+    .pb-article-modal-bg { position:fixed; inset:0; background:rgba(0,0,0,.8); backdrop-filter:blur(10px); z-index:1000; display:none; align-items:flex-start; justify-content:center; padding:20px; overflow-y:auto; }
+    .pb-article-modal-bg.open { display:flex; animation:fadeIn .2s ease; }
+    @keyframes fadeIn { from{opacity:0} to{opacity:1} }
+    .pb-article-modal { background:#141210; border:1px solid rgba(255,255,255,.1); border-radius:20px; max-width:660px; width:100%; margin:auto; position:relative; }
+    .pb-am-close { position:absolute; top:14px; right:14px; width:32px; height:32px; border-radius:8px; background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.1); cursor:pointer; display:flex; align-items:center; justify-content:center; color:var(--text-secondary); font-size:18px; transition:all .2s; z-index:2; }
+    .pb-am-close:hover { background:rgba(255,255,255,.14); }
+    .pb-am-hero { height:200px; border-radius:20px 20px 0 0; display:flex; align-items:center; justify-content:center; font-size:72px; position:relative; }
+    .pb-am-hero-overlay { position:absolute; inset:0; background:linear-gradient(to top, rgba(20,18,16,1) 0%, transparent 60%); border-radius:20px 20px 0 0; }
+    .pb-am-body { padding:0 26px 24px; }
+    .pb-am-cat { display:inline-flex; align-items:center; gap:5px; font-family:var(--font-display); font-size:9px; font-weight:800; letter-spacing:1.5px; text-transform:uppercase; padding:3px 9px; border-radius:99px; margin-bottom:10px; margin-top:16px; }
+    .pb-am-title { font-family:var(--font-display); font-size:clamp(18px,2.5vw,24px); font-weight:900; color:var(--text-bright); line-height:1.25; margin-bottom:10px; }
+    .pb-am-meta { display:flex; gap:12px; font-family:var(--font-display); font-size:10px; font-weight:700; color:var(--text-muted); margin-bottom:16px; padding-bottom:16px; border-bottom:1px solid rgba(255,255,255,.07); flex-wrap:wrap; }
+    .pb-am-content { font-family:var(--font-body); font-size:14px; color:var(--text-secondary); line-height:1.85; }
+    .pb-am-content p { margin-bottom:14px; }
+
+    /* Reaction bar */
+    .pb-am-reactions { display:flex; gap:8px; align-items:center; padding:14px 0; border-top:1px solid rgba(255,255,255,.07); border-bottom:1px solid rgba(255,255,255,.07); margin:16px 0; }
+    .pb-react-btn { display:flex; align-items:center; gap:5px; font-family:var(--font-display); font-size:11px; font-weight:700; padding:6px 12px; border-radius:99px; border:1px solid rgba(255,255,255,.09); background:rgba(255,255,255,.04); color:var(--text-secondary); cursor:pointer; transition:all .2s; }
+    .pb-react-btn:hover { transform:scale(1.06); }
+    .pb-react-btn.like:hover,.pb-react-btn.like.active { background:rgba(255,100,100,.12); border-color:rgba(255,100,100,.25); color:#FF7070; }
+    .pb-react-btn.love:hover,.pb-react-btn.love.active { background:rgba(255,100,150,.12); border-color:rgba(255,100,150,.25); color:#FF70A0; }
+    .pb-react-btn.useful:hover,.pb-react-btn.useful.active { background:rgba(224,168,72,.12); border-color:rgba(224,168,72,.25); color:var(--portal-gold); }
+    .pb-react-share { margin-left:auto; background:rgba(90,158,106,.1); border-color:rgba(90,158,106,.22); color:var(--portal-accent); }
+    .pb-react-share:hover { background:rgba(90,158,106,.2); }
+
+    /* Comments */
+    .pb-comments-head { font-family:var(--font-display); font-size:12px; font-weight:900; letter-spacing:.5px; text-transform:uppercase; color:var(--text-bright); margin-bottom:14px; display:flex; align-items:center; gap:8px; }
+    .pb-comments-head::before { content:''; width:14px; height:2px; background:var(--portal-accent); border-radius:2px; }
+    .pb-comment-list { display:flex; flex-direction:column; gap:12px; margin-bottom:16px; }
+    .pb-comment { display:flex; gap:10px; }
+    .pb-comment-avatar { width:30px; height:30px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:14px; flex-shrink:0; background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.1); }
+    .pb-comment-bubble { flex:1; background:rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.07); border-radius:0 12px 12px 12px; padding:10px 14px; }
+    .pb-comment-author { font-family:var(--font-display); font-size:11px; font-weight:800; color:var(--text-bright); margin-bottom:3px; display:flex; align-items:center; gap:6px; }
+    .pb-comment-badge { font-family:var(--font-display); font-size:9px; font-weight:700; padding:1px 6px; border-radius:99px; background:rgba(90,158,106,.15); color:var(--portal-accent); border:1px solid rgba(90,158,106,.22); }
+    .pb-comment-text { font-family:var(--font-body); font-size:13px; color:var(--text-secondary); line-height:1.6; }
+    .pb-comment-time { font-family:var(--font-display); font-size:10px; color:var(--text-dim); margin-top:4px; display:flex; align-items:center; gap:8px; }
+    .pb-comment-like { cursor:pointer; color:var(--text-dim); transition:color .2s; }
+    .pb-comment-like:hover { color:#FF8888; }
+
+    /* Comment input */
+    .pb-comment-input-row { display:flex; gap:10px; align-items:flex-start; }
+    .pb-comment-input { flex:1; background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.09); border-radius:10px; padding:9px 12px; font-family:var(--font-body); font-size:13px; color:var(--text-bright); outline:none; resize:none; min-height:40px; transition:all .2s; line-height:1.6; }
+    .pb-comment-input::placeholder { color:var(--text-muted); }
+    .pb-comment-input:focus { border-color:rgba(90,158,106,.4); min-height:64px; }
+    .pb-comment-submit { background:var(--portal-accent); color:#fff; font-family:var(--font-display); font-size:11px; font-weight:800; padding:9px 16px; border-radius:9px; border:none; cursor:pointer; margin-top:2px; transition:all .2s; white-space:nowrap; }
+    .pb-comment-submit:hover { background:#4A8E5A; }
+
+    /* ══ RESPONSIVE ══ */
+    @media (max-width:900px) {
+      .pb-layout { grid-template-columns:1fr; }
+      .pb-featured { grid-template-columns:1fr; }
+      .pb-feat-main { grid-column:1; }
+    }
+    @media (max-width:560px) {
+      .pb-feat-main { height:220px; }
+      .pb-feat-sm { height:150px; }
+    }
+  </style>
+</head>
+<body>
+<script src="loader.js"></script>
+
+  <div class="scroll-progress"><div class="scroll-progress-bar" id="scrollBar"></div></div>
+
+  <!-- TICKER -->
+  <div class="pb-ticker">
+    <div class="pb-ticker-lbl">🔴 TERKINI</div>
+    <div class="pb-ticker-track">
+      <div class="pb-ticker-inner" id="tickerInner">
+        <span>📢 Pembangunan Jalan Tahap II resmi dimulai &nbsp;·&nbsp;</span>
+        <span>🌾 Panen Kakao Organik Perdana — 2,4 ton diekspor ke Sulsel &nbsp;·&nbsp;</span>
+        <span>💒 Selamat kepada Pasangan Rahmat & Nur Hayati atas pernikahannya &nbsp;·&nbsp;</span>
+        <span>⚠️ Kehilangan BPKB Motor Vario di Dusun Makmur — hubungi RT 002 &nbsp;·&nbsp;</span>
+        <span>🏆 BUMDes Lambai Jaya raih penghargaan terbaik Kab. Kolaka Utara 2023 &nbsp;·&nbsp;</span>
+        <span>🕊️ Turut berduka cita atas berpulangnya Bapak H. Ibrahim Laode, 72 tahun &nbsp;·&nbsp;</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOOLBAR -->
+  <div class="ft-bar" id="ftBar">
+    <button class="ft-btn" id="ftLang" data-tooltip="Bahasa Indonesia"><svg class="ft-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span class="ft-label">ID</span></button>
+    <div class="ft-divider"></div>
+    <button class="ft-btn" id="ftTheme" data-tooltip="Mode Gelap"><svg class="ft-icon ft-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg><svg class="ft-icon ft-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:none"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg></button>
+    <div class="ft-divider"></div>
+    <button class="ft-btn" id="ftUser" data-tooltip="Warga"><svg class="ft-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></button>
+    <div class="ft-tooltip" id="ftTooltip"></div>
+  </div>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <a href="index.html#home" class="sb-logo" data-tip="Desa Lambai"><svg width="32" height="32" viewBox="0 0 34 34" fill="none"><circle cx="17" cy="17" r="17" fill="rgba(90,158,106,0.2)"/><circle cx="17" cy="17" r="17" stroke="#5A9E6A" stroke-width="1.2" fill="none"/><path d="M17 5 L20.5 12.5 L28.5 12.5 L22.5 17.5 L24.5 25 L17 21 L9.5 25 L11.5 17.5 L5.5 12.5 L13.5 12.5 Z" fill="#5A9E6A" opacity="0.9"/><circle cx="17" cy="17" r="3.5" fill="#E0A848"/></svg></a>
+    <div class="sb-divider"></div>
+    <nav class="sb-nav">
+      <button class="sb-btn" data-tip="Beranda" data-href="index.html#home"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></button>
+      <button class="sb-btn sb-active" data-tip="Berita" data-href="semua_berita.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></button>
+      <button class="sb-btn sb-has-drop" data-tip="Layanan" data-drop="drop-layanan"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg><span class="sb-dot"></span></button>
+      <button class="sb-btn sb-has-drop" data-tip="Profil Desa" data-drop="drop-profil"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><span class="sb-dot"></span></button>
+    </nav>
+    <div class="sb-bottom">
+      <div class="sb-divider"></div>
+      <button class="sb-btn" data-tip="Kontak" data-href="index.html#kontak"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></button>
+      <button class="sb-btn sb-has-drop sb-info-btn" data-tip="Info Desa" data-drop="drop-info"><svg width="18" height="18" viewBox="0 0 34 34" fill="none"><circle cx="17" cy="17" r="16" fill="rgba(90,158,106,0.25)" stroke="#5A9E6A" stroke-width="1.5"/><path d="M17 6 L19.5 11.5 L25.5 11.5 L20.5 15.5 L22 21 L17 18 L12 21 L13.5 15.5 L8.5 11.5 L14.5 11.5 Z" fill="#5A9E6A"/><circle cx="17" cy="15" r="2.5" fill="#E0A848"/></svg></button>
+    </div>
+  </aside>
+
+  <!-- DROPDOWNS -->
+  <div class="sb-dropdown" id="drop-layanan">
+    <div class="sbd-head"><span class="sbd-title">Layanan Cepat</span><span class="sbd-sub">Akses layanan desa</span></div>
+    <div class="sbd-list">
+      <a href="surat_online.html" class="sbd-item"><div class="sbd-ico" style="--ic:#E0A848;--ib:rgba(224,168,72,0.12)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--ic)" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><line x1="9" y1="15" x2="15" y2="15"/></svg></div><div><span class="sbd-iname">Surat Online</span><span class="sbd-idesc">Pengajuan surat keterangan</span></div></a>
+      <a href="pusat_aduan.html" class="sbd-item"><div class="sbd-ico" style="--ic:#D48060;--ib:rgba(212,128,96,0.12)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--ic)" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div><div><span class="sbd-iname">Pusat Aduan</span><span class="sbd-idesc">Laporan & aspirasi warga</span></div></a>
+      <a href="lapak_desa.html" class="sbd-item"><div class="sbd-ico" style="--ic:#C8884A;--ib:rgba(200,136,74,0.12)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--ic)" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg></div><div><span class="sbd-iname">Lapak Desa</span><span class="sbd-idesc">UMKM & produk lokal</span></div></a>
+    </div>
+  </div>
+  <div class="sb-dropdown" id="drop-profil">
+    <div class="sbd-head"><span class="sbd-title">Profil Desa</span><span class="sbd-sub">Tentang Desa Lambai</span></div>
+    <div class="sbd-list">
+      <a href="tentang_desa.html" class="sbd-item"><div class="sbd-ico" style="--ic:#5A9E6A;--ib:rgba(90,158,106,0.12)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--ic)" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></div><div><span class="sbd-iname">Tentang Desa</span><span class="sbd-idesc">Sejarah & Visi Misi</span></div></a>
+      <a href="struktur_pemerintahan.html" class="sbd-item"><div class="sbd-ico" style="--ic:#E0A848;--ib:rgba(224,168,72,0.12)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--ic)" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg></div><div><span class="sbd-iname">Perangkat Desa</span><span class="sbd-idesc">Struktur pemerintahan</span></div></a>
+      <a href="potensi_desa.html" class="sbd-item"><div class="sbd-ico" style="--ic:#1A7888;--ib:rgba(26,120,136,0.12)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--ic)" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div><div><span class="sbd-iname">Potensi Desa</span><span class="sbd-idesc">Ekonomi & wisata</span></div></a>
+    </div>
+  </div>
+  <div class="sb-dropdown" id="drop-info">
+    <div class="sbd-info-card"><div class="sbd-logo-row"><svg width="36" height="36" viewBox="0 0 34 34" fill="none"><circle cx="17" cy="17" r="17" fill="rgba(90,158,106,0.18)"/><circle cx="17" cy="17" r="17" stroke="#5A9E6A" stroke-width="1" fill="none"/><path d="M17 5 L20.5 12.5 L28.5 12.5 L22.5 17.5 L24.5 25 L17 21 L9.5 25 L11.5 17.5 L5.5 12.5 L13.5 12.5 Z" fill="#5A9E6A" opacity="0.9"/><circle cx="17" cy="17" r="3.5" fill="#E0A848"/></svg><div><div class="sbd-vname">Desa Lambai</div><div class="sbd-vtype">Pemerintah Desa Resmi</div></div></div><div class="sbd-vdesc">Kecamatan Lambai · Kab. Kolaka Utara · Sulawesi Tenggara</div></div>
+    <div class="sbd-stats-row"><div class="sbd-stat"><span class="sbd-sn">3.247</span><span class="sbd-sl">Jiwa</span></div><div class="sbd-stat"><span class="sbd-sn">896</span><span class="sbd-sl">KK</span></div><div class="sbd-stat"><span class="sbd-sn">4</span><span class="sbd-sl">Dusun</span></div></div>
+    <div class="sbd-links"><span class="sbd-link sbd-version">v1.0 · 2024</span></div>
+  </div>
+  <div class="sb-tooltip" id="sbTooltip"></div>
+  <div class="sb-overlay" id="sbOverlay"></div>
+  <button class="mob-toggle" id="mobToggle"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
+
+  <main class="page-wrapper">
+
+    <!-- MASTHEAD -->
+    <section class="pb-masthead">
+      <div class="pb-masthead-bg"></div>
+      <div class="container">
+        <div class="pb-breadcrumb"><a href="index.html">Beranda</a><span>›</span><span>Berita & Informasi</span></div>
+        <div class="pb-masthead-row">
+          <div>
+            <h1>Portal Berita<br><span>Desa Lambai</span></h1>
+          </div>
+          <div class="pb-masthead-meta">
+            Senin, 15 Nov 2024<br>Kab. Kolaka Utara, Sultra
+          </div>
+        </div>
+        <div class="pb-stat-row pb-fi">
+          <div class="pb-stat-pill"><b id="totalPost">0</b> Total Berita</div>
+          <div class="pb-stat-pill">Diperbarui <b>Hari Ini</b></div>
+          <div class="pb-stat-pill"><b>7</b> Kategori</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FILTER BAR -->
+    <div class="pb-filter-bar">
+      <div class="container">
+        <div class="pb-filter-inner" id="filterBar">
+          <button class="pb-cat active" data-cat="semua" onclick="setFilter(this)">Semua</button>
+          <button class="pb-cat" data-cat="pembangunan" onclick="setFilter(this)"><span class="pb-cat-dot" style="background:#5A9E6A"></span>Pembangunan</button>
+          <button class="pb-cat" data-cat="kesehatan" onclick="setFilter(this)"><span class="pb-cat-dot" style="background:#1A8898"></span>Kesehatan</button>
+          <button class="pb-cat" data-cat="ekonomi" onclick="setFilter(this)"><span class="pb-cat-dot" style="background:#E0A848"></span>Ekonomi</button>
+          <button class="pb-cat" data-cat="sosial" onclick="setFilter(this)"><span class="pb-cat-dot" style="background:#8898E0"></span>Sosial</button>
+          <button class="pb-cat" data-cat="pernikahan" onclick="setFilter(this)"><span class="pb-cat-dot" style="background:#E898B8"></span>💒 Pernikahan</button>
+          <button class="pb-cat" data-cat="duka" onclick="setFilter(this)"><span class="pb-cat-dot" style="background:#888898"></span>🕊️ Berita Duka</button>
+          <button class="pb-cat" data-cat="kehilangan" onclick="setFilter(this)"><span class="pb-cat-dot" style="background:#E8A868"></span>⚠️ Kehilangan</button>
+          <button class="pb-cat" data-cat="pengumuman" onclick="setFilter(this)"><span class="pb-cat-dot" style="background:#E86868"></span>📢 Pengumuman</button>
+          <button class="pb-cat" data-cat="pertanian" onclick="setFilter(this)"><span class="pb-cat-dot" style="background:#88C878"></span>Pertanian</button>
+          <div class="pb-search-wrap">
+            <svg class="pb-search-ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input class="pb-search" id="searchInput" type="text" placeholder="Cari berita…" oninput="doSearch()"/>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MAIN LAYOUT -->
+    <div class="container">
+      <div class="pb-layout">
+
+        <!-- ══ KIRI: KONTEN BERITA ══ -->
+        <div>
+
+          <!-- Featured -->
+          <div class="pb-featured pb-fi" id="featuredZone"></div>
+
+          <!-- Post list -->
+          <div class="pb-post-list pb-fi" id="postList" style="transition-delay:.1s"></div>
+          <div class="pb-empty" id="emptyState">
+            <div class="pb-empty-ico">🔍</div>
+            <div>Tidak ada berita ditemukan.</div>
+          </div>
+          <div class="pb-loadmore" id="loadMoreWrap">
+            <button class="pb-loadmore-btn" id="loadMoreBtn" onclick="loadMore()">Muat Lebih Banyak →</button>
+          </div>
+
+        </div>
+
+        <!-- ══ KANAN: SIDEBAR ══ -->
+        <div class="pb-sidebar pb-fi" style="transition-delay:.15s">
+
+          <!-- Composer: bagikan informasi -->
+          <div class="pb-widget">
+            <div class="pb-widget-head">
+              <div class="pb-widget-title">Bagikan Info</div>
+            </div>
+            <div class="pb-composer">
+              <div class="pb-composer-row">
+                <div class="pb-composer-avatar">👤</div>
+                <textarea class="pb-composer-input" id="composerText" placeholder="Ada informasi untuk warga desa? Bagikan di sini…" rows="1"></textarea>
+              </div>
+              <div class="pb-composer-foot">
+                <select class="pb-composer-cat-sel" id="composerCat">
+                  <option value="pengumuman">📢 Pengumuman</option>
+                  <option value="kehilangan">⚠️ Kehilangan</option>
+                  <option value="pernikahan">💒 Pernikahan</option>
+                  <option value="duka">🕊️ Berita Duka</option>
+                  <option value="sosial">👥 Sosial</option>
+                  <option value="pertanian">🌾 Pertanian</option>
+                </select>
+                <button class="pb-composer-send" onclick="publishPost()">Kirim</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Trending -->
+          <div class="pb-widget">
+            <div class="pb-widget-head">
+              <div class="pb-widget-title">Terpopuler</div>
+            </div>
+            <div class="pb-widget-body" id="trendingList"></div>
+          </div>
+
+          <!-- Kategori count -->
+          <div class="pb-widget">
+            <div class="pb-widget-head"><div class="pb-widget-title">Kategori</div></div>
+            <div class="pb-widget-body" id="catCountList"></div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-top"><div class="container"><div class="footer-grid">
+      <div class="f-brand"><div class="f-logo-row"><svg width="38" height="38" viewBox="0 0 34 34" fill="none"><circle cx="17" cy="17" r="17" fill="rgba(90,158,106,0.18)"/><circle cx="17" cy="17" r="17" stroke="#5A9E6A" stroke-width="1" fill="none"/><path d="M17 5 L20.5 12.5 L28.5 12.5 L22.5 17.5 L24.5 25 L17 21 L9.5 25 L11.5 17.5 L5.5 12.5 L13.5 12.5 Z" fill="#5A9E6A" opacity="0.9"/><circle cx="17" cy="17" r="3.5" fill="#E0A848"/></svg><div><span class="f-name">Desa Lambai</span><span class="f-subname">Kab. Kolaka Utara</span></div></div><p class="f-desc">Website resmi Pemerintah Desa Lambai.</p><p class="f-motto">"Bersatu Membangun Desa Lambai yang Maju dan Sejahtera"</p></div>
+      <div class="f-col"><h4>Navigasi</h4><ul><li><a href="index.html">Beranda</a></li><li><a href="semua_berita.html">Berita</a></li><li><a href="lapak_desa.html">Lapak Desa</a></li><li><a href="pusat_aduan.html">Pusat Aduan</a></li></ul></div>
+      <div class="f-col"><h4>Kategori Berita</h4><ul><li><a href="#">Pembangunan</a></li><li><a href="#">Kesehatan</a></li><li><a href="#">Ekonomi</a></li><li><a href="#">Berita Duka</a></li><li><a href="#">Kehilangan</a></li></ul></div>
+      <div class="f-col"><h4>Kontak</h4><ul class="f-contact"><li><span>📞</span><span>(0405) 21 1234</span></li><li><span>✉️</span><span>desalambai@kolakautarakab.go.id</span></li><li><span>🕐</span><span>Senin–Jumat 08.00–16.00 WITA</span></li></ul></div>
+    </div></div></div>
+    <div class="footer-bot"><div class="container"><div class="footer-bot-inner"><p>© 2024 Pemerintah Desa Lambai.</p><p>Dibuat dengan ❤️ untuk kemajuan Desa Lambai</p></div></div></div>
+  </footer>
+
+  <button class="top-btn" id="topBtn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="18 15 12 9 6 15"/></svg></button>
+  <div class="scroll-hint" id="scrollHint"><div class="sh-inner"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg><span>Gulir ke bawah</span></div></div>
+
+  <!-- ARTICLE MODAL -->
+  <div class="pb-article-modal-bg" id="articleModal">
+    <div class="pb-article-modal">
+      <button class="pb-am-close" onclick="closeArticle()">×</button>
+      <div class="pb-am-hero" id="amHero"></div>
+      <div class="pb-am-body">
+        <div class="pb-am-cat" id="amCat"></div>
+        <div class="pb-am-title" id="amTitle"></div>
+        <div class="pb-am-meta" id="amMeta"></div>
+        <div class="pb-am-content" id="amContent"></div>
+        <div class="pb-am-reactions" id="amReactions"></div>
+        <div class="pb-comments-head">Komentar & Respons</div>
+        <div class="pb-comment-list" id="commentList"></div>
+        <div class="pb-comment-input-row">
+          <div class="pb-comment-avatar" style="background:rgba(90,158,106,.15);border-color:rgba(90,158,106,.25)">👤</div>
+          <textarea class="pb-comment-input" id="commentInput" placeholder="Tulis komentar atau doa…" rows="1"></textarea>
+          <button class="pb-comment-submit" onclick="submitComment()">Kirim</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+  <script>
+  'use strict';
+
+  /* ═══════════════════════════
+     KATEGORI CONFIG
+  ═══════════════════════════ */
+  const CAT = {
+    pembangunan: { label:'Pembangunan', color:'#5A9E6A', bg:'rgba(90,158,106,.15)',  ico:'🏗️', bgGrad:'linear-gradient(135deg,#0A1A0A,#1A3018)' },
+    kesehatan:   { label:'Kesehatan',   color:'#1A8898', bg:'rgba(26,136,152,.15)', ico:'🏥', bgGrad:'linear-gradient(135deg,#08141A,#102830)' },
+    ekonomi:     { label:'Ekonomi',     color:'#E0A848', bg:'rgba(224,168,72,.15)', ico:'💰', bgGrad:'linear-gradient(135deg,#1A1400,#302800)' },
+    sosial:      { label:'Sosial',      color:'#8898E0', bg:'rgba(136,152,224,.15)',ico:'👥', bgGrad:'linear-gradient(135deg,#0A0A1A,#181830)' },
+    pernikahan:  { label:'Pernikahan',  color:'#E898B8', bg:'rgba(232,152,184,.15)',ico:'💒', bgGrad:'linear-gradient(135deg,#1A0A14,#30182A)' },
+    duka:        { label:'Berita Duka', color:'#999',    bg:'rgba(150,150,160,.15)',ico:'🕊️', bgGrad:'linear-gradient(135deg,#0E0E10,#1A1A1E)' },
+    kehilangan:  { label:'Kehilangan',  color:'#E8A868', bg:'rgba(232,168,104,.15)',ico:'⚠️', bgGrad:'linear-gradient(135deg,#1A1008,#302018)' },
+    pengumuman:  { label:'Pengumuman',  color:'#E86868', bg:'rgba(232,104,104,.15)',ico:'📢', bgGrad:'linear-gradient(135deg,#1A0808,#301818)' },
+    pertanian:   { label:'Pertanian',   color:'#88C878', bg:'rgba(136,200,120,.15)',ico:'🌾', bgGrad:'linear-gradient(135deg,#0A1A04,#18300A)' },
+  };
+
+  /* ═══════════════════════════
+     DATA BERITA
+  ═══════════════════════════ */
+  let POSTS = [
+    { id:1, cat:'pembangunan', title:'Pembangunan Jalan Desa Lambai Tahap II Resmi Dimulai', excerpt:'Pemerintah Desa Lambai secara resmi memulai pembangunan jalan desa tahap kedua sepanjang 2,5 km yang menghubungkan Dusun Sejahtera dengan Dusun Makmur. Proyek ini menggunakan Dana Desa 2024 sebesar Rp 480 juta dan ditargetkan selesai dalam 90 hari kerja.', content:'Pemerintah Desa Lambai secara resmi memulai pembangunan jalan desa tahap kedua sepanjang 2,5 km yang menghubungkan Dusun Sejahtera dengan Dusun Makmur.\n\nProyek ini merupakan kelanjutan dari pembangunan tahap pertama yang telah rampung pada tahun 2022. Dana yang dialokasikan sebesar Rp 480 juta bersumber dari Dana Desa tahun anggaran 2024.\n\nKepala Desa Ahmad Sulaiman menyampaikan bahwa proyek ini ditargetkan selesai dalam 90 hari kerja. "Kami berkomitmen agar pengerjaan selesai tepat waktu demi kelancaran mobilitas warga dua dusun," ujarnya.\n\nPelaksana proyek akan menggunakan bahan hotmix lokal dengan ketebalan standar 5 cm. Pengawasan teknis dilakukan oleh Dinas PUPR Kabupaten Kolaka Utara.', date:'15 Nov 2024', author:'Admin Desa', likes:47, featured:true, comments:[
+      { id:1, author:'Warga Dusun Sejahtera', avatar:'🧑', text:'Alhamdulillah, sudah lama ditunggu. Semoga cepat selesai dan tidak ada hambatan!', time:'15 Nov, 09:22', likes:12 },
+      { id:2, author:'Pak RT 002', avatar:'👴', text:'Saya sudah lihat langsung progresnnya. Semangat untuk para pekerja!', time:'15 Nov, 11.40', likes:8 },
+    ]},
+    { id:2, cat:'kesehatan', title:'Posyandu Balita Rutin Digelar di 4 Dusun, 312 Anak Terjangkau', excerpt:'Kegiatan Posyandu balita bulan November 2024 berhasil menjangkau 312 anak usia 0–5 tahun di seluruh wilayah Desa Lambai. Semua anak mendapat pemeriksaan gizi, imunisasi, dan suplemen vitamin A.', content:'Kegiatan Posyandu balita bulan November 2024 berhasil digelar serentak di 4 dusun dengan total 312 anak usia 0–5 tahun yang terjangkau.\n\nKegiatan ini rutin dilaksanakan setiap bulan dengan dukungan bidan desa dan kader kesehatan. Setiap anak mendapatkan pemeriksaan status gizi, imunisasi rutin, serta pemberian suplemen Vitamin A.\n\nTidak ada kasus gizi buruk yang ditemukan pada pemantauan kali ini. Satu kasus gizi kurang sedang dalam penanganan dan pemantauan khusus.\n\nIbu-ibu juga mendapat edukasi mengenai pola makan bergizi dan pentingnya ASI eksklusif untuk bayi di bawah 6 bulan.', date:'12 Nov 2024', author:'Bidan Desa Lambai', likes:89, featured:true, comments:[
+      { id:1, author:'Ibu Rosmina', avatar:'👩', text:'Terima kasih bu bidan dan kader posyandu! Sangat membantu para ibu muda di desa ini.', time:'12 Nov, 14.05', likes:22 },
+    ]},
+    { id:3, cat:'ekonomi', title:'BUMDes Lambai Jaya Raih Omzet Rp 120 Juta pada Semester I 2024', excerpt:'BUMDes Lambai Jaya membukukan omzet Rp 120 juta pada semester pertama 2024 dari sektor simpan pinjam dan wisata lokal. Angka ini naik 34% dibanding periode yang sama tahun lalu.', content:'BUMDes Lambai Jaya berhasil membukukan omzet sebesar Rp 120 juta pada semester pertama 2024, meningkat 34% dibandingkan periode yang sama tahun sebelumnya.\n\nPeningkatan ini terutama didorong oleh pertumbuhan unit simpan pinjam yang kini memiliki 127 anggota aktif, serta berkembangnya sektor agrowisata kakao yang mulai diminati pengunjung dari luar daerah.\n\nKetua BUMDes, Muh. Arif, menyampaikan bahwa surplus akan digunakan untuk memperkuat modal unit toko desa dan pengelolaan air bersih.', date:'08 Nov 2024', author:'Admin BUMDes', likes:62, featured:false, comments:[]},
+    { id:4, cat:'pernikahan', title:'💒 Selamat Menempuh Hidup Baru: Rahmat Hidayat & Nur Hayati Karim', excerpt:'Keluarga besar Bapak Hidayat Karim dengan bangga mengumumkan pernikahan putra-putrinya, Rahmat Hidayat dan Nur Hayati Karim, yang dilangsungkan pada hari Sabtu, 9 November 2024 di Dusun Makmur.', content:'Keluarga besar Bapak Hidayat Karim dan Ibu Sitti Rahma dengan penuh suka cita mengumumkan pernikahan putra-putrinya:\n\n🤵 Rahmat Hidayat bin Hidayat Karim\n👰 Nur Hayati binti Muhammad Karim\n\nPernikahan dilangsungkan pada:\n📅 Sabtu, 9 November 2024\n📍 Kediaman keluarga, Dusun Makmur RT 001\n\nAkad nikah pukul 08.00 WITA. Resepsi pukul 10.00–14.00 WITA.\n\nKeluarga mengundang seluruh warga Desa Lambai untuk hadir dan memberikan doa restu. Barakallahu lakuma wa baraka alaikuma wa jamaah bainakuma fi khair! 🌸', date:'05 Nov 2024', author:'Keluarga Hidayat', likes:134, featured:false, comments:[
+      { id:1, author:'Kepala Desa', avatar:'👨‍💼', text:'Selamat menempuh hidup baru. Semoga menjadi keluarga yang sakinah mawaddah warahmah. 🤲', time:'5 Nov, 08.30', likes:41, official:true },
+      { id:2, author:'Ibu PKK Dusun Makmur', avatar:'👩', text:'Barakallahu! Semoga langgeng dunia akhirat. Doakan kami juga ya pengantinnya! 😄', time:'5 Nov, 09.15', likes:18 },
+      { id:3, author:'La Ode Bakri', avatar:'🧑', text:'Selamat buat Rahmat! Semoga cepat punya momongan ya 🙏', time:'5 Nov, 10.00', likes:7 },
+    ]},
+    { id:5, cat:'duka', title:'🕊️ Innalillahi — Turut Berduka Cita atas Berpulangnya H. Ibrahim Laode', excerpt:'Pemerintah Desa Lambai dan seluruh warga menyampaikan duka cita yang sedalam-dalamnya atas berpulangnya Bapak H. Ibrahim Laode, 72 tahun, warga Dusun Harapan, pada Rabu 6 November 2024.', content:'Innalillahi wa inna ilaihi roji\'un.\n\nPemerintah Desa Lambai dan segenap warga menyampaikan duka cita yang sedalam-dalamnya atas berpulangnya:\n\n🕊️ Almarhum H. Ibrahim Laode\nUsia: 72 tahun\nAlamat: Dusun Harapan RT 003, Desa Lambai\nWafat: Rabu, 6 November 2024, pukul 04.15 WITA\n\nAlmarhum dikenal sebagai tokoh masyarakat yang disegani, mantan Ketua BPD Desa Lambai periode 2005–2010, serta salah satu pendiri kelompok tani pertama di desa ini.\n\nSemoga amal ibadah beliau diterima di sisi Allah SWT dan keluarga yang ditinggalkan diberi kesabaran dan ketabahan. Aamiin.', date:'06 Nov 2024', author:'Admin Desa', likes:98, featured:false, comments:[
+      { id:1, author:'Kepala Desa', avatar:'👨‍💼', text:'Innalillahi. Almarhum adalah tokoh yang sangat berjasa. Semoga husnul khatimah. Al-Fatihah. 🤲', time:'6 Nov, 06.00', likes:54, official:true },
+      { id:2, author:'Muh. Arif', avatar:'🧑', text:'Semoga almarhum ditempatkan di tempat terbaik. Turut berduka cita untuk keluarga yang ditinggalkan.', time:'6 Nov, 07.22', likes:29 },
+    ]},
+    { id:6, cat:'kehilangan', title:'⚠️ KEHILANGAN: BPKB Motor Honda Vario 125 — Reward Rp 500.000', excerpt:'Warga Dusun Makmur, Bapak Hamid Saputra, melaporkan kehilangan BPKB motor Honda Vario 125 warna merah dengan nomor polisi DT 4521 AX. Bagi yang menemukan mohon hubungi nomor di bawah.', content:'⚠️ PENGUMUMAN KEHILANGAN\n\nYang bertanda tangan di bawah ini:\nNama: Hamid Saputra\nAlamat: Dusun Makmur RT 002\n\nMelaporkan kehilangan:\n📄 BPKB Motor Honda Vario 125\n🎨 Warna: Merah\n🔢 No. Polisi: DT 4521 AX\n📅 Kemungkinan hilang: 3–4 November 2024\n📍 Terakhir dilihat: area pasar Dusun Makmur\n\n📞 Bagi yang menemukan atau mengetahui keberadaannya, mohon hubungi:\n• Hamid Saputra: 0852-XXXX-XXXX\n• Atau kantor desa: (0405) 21 1234\n\n💰 Akan diberikan imbalan tulus Rp 500.000 bagi yang menemukan.\n\nTerima kasih atas bantuannya. 🙏', date:'04 Nov 2024', author:'Hamid Saputra', likes:24, featured:false, comments:[
+      { id:1, author:'Syarifuddin', avatar:'🧑', text:'Sudah coba cek di sekitar masjid belum pak? Kemarin saya lihat ada motor merah terparkir di sana.', time:'4 Nov, 14.22', likes:5 },
+    ]},
+    { id:7, cat:'pertanian', title:'Panen Kakao Organik Perdana — 2,4 Ton Siap Diekspor', excerpt:'Kelompok tani Lambai Hijau berhasil memanen 2,4 ton kakao organik bersertifikat, menjadi yang pertama di Sulawesi Tenggara. Produk ini akan dikirim ke pembeli di Makassar dan berpotensi tembus pasar Eropa.', content:'Kelompok Tani Lambai Hijau mencatat sejarah dengan menjadi kelompok tani pertama di Sulawesi Tenggara yang berhasil memanen kakao organik bersertifikat dalam skala komersial.\n\nTotal hasil panen perdana mencapai 2,4 ton biji kakao kering yang telah melalui proses fermentasi 5 hari dan pengeringan alami selama 7 hari.\n\nHarga jual kakao organik bersertifikat mencapai Rp 75.000/kg, 67% lebih tinggi dari harga kakao konvensional. Panen ini melibatkan 214 petani dari seluruh 4 dusun di Desa Lambai.\n\nKetua Kelompok Tani, La Ode Bakri, menyebutkan bahwa negosiasi dengan calon pembeli dari Eropa sedang berjalan dan diharapkan kontrak perdana bisa ditandatangani sebelum akhir tahun.', date:'15 Okt 2024', author:'Ketua Kelompok Tani', likes:156, featured:false, comments:[]},
+    { id:8, cat:'pengumuman', title:'📢 Musyawarah Desa APBDes 2025 — Seluruh Warga Diundang', excerpt:'Pemerintah Desa Lambai mengundang seluruh warga untuk hadir dalam Musyawarah Desa penetapan APBDes Tahun Anggaran 2025. Acara digelar pada Jumat, 22 November 2024 pukul 09.00 WITA di Balai Desa.', content:'UNDANGAN RESMI MUSYAWARAH DESA\n\nPemerintah Desa Lambai dengan hormat mengundang seluruh warga dan tokoh masyarakat untuk hadir dalam:\n\n📋 MUSYAWARAH DESA\nPenetapan APBDes Tahun Anggaran 2025\n\n📅 Hari/Tanggal: Jumat, 22 November 2024\n⏰ Waktu: Pukul 09.00 WITA – selesai\n📍 Tempat: Balai Desa Lambai\n\nAgenda:\n1. Pembukaan\n2. Laporan realisasi APBDes 2024\n3. Pembahasan dan penetapan prioritas APBDes 2025\n4. Diskusi dan tanya jawab\n5. Penutup\n\nKehadiran Bapak/Ibu/Sdr sangat kami harapkan demi terwujudnya musyawarah yang demokratis dan aspiratif.\n\nTerima kasih.\nKepala Desa Lambai', date:'01 Nov 2024', author:'Admin Desa', likes:43, featured:false, comments:[]},
+    { id:9, cat:'sosial', title:'Gotong Royong Akbar Bersihkan Sungai Lambai, 200+ Warga Terlibat', excerpt:'Lebih dari 200 warga dari 4 dusun antusias mengikuti gotong royong pembersihan Sungai Lambai sepanjang 3 km. Kegiatan ini mengangkat lebih dari 2 ton sampah plastik dari aliran sungai.', content:'Gotong royong akbar pembersihan Sungai Lambai berhasil dilaksanakan pada Minggu, 3 November 2024 dengan melibatkan lebih dari 200 warga dari seluruh dusun.\n\nKegiatan yang berlangsung dari pukul 07.00 hingga 12.00 WITA ini berhasil mengangkat lebih dari 2 ton sampah plastik dari sepanjang 3 km aliran Sungai Lambai.\n\nSelain membersihkan sampah, warga juga melakukan penanaman pohon vetiver di tepi sungai sebagai upaya pencegahan erosi. Sebanyak 500 bibit vetiver ditanam pada kesempatan ini.\n\nAcara ini merupakan rangkaian dari program "Lambai Hijau 2024" yang digagas oleh Kepala Desa bersama karang taruna desa.', date:'03 Nov 2024', author:'Karang Taruna Lambai', likes:74, featured:false, comments:[
+      { id:1, author:'Kepala Desa', avatar:'👨‍💼', text:'Bangga dengan semangat gotong royong warga kita. Ini adalah tradisi leluhur yang harus terus dijaga! 🌿', time:'3 Nov, 13.00', likes:38, official:true },
+    ]},
+    { id:10, cat:'pernikahan', title:'💒 Selamat Berbahagia: Ahmad Kamaruddin & Sitti Nursyam', excerpt:'Dengan memanjatkan puji syukur kepada Allah SWT, keluarga besar Bapak Kamaruddin mengumumkan pernikahan putranya, Ahmad Kamaruddin dengan Sitti Nursyam dari Dusun Damai.', content:'Bismillahirrahmanirrahim.\n\nKeluarga besar Bapak Kamaruddin bin Baharuddin dengan penuh kebahagiaan mengumumkan pernikahan:\n\n🤵 Ahmad Kamaruddin bin Kamaruddin\n👰 Sitti Nursyam binti Abdul Rahman\n\nPernikahan dilangsungkan pada:\n📅 Minggu, 27 Oktober 2024\n📍 Kediaman keluarga mempelai wanita, Dusun Damai\n\nSemoga menjadi keluarga yang sakinah, mawaddah, warahmah. Aamiin ya Rabbal alamin. 🌸🤲', date:'24 Okt 2024', author:'Keluarga Kamaruddin', likes:89, featured:false, comments:[
+      { id:1, author:'Ibu Nurhayati', avatar:'👩', text:'Selamat nak, semoga langgeng dan cepat punya buah hati! Doa kami selalu menyertai 🤲', time:'24 Okt, 08.00', likes:21 },
+    ]},
+    { id:11, cat:'kehilangan', title:'⚠️ KEHILANGAN: Kucing Peliharaan — Tabby Coklat, Nama Kopi', excerpt:'Anak-anak dari keluarga Syarifuddin (Dusun Sejahtera) melaporkan kehilangan kucing peliharaan bernama Kopi sejak 2 November 2024. Kucing berjenis kelamin betina, bulunya tabby coklat putih, bertanda di telinga kiri.', content:'⚠️ TOLONG BANTU CARI!\n\n🐱 Kucing peliharaan kami hilang sejak 2 November 2024\n\nNama: Kopi\nJenis: Kucing lokal Tabby\nWarna: Coklat putih belang\nJenis Kelamin: Betina\nCiri khas: Tanda hitam di ujung telinga kiri\nUmur: ± 2 tahun\n📍 Terakhir terlihat: halaman depan RT 001, Dusun Sejahtera\n\nKami sangat menyayanginya dan anak-anak sangat sedih. Jika menemukan mohon hubungi:\n📞 0853-XXXX-XXXX (Bu Syarifuddin)\n\nTerima kasih banyak! 🙏', date:'02 Nov 2024', author:'Keluarga Syarifuddin', likes:31, featured:false, comments:[
+      { id:1, author:'Tetangga RT 002', avatar:'👴', text:'Kemarin saya lihat kucing mirip itu di dekat kebun jagung pak Bahar. Coba dicek ke sana!', time:'2 Nov, 16.40', likes:14 },
+    ]},
+    { id:12, cat:'duka', title:'🕊️ Innalillahi — Wafatnya Ibu Hj. Salmah binti Abdullah, 68 Tahun', excerpt:'Dengan kesedihan mendalam, keluarga besar Bapak La Ode Bakri mengabarkan berpulangnya istri tercinta, Ibu Hj. Salmah binti Abdullah, pada Selasa 29 Oktober 2024 di RS Kolaka.', content:'Innalillahi wa inna ilaihi roji\'un.\n\nKeluarga besar Bapak La Ode Bakri dengan kesedihan yang mendalam mengabarkan berpulangnya:\n\n🕊️ Almarhumah Hj. Salmah binti Abdullah\nUsia: 68 tahun\nWafat: Selasa, 29 Oktober 2024, pukul 22.45 WITA\nTempat: RS Umum Kolaka\n\nAlmarhumah dikenal sebagai seorang ibu yang shalihah, aktif di pengajian ibu-ibu, dan sangat menyayangi keluarga serta tetangga.\n\nJenazah dimakamkan di Pemakaman Umum Dusun Harapan pada Rabu pagi.\n\nSegenap keluarga memohon doa dari seluruh warga agar almarhumah diterima di sisi Allah SWT dan keluarga diberi kesabaran. Aamiin.', date:'29 Okt 2024', author:'Keluarga La Ode Bakri', likes:67, featured:false, comments:[
+      { id:1, author:'Kepala Desa', avatar:'👨‍💼', text:'Innalillahi. Turut berduka cita yang sedalam-dalamnya. Almarhumah adalah warga yang berjasa bagi masyarakat desa. 🤲', time:'29 Okt, 06.15', likes:45, official:true },
+    ]},
+  ];
+
+  /* ═══════════════════════════
+     STATE
+  ═══════════════════════════ */
+  let activeFilter = 'semua';
+  let searchQuery  = '';
+  let visibleCount = 8;
+  let openPostId   = null;
+
+  /* ═══════════════════════════
+     HELPERS
+  ═══════════════════════════ */
+  function getFiltered() {
+    return POSTS
+      .filter(p => activeFilter === 'semua' || p.cat === activeFilter)
+      .filter(p => !searchQuery ||
+        p.title.toLowerCase().includes(searchQuery) ||
+        p.excerpt.toLowerCase().includes(searchQuery));
+  }
+
+  function catStyle(cat, prop) {
+    return (CAT[cat] || CAT.pengumuman)[prop] || '';
+  }
+
+  function timeAgo(dateStr) {
+    return dateStr; // simple
+  }
+
+  /* ═══════════════════════════
+     FILTER
+  ═══════════════════════════ */
+  function setFilter(btn) {
+    document.querySelectorAll('.pb-cat').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    activeFilter = btn.dataset.cat;
+    visibleCount = 8;
+    render();
+  }
+
+  function doSearch() {
+    searchQuery = document.getElementById('searchInput').value.toLowerCase().trim();
+    visibleCount = 8;
+    render();
+  }
+
+  /* ═══════════════════════════
+     FEATURED ZONE
+  ═══════════════════════════ */
+  function renderFeatured() {
+    const zone = document.getElementById('featuredZone');
+    if (activeFilter !== 'semua' || searchQuery) { zone.innerHTML=''; return; }
+
+    const feat = POSTS.filter(p => p.featured);
+    if (!feat.length) { zone.innerHTML=''; return; }
+
+    zone.innerHTML = '<div class="pb-featured">' +
+      feat.map((p, i) => {
+        const c = CAT[p.cat] || {};
+        if (i === 0) return `
+          <div class="pb-feat-main" onclick="openArticle(${p.id})" style="background:${c.bgGrad}">
+            <div class="pb-feat-bg">${c.ico}</div>
+            <div class="pb-feat-overlay"></div>
+            <div class="pb-feat-content">
+              <div class="pb-feat-cat" style="background:${c.color}">${c.label}</div>
+              <div class="pb-feat-title">${p.title}</div>
+              <div class="pb-feat-meta"><span>📅 ${p.date}</span><span>❤️ ${p.likes}</span><span>💬 ${p.comments.length} komentar</span></div>
+            </div>
+          </div>`;
+        return `
+          <div class="pb-feat-sm" onclick="openArticle(${p.id})" style="background:${c.bgGrad}">
+            <div class="pb-feat-bg">${c.ico}</div>
+            <div class="pb-feat-overlay"></div>
+            <div class="pb-feat-content">
+              <div class="pb-feat-cat" style="background:${c.color};font-size:9px">${c.label}</div>
+              <div class="pb-feat-title">${p.title}</div>
+              <div class="pb-feat-meta"><span>📅 ${p.date}</span></div>
+            </div>
+          </div>`;
+      }).join('') + '</div>';
+  }
+
+  /* ═══════════════════════════
+     POST LIST
+  ═══════════════════════════ */
+  function renderList() {
+    const filtered = getFiltered();
+    const list = document.getElementById('postList');
+    const empty = document.getElementById('emptyState');
+    const loadWrap = document.getElementById('loadMoreWrap');
+
+    const shown = filtered.filter(p => !(activeFilter === 'semua' && !searchQuery && p.featured));
+    const page  = shown.slice(0, visibleCount);
+
+    list.innerHTML = '';
+    empty.classList.toggle('show', filtered.length === 0);
+    loadWrap.style.display = shown.length > visibleCount ? 'block' : 'none';
+
+    page.forEach(p => {
+      const c = CAT[p.cat] || {};
+      const el = document.createElement('div');
+      el.className = 'pb-post pb-fi';
+
+      el.innerHTML = `
+        <div class="pb-post-thumb" style="background:${c.bgGrad}">${c.ico}</div>
+        <div class="pb-post-body">
+          <div class="pb-post-cat-badge" style="background:${c.bg};color:${c.color};border:1px solid ${c.color}33">${c.label}</div>
+          <div class="pb-post-title">${p.title}</div>
+          <div class="pb-post-excerpt">${p.excerpt}</div>
+          <div class="pb-post-meta-row">
+            <span class="pb-post-date">${p.date} · ${p.author}</span>
+            <button class="pb-post-likes ${p._liked?'liked':''}" id="like-${p.id}" onclick="toggleLike(event,${p.id})">
+              ${p._liked ? '❤️' : '🤍'} ${p.likes}
+            </button>
+            <span class="pb-post-comments">💬 ${p.comments.length}</span>
+            <button class="pb-post-share" onclick="sharePost(event,'${p.title}')">↗ Bagikan</button>
+          </div>
+        </div>`;
+
+      el.querySelector('.pb-post-body .pb-post-title').addEventListener('click', () => openArticle(p.id));
+      el.querySelector('.pb-post-thumb').addEventListener('click', () => openArticle(p.id));
+
+      list.appendChild(el);
+      requestAnimationFrame(() => el.classList.add('in'));
+    });
+  }
+
+  function loadMore() {
+    visibleCount += 8;
+    renderList();
+  }
+
+  function render() {
+    renderFeatured();
+    renderList();
+    renderTrending();
+    renderCatCount();
+    document.getElementById('totalPost').textContent = POSTS.length;
+  }
+
+  /* ═══════════════════════════
+     LIKE
+  ═══════════════════════════ */
+  function toggleLike(e, id) {
+    e.stopPropagation();
+    const p = POSTS.find(x => x.id === id);
+    if (!p) return;
+    p._liked = !p._liked;
+    p.likes += p._liked ? 1 : -1;
+    const btn = document.getElementById('like-'+id);
+    if (btn) {
+      btn.classList.toggle('liked', p._liked);
+      btn.innerHTML = `${p._liked ? '❤️' : '🤍'} ${p.likes}`;
+    }
+    // Also update if modal open
+    if (openPostId === id) renderReactions(p);
+  }
+
+  /* ═══════════════════════════
+     SHARE
+  ═══════════════════════════ */
+  function sharePost(e, title) {
+    e && e.stopPropagation();
+    if (navigator.share) navigator.share({ title, url: window.location.href });
+    else { navigator.clipboard.writeText(window.location.href); showToast('📋 Link disalin!'); }
+  }
+
+  /* ═══════════════════════════
+     TRENDING
+  ═══════════════════════════ */
+  function renderTrending() {
+    const sorted = [...POSTS].sort((a,b) => b.likes - a.likes).slice(0,5);
+    document.getElementById('trendingList').innerHTML = sorted.map((p,i) => {
+      const c = CAT[p.cat] || {};
+      return `<div class="pb-trend-item" onclick="openArticle(${p.id})">
+        <div class="pb-trend-num">${i+1}</div>
+        <div><div class="pb-trend-title">${p.title}</div><div class="pb-trend-cat">${c.label} · ❤️ ${p.likes}</div></div>
+      </div>`;
+    }).join('');
+  }
+
+  /* ═══════════════════════════
+     CATEGORY COUNT
+  ═══════════════════════════ */
+  function renderCatCount() {
+    const counts = {};
+    POSTS.forEach(p => { counts[p.cat] = (counts[p.cat]||0)+1; });
+    document.getElementById('catCountList').innerHTML = Object.entries(counts)
+      .sort((a,b)=>b[1]-a[1])
+      .map(([cat,n]) => {
+        const c = CAT[cat]||{};
+        return `<div style="display:flex;align-items:center;justify-content:space-between;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.05);cursor:pointer" onclick="document.querySelector('.pb-cat[data-cat=${cat}]')?.click()">
+          <span style="font-family:var(--font-display);font-size:12px;font-weight:700;color:var(--text-secondary);display:flex;align-items:center;gap:7px">
+            <span style="width:8px;height:8px;border-radius:50%;background:${c.color};flex-shrink:0"></span>${c.label}
+          </span>
+          <span style="font-family:var(--font-display);font-size:11px;font-weight:800;color:var(--text-muted)">${n}</span>
+        </div>`;
+      }).join('');
+  }
+
+  /* ═══════════════════════════
+     PUBLISHER (WARGA)
+  ═══════════════════════════ */
+  function publishPost() {
+    const text = document.getElementById('composerText').value.trim();
+    const cat  = document.getElementById('composerCat').value;
+    if (!text) { showToast('⚠️ Tuliskan informasi terlebih dahulu.'); return; }
+
+    const newPost = {
+      id: Date.now(), cat, featured: false,
+      title: text.split('\n')[0].slice(0, 80) + (text.length > 80 ? '…' : ''),
+      excerpt: text.slice(0, 160),
+      content: text,
+      date: new Date().toLocaleDateString('id-ID',{day:'numeric',month:'short',year:'numeric'}),
+      author: 'Warga Desa', likes: 0, comments: [],
+    };
+    POSTS.unshift(newPost);
+    document.getElementById('composerText').value = '';
+    visibleCount = 8;
+    render();
+    showToast('✅ Informasi berhasil dibagikan!');
+  }
+
+  /* ═══════════════════════════
+     ARTICLE MODAL
+  ═══════════════════════════ */
+  function openArticle(id) {
+    const p = POSTS.find(x => x.id === id);
+    if (!p) return;
+    openPostId = id;
+    const c = CAT[p.cat] || {};
+
+    document.getElementById('amHero').style.background = c.bgGrad || '#111';
+    document.getElementById('amHero').innerHTML = `<span style="font-size:70px;position:relative;z-index:1">${c.ico}</span><div class="pb-am-hero-overlay"></div>`;
+
+    document.getElementById('amCat').textContent = c.label;
+    document.getElementById('amCat').style.cssText = `background:${c.bg};color:${c.color};border:1px solid ${c.color}44`;
+
+    document.getElementById('amTitle').textContent = p.title;
+    document.getElementById('amMeta').innerHTML = `<span>📅 ${p.date}</span><span>✍️ ${p.author}</span><span>❤️ ${p.likes} suka</span><span>💬 ${p.comments.length} komentar</span>`;
+
+    document.getElementById('amContent').innerHTML = p.content.split('\n').map(l => l ? `<p>${l}</p>` : '<br>').join('');
+
+    renderReactions(p);
+    renderComments(p);
+
+    document.getElementById('articleModal').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function renderReactions(p) {
+    document.getElementById('amReactions').innerHTML = `
+      <button class="pb-react-btn like ${p._liked?'active':''}" onclick="toggleLike(null,${p.id});renderReactions(POSTS.find(x=>x.id==${p.id}))">
+        ${p._liked?'❤️':'🤍'} Suka · ${p.likes}
+      </button>
+      <button class="pb-react-btn love" onclick="this.classList.toggle('active')">😍 Bagus</button>
+      <button class="pb-react-btn useful" onclick="this.classList.toggle('active')">💡 Bermanfaat</button>
+      <button class="pb-react-btn pb-react-share" onclick="sharePost(null,'${p.title.replace(/'/g,"\\'")}')">↗ Bagikan</button>`;
+  }
+
+  function renderComments(p) {
+    const list = document.getElementById('commentList');
+    list.innerHTML = p.comments.map(c => `
+      <div class="pb-comment">
+        <div class="pb-comment-avatar">${c.avatar||'👤'}</div>
+        <div class="pb-comment-bubble">
+          <div class="pb-comment-author">
+            ${c.author}
+            ${c.official ? '<span class="pb-comment-badge">✓ Perangkat Desa</span>' : ''}
+          </div>
+          <div class="pb-comment-text">${c.text}</div>
+          <div class="pb-comment-time">
+            ${c.time}
+            <span class="pb-comment-like" onclick="likeComment(${p.id},${c.id},this)">❤️ ${c.likes}</span>
+          </div>
+        </div>
+      </div>`).join('');
+  }
+
+  function likeComment(postId, commentId, el) {
+    const p = POSTS.find(x => x.id === postId);
+    const c = p?.comments.find(x => x.id === commentId);
+    if (!c) return;
+    c._liked = !c._liked;
+    c.likes += c._liked ? 1 : -1;
+    el.textContent = `❤️ ${c.likes}`;
+  }
+
+  function submitComment() {
+    const txt = document.getElementById('commentInput').value.trim();
+    if (!txt || !openPostId) return;
+    const p = POSTS.find(x => x.id === openPostId);
+    if (!p) return;
+    p.comments.push({ id: Date.now(), author:'Anda', avatar:'👤', text:txt, time:'Baru saja', likes:0 });
+    document.getElementById('commentInput').value = '';
+    renderComments(p);
+    document.getElementById('amMeta').innerHTML = `<span>📅 ${p.date}</span><span>✍️ ${p.author}</span><span>❤️ ${p.likes} suka</span><span>💬 ${p.comments.length} komentar</span>`;
+    // scroll to bottom of comment list
+    document.getElementById('commentList').lastElementChild?.scrollIntoView({ behavior:'smooth' });
+  }
+
+  function closeArticle() {
+    document.getElementById('articleModal').classList.remove('open');
+    document.body.style.overflow = '';
+    openPostId = null;
+    render(); // refresh list counts
+  }
+
+  document.getElementById('articleModal').addEventListener('click', e => {
+    if (e.target === document.getElementById('articleModal')) closeArticle();
+  });
+
+  /* ═══════════════════════════
+     TOAST
+  ═══════════════════════════ */
+  let _toastT;
+  function showToast(msg) {
+    clearTimeout(_toastT);
+    let t = document.getElementById('_toast');
+    if (!t) {
+      t = document.createElement('div');
+      t.id = '_toast';
+      t.style.cssText = 'position:fixed;bottom:28px;left:50%;transform:translateX(-50%) translateY(80px);background:rgba(16,14,10,.95);backdrop-filter:blur(14px);border:1px solid rgba(90,158,106,.3);border-radius:12px;padding:12px 20px;font-family:var(--font-display);font-size:12px;font-weight:700;color:var(--portal-accent);z-index:9999;transition:transform .35s cubic-bezier(.22,1,.36,1);white-space:nowrap;box-shadow:0 8px 30px rgba(0,0,0,.4)';
+      document.body.appendChild(t);
+    }
+    t.textContent = msg;
+    requestAnimationFrame(() => t.style.transform = 'translateX(-50%) translateY(0)');
+    _toastT = setTimeout(() => t.style.transform = 'translateX(-50%) translateY(80px)', 3000);
+  }
+
+  /* ═══════════════════════════
+     MISC
+  ═══════════════════════════ */
+  render();
+
+  // IntersectionObserver fade-in
+  const io = new IntersectionObserver(entries => entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); }), { threshold:.06 });
+  document.querySelectorAll('.pb-fi').forEach(el => io.observe(el));
+
+  // scroll bar
+  const bar = document.getElementById('scrollBar');
+  if (bar) window.addEventListener('scroll', () => { const h = document.documentElement.scrollHeight - window.innerHeight; bar.style.width = (h>0 ? window.scrollY/h*100 : 0)+'%'; }, { passive:true });
+  const topBtn = document.getElementById('topBtn');
+  if (topBtn) { window.addEventListener('scroll', () => topBtn.classList.toggle('visible', window.scrollY>400), {passive:true}); topBtn.addEventListener('click', () => window.scrollTo({top:0,behavior:'smooth'})); }
+  const hint = document.getElementById('scrollHint');
+  if (hint) { hint.classList.add('sh-visible'); window.addEventListener('scroll', () => hint.classList.remove('sh-visible'), {passive:true,once:true}); }
+  </script>
+
+  <!-- Lenis smooth scroll + GSAP ScrollTrigger -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="scroll-animations.js"></script>
+</body>
+</html>

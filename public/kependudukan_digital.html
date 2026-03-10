@@ -1,0 +1,995 @@
+<!doctype html>
+<html lang="id">
+<head>
+<style id="body-hidden">body{opacity:0!important;transition:none!important}</style>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="Kependudukan Digital Desa Lambai — Digital Vault & Verifikasi Mandiri Data Kependudukan"/>
+  <title>Kependudukan Digital — Desa Lambai</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Nunito:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+
+  <style>
+    /* ============================================================
+       kependudukan_digital.css
+       ============================================================ */
+
+    .kd-fi { opacity:0; transform:translateY(20px); transition:opacity .5s cubic-bezier(.22,1,.36,1), transform .5s cubic-bezier(.22,1,.36,1); }
+    .kd-fi--v { opacity:1; transform:none; }
+
+    /* ══ HERO ══ */
+    .kd-hero { position:relative; padding:112px 0 64px; overflow:hidden; }
+    .kd-hero-bg {
+      position:absolute; inset:0; z-index:0;
+      background:
+        radial-gradient(ellipse 65% 60% at 10% 25%, rgba(224,168,72,.12) 0%, transparent 55%),
+        radial-gradient(ellipse 50% 50% at 90% 75%, rgba(26,120,136,.09) 0%, transparent 55%),
+        linear-gradient(180deg, var(--bg-base) 0%, var(--bg-alt) 100%);
+    }
+    .kd-hero-grid {
+      position:absolute; inset:0; z-index:0; opacity:.035;
+      background-image:
+        linear-gradient(rgba(224,168,72,.9) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(224,168,72,.9) 1px, transparent 1px);
+      background-size:56px 56px;
+      mask-image:radial-gradient(ellipse 80% 80% at 50% 50%, black 20%, transparent 75%);
+    }
+    .kd-hero .container { position:relative; z-index:1; }
+
+    .kd-breadcrumb { display:flex; align-items:center; gap:8px; font-family:var(--font-display); font-size:11px; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; color:var(--text-dim); margin-bottom:24px; }
+    .kd-breadcrumb a { color:var(--gold); text-decoration:none; transition:var(--t); }
+    .kd-breadcrumb a:hover { color:var(--gold-bright); }
+
+    .kd-hero-kicker { display:inline-flex; align-items:center; gap:8px; font-family:var(--font-display); font-size:11px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:var(--gold); margin-bottom:18px; }
+    .kd-hero-kicker::before { content:''; width:6px; height:6px; border-radius:50%; background:var(--gold); box-shadow:0 0 8px rgba(224,168,72,.9); animation:pulse 2.2s ease infinite; }
+
+    .kd-hero h1 { font-family:var(--font-display); font-size:clamp(26px,4vw,50px); font-weight:900; letter-spacing:-.03em; color:var(--text-bright); line-height:1.1; margin-bottom:18px; }
+    .kd-hero h1 em { font-style:normal; background:linear-gradient(135deg, var(--gold) 0%, #F5D780 50%, var(--teal-bright) 100%); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+    .kd-hero-desc { font-family:var(--font-body); font-size:15px; color:var(--text-secondary); line-height:1.9; max-width:560px; margin-bottom:36px; }
+
+    /* Auth card */
+    .kd-auth-strip {
+      display:flex; align-items:center; gap:16px;
+      background:rgba(224,168,72,.07); border:1px solid rgba(224,168,72,.2);
+      border-radius:14px; padding:14px 20px; max-width:500px;
+    }
+    .kd-auth-ico { width:42px; height:42px; border-radius:11px; flex-shrink:0; background:rgba(224,168,72,.12); border:1px solid rgba(224,168,72,.22); display:flex; align-items:center; justify-content:center; font-size:20px; }
+    .kd-auth-title { font-family:var(--font-display); font-size:13px; font-weight:800; color:var(--gold); margin-bottom:3px; }
+    .kd-auth-sub { font-family:var(--font-body); font-size:12px; color:var(--text-muted); }
+
+    /* ══ LOGIN SCREEN ══ */
+    .kd-login-wrap { padding:40px 0 80px; }
+    .kd-login-card {
+      max-width:420px; margin:0 auto;
+      background:rgba(255,255,255,.03); border:1px solid rgba(255,255,255,.09);
+      border-radius:22px; padding:36px; position:relative; overflow:hidden;
+    }
+    .kd-login-card::before { content:''; position:absolute; top:0; left:0; right:0; height:2px; background:linear-gradient(90deg, var(--gold), var(--gold-bright), var(--teal-bright)); border-radius:22px 22px 0 0; }
+    .kd-lc-ico { width:56px; height:56px; border-radius:15px; background:rgba(224,168,72,.1); border:1px solid rgba(224,168,72,.22); display:flex; align-items:center; justify-content:center; font-size:26px; margin:0 auto 20px; }
+    .kd-lc-title { font-family:var(--font-display); font-size:20px; font-weight:900; color:var(--text-bright); text-align:center; margin-bottom:6px; }
+    .kd-lc-sub { font-family:var(--font-body); font-size:13px; color:var(--text-muted); text-align:center; margin-bottom:28px; }
+    .kd-lc-form { display:flex; flex-direction:column; gap:14px; }
+    .kd-fg { display:flex; flex-direction:column; gap:6px; }
+    .kd-label { font-family:var(--font-display); font-size:11px; font-weight:700; letter-spacing:.5px; color:var(--text-secondary); }
+    .kd-input {
+      background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.1);
+      border-radius:10px; padding:11px 14px; font-family:var(--font-body); font-size:14px;
+      color:var(--text-bright); outline:none; width:100%; transition:all .2s ease;
+    }
+    .kd-input::placeholder { color:var(--text-muted); }
+    .kd-input:focus { border-color:rgba(224,168,72,.4); background:rgba(255,255,255,.07); box-shadow:0 0 0 3px rgba(224,168,72,.08); }
+    .kd-btn-gold { display:flex; align-items:center; justify-content:center; gap:8px; background:linear-gradient(135deg, var(--gold) 0%, var(--gold-bright) 100%); color:#100E0A; font-family:var(--font-display); font-size:13px; font-weight:800; padding:13px; border-radius:11px; border:none; cursor:pointer; transition:all .25s ease; box-shadow:0 4px 20px rgba(224,168,72,.22); width:100%; letter-spacing:.3px; }
+    .kd-btn-gold:hover { transform:translateY(-2px); box-shadow:0 8px 28px rgba(224,168,72,.32); }
+    .kd-login-note { font-family:var(--font-body); font-size:11px; color:var(--text-muted); text-align:center; margin-top:14px; line-height:1.6; }
+    .kd-login-note a { color:var(--gold); text-decoration:none; }
+
+    /* ══ DASHBOARD ══ */
+    .kd-app { display:none; padding:32px 0 80px; }
+    .kd-app.active { display:block; }
+
+    /* Top bar */
+    .kd-topbar { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:14px; margin-bottom:32px; }
+    .kd-topbar-left { display:flex; align-items:center; gap:14px; }
+    .kd-avatar { width:46px; height:46px; border-radius:12px; background:linear-gradient(135deg, rgba(224,168,72,.2), rgba(26,120,136,.2)); border:2px solid rgba(224,168,72,.25); display:flex; align-items:center; justify-content:center; font-size:20px; flex-shrink:0; }
+    .kd-user-name { font-family:var(--font-display); font-size:16px; font-weight:800; color:var(--text-bright); }
+    .kd-user-nik { font-family:var(--font-display); font-size:11px; color:var(--text-muted); letter-spacing:.5px; }
+    .kd-topbar-right { display:flex; gap:8px; }
+    .kd-btn-sm { display:inline-flex; align-items:center; gap:6px; padding:8px 14px; border-radius:9px; font-family:var(--font-display); font-size:11px; font-weight:700; cursor:pointer; border:none; transition:all .2s ease; letter-spacing:.3px; }
+    .kd-btn-sm.ghost { background:rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.09); color:var(--text-secondary); }
+    .kd-btn-sm.ghost:hover { background:rgba(255,255,255,.08); color:var(--text-bright); }
+    .kd-btn-sm.danger { background:rgba(212,80,80,.1); border:1px solid rgba(212,80,80,.2); color:#E08080; }
+    .kd-btn-sm.danger:hover { background:rgba(212,80,80,.18); }
+
+    /* Tabs */
+    .kd-tabs { display:flex; gap:4px; background:rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.08); border-radius:13px; padding:4px; margin-bottom:28px; max-width:500px; }
+    .kd-tab { flex:1; font-family:var(--font-display); font-size:12px; font-weight:700; padding:9px 16px; border-radius:10px; cursor:pointer; color:var(--text-dim); transition:all .2s ease; border:none; background:transparent; letter-spacing:.3px; white-space:nowrap; }
+    .kd-tab:hover { color:var(--text-secondary); }
+    .kd-tab.active { background:rgba(224,168,72,.14); color:var(--gold); border:1px solid rgba(224,168,72,.25); }
+    .kd-tab-panel { display:none; }
+    .kd-tab-panel.active { display:block; animation:panelIn .3s ease; }
+    @keyframes panelIn { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:none; } }
+
+    /* ── TAB 1: DIGITAL VAULT ── */
+    .kd-vault-header { display:flex; align-items:flex-start; justify-content:space-between; flex-wrap:wrap; gap:16px; margin-bottom:24px; }
+    .kd-vault-info {}
+    .kd-vault-title { font-family:var(--font-display); font-size:18px; font-weight:900; color:var(--text-bright); margin-bottom:4px; }
+    .kd-vault-sub { font-family:var(--font-body); font-size:13px; color:var(--text-muted); }
+    .kd-storage-bar-wrap { margin-top:10px; max-width:280px; }
+    .kd-storage-text { display:flex; justify-content:space-between; font-family:var(--font-display); font-size:10px; font-weight:700; color:var(--text-muted); margin-bottom:5px; }
+    .kd-storage-bg { height:4px; background:rgba(255,255,255,.08); border-radius:4px; overflow:hidden; }
+    .kd-storage-fill { height:100%; border-radius:4px; background:linear-gradient(90deg, var(--gold), var(--gold-bright)); width:23%; transition:width 1s ease; }
+
+    /* Doc grid */
+    .kd-doc-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(200px, 1fr)); gap:14px; }
+    .kd-doc-card {
+      background:rgba(255,255,255,.03); border:1px solid rgba(255,255,255,.08);
+      border-radius:16px; padding:20px; cursor:pointer;
+      transition:all .25s cubic-bezier(.22,1,.36,1);
+      position:relative; overflow:hidden;
+    }
+    .kd-doc-card:hover { background:rgba(255,255,255,.06); transform:translateY(-3px); box-shadow:0 8px 32px rgba(0,0,0,.2); }
+    .kd-doc-card.has-file { border-color:rgba(90,158,106,.22); }
+    .kd-doc-card.has-file:hover { border-color:rgba(90,158,106,.35); }
+    .kd-doc-status {
+      position:absolute; top:12px; right:12px;
+      width:20px; height:20px; border-radius:50%; font-size:10px;
+      display:flex; align-items:center; justify-content:center;
+    }
+    .kd-doc-status.ok { background:rgba(90,158,106,.15); border:1px solid rgba(90,158,106,.3); color:var(--green-bright); }
+    .kd-doc-status.empty { background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.1); color:var(--text-muted); }
+    .kd-doc-ico { font-size:28px; margin-bottom:10px; }
+    .kd-doc-name { font-family:var(--font-display); font-size:13px; font-weight:800; color:var(--text-bright); margin-bottom:3px; }
+    .kd-doc-meta { font-family:var(--font-body); font-size:11px; color:var(--text-muted); }
+    .kd-doc-actions { display:flex; gap:6px; margin-top:12px; }
+    .kd-doc-btn { flex:1; font-family:var(--font-display); font-size:10px; font-weight:700; padding:6px 8px; border-radius:7px; cursor:pointer; border:none; transition:all .2s ease; text-align:center; }
+    .kd-doc-btn.upload { background:rgba(224,168,72,.12); border:1px solid rgba(224,168,72,.22); color:var(--gold); }
+    .kd-doc-btn.upload:hover { background:rgba(224,168,72,.2); }
+    .kd-doc-btn.view { background:rgba(26,120,136,.12); border:1px solid rgba(26,120,136,.22); color:var(--teal-bright); }
+    .kd-doc-btn.view:hover { background:rgba(26,120,136,.2); }
+    .kd-doc-btn.del { background:rgba(200,80,80,.08); border:1px solid rgba(200,80,80,.18); color:#D08080; }
+    .kd-doc-btn.del:hover { background:rgba(200,80,80,.16); }
+
+    /* Upload add card */
+    .kd-doc-add {
+      background:rgba(255,255,255,.02); border:1.5px dashed rgba(255,255,255,.1);
+      border-radius:16px; padding:20px; cursor:pointer;
+      display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px;
+      transition:all .25s ease; min-height:140px;
+    }
+    .kd-doc-add:hover { border-color:rgba(224,168,72,.35); background:rgba(224,168,72,.03); }
+    .kd-doc-add-ico { font-size:24px; opacity:.5; }
+    .kd-doc-add-text { font-family:var(--font-display); font-size:11px; font-weight:700; color:var(--text-muted); }
+
+    /* Vault info strip */
+    .kd-vault-tip {
+      display:flex; align-items:flex-start; gap:12px;
+      background:rgba(26,120,136,.07); border:1px solid rgba(26,120,136,.16); border-radius:13px; padding:14px 18px; margin-top:24px;
+    }
+    .kd-vault-tip-ico { font-size:18px; flex-shrink:0; margin-top:1px; }
+    .kd-vault-tip-text { font-family:var(--font-body); font-size:13px; color:var(--text-secondary); line-height:1.7; }
+    .kd-vault-tip-text strong { color:var(--teal-bright); font-weight:700; }
+
+    /* ── TAB 2: PROFIL ── */
+    .kd-profil-grid { display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+    .kd-profil-card {
+      background:rgba(255,255,255,.03); border:1px solid rgba(255,255,255,.08);
+      border-radius:18px; padding:24px;
+    }
+    .kd-profil-card-title { font-family:var(--font-display); font-size:11px; font-weight:800; letter-spacing:1px; text-transform:uppercase; color:var(--text-muted); margin-bottom:18px; display:flex; align-items:center; gap:7px; }
+    .kd-profil-field { display:flex; flex-direction:column; gap:3px; padding:10px 0; border-bottom:1px solid rgba(255,255,255,.05); }
+    .kd-profil-field:last-child { border-bottom:none; }
+    .kd-profil-lbl { font-family:var(--font-display); font-size:10px; font-weight:700; letter-spacing:1px; text-transform:uppercase; color:var(--text-muted); }
+    .kd-profil-val { font-family:var(--font-body); font-size:14px; font-weight:600; color:var(--text-bright); }
+
+    /* ── TAB 3: VERIFIKASI MANDIRI ── */
+    .kd-vman-header { margin-bottom:24px; }
+    .kd-vman-title { font-family:var(--font-display); font-size:18px; font-weight:900; color:var(--text-bright); margin-bottom:6px; }
+    .kd-vman-sub { font-family:var(--font-body); font-size:13px; color:var(--text-muted); max-width:540px; }
+
+    /* Request list */
+    .kd-req-list { display:flex; flex-direction:column; gap:12px; margin-bottom:24px; }
+    .kd-req-item {
+      display:flex; align-items:flex-start; gap:14px;
+      background:rgba(255,255,255,.03); border:1px solid rgba(255,255,255,.08);
+      border-radius:14px; padding:16px;
+    }
+    .kd-req-status-dot { width:10px; height:10px; border-radius:50%; flex-shrink:0; margin-top:4px; }
+    .kd-req-status-dot.pending { background:rgba(224,168,72,.9); box-shadow:0 0 6px rgba(224,168,72,.6); }
+    .kd-req-status-dot.approved { background:rgba(90,158,106,.9); box-shadow:0 0 6px rgba(90,158,106,.6); }
+    .kd-req-status-dot.rejected { background:rgba(200,80,80,.9); box-shadow:0 0 6px rgba(200,80,80,.6); }
+    .kd-req-body { flex:1; }
+    .kd-req-type { font-family:var(--font-display); font-size:13px; font-weight:800; color:var(--text-bright); margin-bottom:3px; }
+    .kd-req-detail { font-family:var(--font-body); font-size:12px; color:var(--text-secondary); margin-bottom:6px; }
+    .kd-req-meta { display:flex; gap:10px; flex-wrap:wrap; }
+    .kd-req-badge { display:inline-flex; align-items:center; gap:4px; font-family:var(--font-display); font-size:10px; font-weight:700; padding:3px 9px; border-radius:99px; }
+    .badge-pending { background:rgba(224,168,72,.1); color:var(--gold); border:1px solid rgba(224,168,72,.22); }
+    .badge-approved { background:rgba(90,158,106,.1); color:var(--green-bright); border:1px solid rgba(90,158,106,.22); }
+    .badge-rejected { background:rgba(200,80,80,.1); color:#E09090; border:1px solid rgba(200,80,80,.2); }
+    .kd-req-date { font-family:var(--font-display); font-size:10px; color:var(--text-muted); }
+
+    /* New request form */
+    .kd-new-req {
+      background:rgba(224,168,72,.05); border:1px solid rgba(224,168,72,.16);
+      border-radius:18px; padding:24px;
+    }
+    .kd-new-req-title { font-family:var(--font-display); font-size:13px; font-weight:800; letter-spacing:.5px; color:var(--gold); margin-bottom:18px; display:flex; align-items:center; gap:8px; }
+    .kd-new-form { display:flex; flex-direction:column; gap:14px; }
+    .kd-form-row { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+    .kd-select { background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.1); border-radius:10px; padding:11px 14px; font-family:var(--font-body); font-size:14px; color:var(--text-bright); outline:none; width:100%; transition:all .2s ease; cursor:pointer; -webkit-appearance:none; }
+    .kd-select option { background:#1A1810; }
+    .kd-select:focus { border-color:rgba(224,168,72,.4); box-shadow:0 0 0 3px rgba(224,168,72,.08); }
+    .kd-diff-row {
+      display:grid; grid-template-columns:1fr 24px 1fr; gap:8px; align-items:center;
+    }
+    .kd-diff-arrow { text-align:center; color:var(--text-dim); font-size:16px; }
+    .kd-field-old { background:rgba(200,80,80,.06); border-color:rgba(200,80,80,.18) !important; }
+    .kd-field-new { background:rgba(90,158,106,.06); border-color:rgba(90,158,106,.18) !important; }
+    .kd-field-lbl { font-family:var(--font-display); font-size:10px; font-weight:700; letter-spacing:.5px; color:var(--text-muted); margin-bottom:4px; }
+    .kd-textarea { background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.1); border-radius:10px; padding:11px 14px; font-family:var(--font-body); font-size:14px; color:var(--text-bright); outline:none; width:100%; transition:all .2s ease; resize:vertical; min-height:80px; line-height:1.6; }
+    .kd-textarea::placeholder { color:var(--text-muted); }
+    .kd-textarea:focus { border-color:rgba(224,168,72,.4); box-shadow:0 0 0 3px rgba(224,168,72,.08); }
+    .kd-field-old:focus { border-color:rgba(200,80,80,.35) !important; }
+    .kd-field-new:focus { border-color:rgba(90,158,106,.35) !important; }
+
+    /* Upload kecil */
+    .kd-upload-sm { display:flex; align-items:center; gap:12px; background:rgba(255,255,255,.03); border:1.5px dashed rgba(255,255,255,.1); border-radius:10px; padding:12px 16px; cursor:pointer; transition:all .2s ease; position:relative; }
+    .kd-upload-sm:hover { border-color:rgba(224,168,72,.3); background:rgba(224,168,72,.03); }
+    .kd-upload-sm input { position:absolute; inset:0; opacity:0; cursor:pointer; width:100%; height:100%; }
+    .kd-upload-sm-ico { font-size:18px; flex-shrink:0; }
+    .kd-upload-sm-text { font-family:var(--font-display); font-size:12px; font-weight:700; color:var(--text-secondary); }
+    .kd-upload-sm-sub { font-family:var(--font-body); font-size:10px; color:var(--text-muted); margin-top:1px; }
+
+    /* Notif warning */
+    .kd-warn { display:flex; align-items:flex-start; gap:10px; background:rgba(224,168,72,.07); border:1px solid rgba(224,168,72,.18); border-radius:11px; padding:13px 16px; }
+    .kd-warn-ico { font-size:16px; flex-shrink:0; }
+    .kd-warn-text { font-family:var(--font-body); font-size:12px; color:var(--text-secondary); line-height:1.7; }
+    .kd-warn-text strong { color:var(--gold); }
+
+    /* Success toast */
+    .kd-toast {
+      position:fixed; bottom:32px; left:50%; transform:translateX(-50%) translateY(100px);
+      background:rgba(16,14,10,.95); backdrop-filter:blur(16px);
+      border:1px solid rgba(90,158,106,.35); border-radius:14px;
+      padding:14px 24px; display:flex; align-items:center; gap:12px;
+      font-family:var(--font-display); font-size:13px; font-weight:700; color:var(--green-bright);
+      z-index:9999; box-shadow:0 8px 40px rgba(0,0,0,.5);
+      transition:transform .4s cubic-bezier(.22,1,.36,1);
+      white-space:nowrap;
+    }
+    .kd-toast.show { transform:translateX(-50%) translateY(0); }
+
+    /* ── MODAL: doc viewer ── */
+    .kd-modal-bg { position:fixed; inset:0; background:rgba(0,0,0,.7); backdrop-filter:blur(6px); z-index:1000; display:none; align-items:center; justify-content:center; padding:20px; }
+    .kd-modal-bg.open { display:flex; animation:fadeIn .2s ease; }
+    @keyframes fadeIn { from{opacity:0} to{opacity:1} }
+    .kd-modal { background:var(--bg-surface); border:1px solid rgba(255,255,255,.1); border-radius:20px; padding:28px; max-width:460px; width:100%; position:relative; }
+    .kd-modal-title { font-family:var(--font-display); font-size:16px; font-weight:900; color:var(--text-bright); margin-bottom:6px; }
+    .kd-modal-sub { font-family:var(--font-body); font-size:13px; color:var(--text-muted); margin-bottom:24px; }
+    .kd-modal-preview {
+      width:100%; height:180px; border-radius:12px; background:rgba(255,255,255,.04);
+      border:1px dashed rgba(255,255,255,.1); display:flex; align-items:center; justify-content:center;
+      flex-direction:column; gap:8px; margin-bottom:20px;
+      font-family:var(--font-display); font-size:12px; color:var(--text-muted);
+    }
+    .kd-modal-preview .ico { font-size:36px; }
+    .kd-modal-close { position:absolute; top:16px; right:16px; width:32px; height:32px; border-radius:8px; background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.1); cursor:pointer; display:flex; align-items:center; justify-content:center; color:var(--text-secondary); font-size:18px; line-height:1; transition:all .2s ease; }
+    .kd-modal-close:hover { background:rgba(255,255,255,.12); color:var(--text-bright); }
+    .kd-modal-meta { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+    .kd-modal-meta-item { background:rgba(255,255,255,.03); border-radius:9px; padding:10px 12px; }
+    .kd-modal-meta-lbl { font-family:var(--font-display); font-size:9px; font-weight:800; letter-spacing:1px; text-transform:uppercase; color:var(--text-muted); margin-bottom:3px; }
+    .kd-modal-meta-val { font-family:var(--font-body); font-size:12px; font-weight:600; color:var(--text-bright); }
+
+    /* ── Responsive ── */
+    @media (max-width:760px) {
+      .kd-profil-grid { grid-template-columns:1fr; }
+      .kd-form-row { grid-template-columns:1fr; }
+      .kd-diff-row { grid-template-columns:1fr; }
+      .kd-diff-arrow { display:none; }
+      .kd-doc-grid { grid-template-columns:1fr 1fr; }
+    }
+    @media (max-width:480px) {
+      .kd-doc-grid { grid-template-columns:1fr; }
+      .kd-tabs { max-width:100%; }
+    }
+  </style>
+</head>
+<body>
+<script src="loader.js"></script>
+
+  <div class="scroll-progress"><div class="scroll-progress-bar" id="scrollBar"></div></div>
+
+  <!-- ═══ TOOLBAR ═══ -->
+  <div class="ft-bar" id="ftBar">
+    <button class="ft-btn" id="ftLang" aria-label="Ganti Bahasa" data-tooltip="Bahasa Indonesia">
+      <svg class="ft-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+      <span class="ft-label">ID</span>
+    </button>
+    <div class="ft-divider"></div>
+    <button class="ft-btn" id="ftTheme" aria-label="Ganti Tema" data-tooltip="Mode Gelap">
+      <svg class="ft-icon ft-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      <svg class="ft-icon ft-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:none"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+    </button>
+    <div class="ft-divider"></div>
+    <button class="ft-btn" id="ftUser" aria-label="Akun" data-tooltip="Akun Warga">
+      <svg class="ft-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+    </button>
+    <div class="ft-tooltip" id="ftTooltip"></div>
+  </div>
+
+  <!-- ═══ SIDEBAR ═══ -->
+  <aside class="sidebar" id="sidebar">
+    <a href="index.html#home" class="sb-logo" data-tip="Desa Lambai">
+      <svg width="32" height="32" viewBox="0 0 34 34" fill="none"><circle cx="17" cy="17" r="17" fill="rgba(90,158,106,0.2)"/><circle cx="17" cy="17" r="17" stroke="#5A9E6A" stroke-width="1.2" fill="none"/><path d="M17 5 L20.5 12.5 L28.5 12.5 L22.5 17.5 L24.5 25 L17 21 L9.5 25 L11.5 17.5 L5.5 12.5 L13.5 12.5 Z" fill="#5A9E6A" opacity="0.9"/><circle cx="17" cy="17" r="3.5" fill="#E0A848"/></svg>
+    </a>
+    <div class="sb-divider"></div>
+    <nav class="sb-nav">
+      <button class="sb-btn" data-tip="Beranda" data-href="index.html#home">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      </button>
+      <button class="sb-btn sb-active sb-has-drop" data-tip="Layanan" data-drop="drop-layanan">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+        <span class="sb-dot"></span>
+      </button>
+      <button class="sb-btn" data-tip="Berita" data-href="index.html#berita">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+      </button>
+      <button class="sb-btn sb-has-drop" data-tip="Profil Desa" data-drop="drop-profil">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        <span class="sb-dot"></span>
+      </button>
+    </nav>
+    <div class="sb-bottom">
+      <div class="sb-divider"></div>
+      <button class="sb-btn" data-tip="Kontak" data-href="index.html#kontak">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+      </button>
+      <button class="sb-btn sb-has-drop sb-info-btn" data-tip="Info Desa" data-drop="drop-info">
+        <svg width="18" height="18" viewBox="0 0 34 34" fill="none"><circle cx="17" cy="17" r="16" fill="rgba(90,158,106,0.25)" stroke="#5A9E6A" stroke-width="1.5"/><path d="M17 6 L19.5 11.5 L25.5 11.5 L20.5 15.5 L22 21 L17 18 L12 21 L13.5 15.5 L8.5 11.5 L14.5 11.5 Z" fill="#5A9E6A"/><circle cx="17" cy="15" r="2.5" fill="#E0A848"/></svg>
+      </button>
+    </div>
+  </aside>
+
+  <!-- ═══ DROPDOWNS ═══ -->
+  <div class="sb-dropdown" id="drop-layanan">
+    <div class="sbd-head"><span class="sbd-title">Layanan Cepat</span><span class="sbd-sub">Akses layanan desa</span></div>
+    <div class="sbd-list">
+      <a href="surat_online.html" class="sbd-item">
+        <div class="sbd-ico" style="--ic:#E0A848;--ib:rgba(224,168,72,0.12)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--ic)" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><line x1="9" y1="15" x2="15" y2="15"/></svg></div>
+        <div><span class="sbd-iname">Surat Online</span><span class="sbd-idesc">Pengajuan surat keterangan</span></div>
+      </a>
+      <a href="kependudukan_digital.html" class="sbd-item">
+        <div class="sbd-ico" style="--ic:#50C8B8;--ib:rgba(80,200,184,0.12)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--ic)" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
+        <div><span class="sbd-iname">Kependudukan Digital</span><span class="sbd-idesc">Ruang penyimpanan digital</span></div>
+      </a>
+      <a href="index.html#kontak" class="sbd-item">
+        <div class="sbd-ico" style="--ic:#8FD890;--ib:rgba(143,216,144,0.12)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--ic)" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+        <div><span class="sbd-iname">Aspirasi</span><span class="sbd-idesc">Sampaikan pendapat</span></div>
+      </a>
+    </div>
+  </div>
+  <div class="sb-dropdown" id="drop-profil">
+    <div class="sbd-head"><span class="sbd-title">Profil Desa</span><span class="sbd-sub">Tentang Desa Lambai</span></div>
+    <div class="sbd-list">
+      <a href="tentang_desa.html" class="sbd-item"><div class="sbd-ico" style="--ic:#5A9E6A;--ib:rgba(90,158,106,0.12)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--ic)" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></div><div><span class="sbd-iname">Tentang Desa</span><span class="sbd-idesc">Sejarah & Visi Misi</span></div></a>
+      <a href="struktur_pemerintahan.html" class="sbd-item"><div class="sbd-ico" style="--ic:#E0A848;--ib:rgba(224,168,72,0.12)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--ic)" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg></div><div><span class="sbd-iname">Perangkat Desa</span><span class="sbd-idesc">Struktur pemerintahan</span></div></a>
+      <a href="potensi_desa.html" class="sbd-item"><div class="sbd-ico" style="--ic:#1A7888;--ib:rgba(26,120,136,0.12)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--ic)" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div><div><span class="sbd-iname">Potensi Desa</span><span class="sbd-idesc">Ekonomi & wisata</span></div></a>
+    </div>
+  </div>
+  <div class="sb-dropdown" id="drop-info">
+    <div class="sbd-info-card">
+      <div class="sbd-logo-row"><svg width="36" height="36" viewBox="0 0 34 34" fill="none"><circle cx="17" cy="17" r="17" fill="rgba(90,158,106,0.18)"/><circle cx="17" cy="17" r="17" stroke="#5A9E6A" stroke-width="1" fill="none"/><path d="M17 5 L20.5 12.5 L28.5 12.5 L22.5 17.5 L24.5 25 L17 21 L9.5 25 L11.5 17.5 L5.5 12.5 L13.5 12.5 Z" fill="#5A9E6A" opacity="0.9"/><circle cx="17" cy="17" r="3.5" fill="#E0A848"/></svg><div><div class="sbd-vname">Desa Lambai</div><div class="sbd-vtype">Pemerintah Desa Resmi</div></div></div>
+      <div class="sbd-vdesc">Kecamatan Lambai · Kab. Kolaka Utara · Sulawesi Tenggara</div>
+    </div>
+    <div class="sbd-stats-row"><div class="sbd-stat"><span class="sbd-sn">3.247</span><span class="sbd-sl">Jiwa</span></div><div class="sbd-stat"><span class="sbd-sn">896</span><span class="sbd-sl">KK</span></div><div class="sbd-stat"><span class="sbd-sn">4</span><span class="sbd-sl">Dusun</span></div></div>
+    <div class="sbd-links"><span class="sbd-link sbd-version">v1.0 · 2024</span></div>
+  </div>
+
+  <div class="sb-tooltip" id="sbTooltip"></div>
+  <div class="sb-overlay" id="sbOverlay"></div>
+  <button class="mob-toggle" id="mobToggle" aria-label="Menu">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+  </button>
+
+  <main class="page-wrapper">
+    <!-- ═══ HERO ═══ -->
+    <section class="kd-hero">
+      <div class="kd-hero-bg"></div>
+      <div class="kd-hero-grid"></div>
+      <div class="container">
+        <div class="kd-breadcrumb"><a href="index.html">Beranda</a><span>›</span><span>Kependudukan Digital</span></div>
+        <div class="kd-hero-kicker">Layanan Digital</div>
+        <h1>Kependudukan <em>Digital</em><br>Desa Lambai</h1>
+        <p class="kd-hero-desc">Simpan dokumen kependudukan Anda secara aman di Vault Digital, dan ajukan perbaikan data mandiri langsung kepada perangkat desa tanpa perlu datang ke kantor.</p>
+        <div class="kd-auth-strip">
+          <div class="kd-auth-ico">🔐</div>
+          <div>
+            <div class="kd-auth-title">Akses Pribadi & Terenkripsi</div>
+            <div class="kd-auth-sub">Data Anda hanya bisa diakses oleh Anda dan admin desa yang berwenang</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ LOGIN SCREEN ═══ -->
+    <section class="kd-login-wrap" id="loginSection">
+      <div class="container">
+        <div class="kd-login-card kd-fi">
+          <div class="kd-lc-ico">🪪</div>
+          <div class="kd-lc-title">Masuk ke Akun Warga</div>
+          <div class="kd-lc-sub">Gunakan NIK dan tanggal lahir Anda yang terdaftar di Desa Lambai</div>
+          <form class="kd-lc-form" id="loginForm">
+            <div class="kd-fg">
+              <label class="kd-label">Nomor Induk Kependudukan (NIK)</label>
+              <input class="kd-input" id="loginNik" type="text" maxlength="16" placeholder="Masukkan 16 digit NIK" required/>
+            </div>
+            <div class="kd-fg">
+              <label class="kd-label">Tanggal Lahir</label>
+              <input class="kd-input" id="loginDob" type="date" required/>
+            </div>
+            <div id="loginError" style="display:none; font-family:var(--font-body); font-size:12px; color:#E09090; background:rgba(200,80,80,.08); border:1px solid rgba(200,80,80,.18); border-radius:8px; padding:10px 14px; line-height:1.5;"></div>
+            <button type="submit" class="kd-btn-gold">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              Masuk ke Vault Saya
+            </button>
+          </form>
+          <div class="kd-login-note">
+            Belum terdaftar? <a href="index.html#kontak">Hubungi kantor desa</a> untuk aktivasi akun.<br>
+            <span style="opacity:.6">Gunakan NIK: <strong>3317xxxxxxxxxxxx</strong> untuk demo</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ APP DASHBOARD ═══ -->
+    <section class="kd-app" id="appSection">
+      <div class="container">
+
+        <!-- Top bar -->
+        <div class="kd-topbar">
+          <div class="kd-topbar-left">
+            <div class="kd-avatar" id="userAvatar">👤</div>
+            <div>
+              <div class="kd-user-name" id="userName">—</div>
+              <div class="kd-user-nik" id="userNik">NIK: —</div>
+            </div>
+          </div>
+          <div class="kd-topbar-right">
+            <button class="kd-btn-sm ghost" onclick="showTab('profil')">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              Profil
+            </button>
+            <button class="kd-btn-sm danger" onclick="logout()">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+              Keluar
+            </button>
+          </div>
+        </div>
+
+        <!-- Tabs -->
+        <div class="kd-tabs">
+          <button class="kd-tab active" onclick="showTab('vault')" id="tab-vault">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="display:inline;vertical-align:-2px;margin-right:5px"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            Digital Vault
+          </button>
+          <button class="kd-tab" onclick="showTab('verifikasi')" id="tab-verifikasi">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="display:inline;vertical-align:-2px;margin-right:5px"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+            Verifikasi Mandiri
+          </button>
+          <button class="kd-tab" onclick="showTab('profil')" id="tab-profil">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="display:inline;vertical-align:-2px;margin-right:5px"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            Profil Saya
+          </button>
+        </div>
+
+        <!-- ══ TAB: VAULT ══ -->
+        <div class="kd-tab-panel active" id="panel-vault">
+          <div class="kd-vault-header">
+            <div class="kd-vault-info">
+              <div class="kd-vault-title">Vault Dokumen Saya</div>
+              <div class="kd-vault-sub">Simpan scan dokumen kependudukan Anda sekali, gunakan berkali-kali.</div>
+              <div class="kd-storage-bar-wrap">
+                <div class="kd-storage-text"><span>Penyimpanan terpakai</span><span id="storageUsed">2,3 MB / 10 MB</span></div>
+                <div class="kd-storage-bg"><div class="kd-storage-fill" id="storageFill"></div></div>
+              </div>
+            </div>
+            <button class="kd-btn-sm ghost" onclick="document.getElementById('addDocInput').click()">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              Tambah Dokumen
+            </button>
+            <input type="file" id="addDocInput" accept=".jpg,.jpeg,.png,.pdf" style="display:none" onchange="addNewDoc(this)"/>
+          </div>
+
+          <div class="kd-doc-grid" id="docGrid">
+            <!-- JS generated -->
+          </div>
+
+          <div class="kd-vault-tip">
+            <div class="kd-vault-tip-ico">💡</div>
+            <div class="kd-vault-tip-text">Dokumen yang tersimpan di Vault akan <strong>otomatis digunakan</strong> saat Anda mengajukan surat melalui <a href="surat_online.html" style="color:var(--teal-bright); text-decoration:none;">Surat Online</a> — tidak perlu upload ulang setiap kali. Dokumen dienkripsi dan hanya bisa diakses oleh Anda.</div>
+          </div>
+        </div>
+
+        <!-- ══ TAB: VERIFIKASI MANDIRI ══ -->
+        <div class="kd-tab-panel" id="panel-verifikasi">
+          <div class="kd-vman-header">
+            <div class="kd-vman-title">Verifikasi & Perbaikan Data</div>
+            <div class="kd-vman-sub">Temukan ketidaksesuaian pada data kependudukan Anda? Ajukan perbaikan secara mandiri. Admin desa akan meninjau dan menyetujui perubahan dalam 2×24 jam kerja.</div>
+          </div>
+
+          <!-- Riwayat pengajuan -->
+          <div style="font-family:var(--font-display); font-size:11px; font-weight:800; letter-spacing:1px; text-transform:uppercase; color:var(--text-muted); margin-bottom:12px;">Riwayat Pengajuan</div>
+          <div class="kd-req-list" id="reqList">
+            <!-- JS generated -->
+          </div>
+
+          <!-- Form pengajuan baru -->
+          <div class="kd-new-req">
+            <div class="kd-new-req-title">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              Ajukan Perbaikan Data Baru
+            </div>
+            <form class="kd-new-form" id="reqForm">
+              <div class="kd-fg">
+                <label class="kd-label">Jenis Data yang Ingin Diperbaiki</label>
+                <select class="kd-select" id="reqType" onchange="updateDiffFields()" required>
+                  <option value="">Pilih jenis perbaikan...</option>
+                  <option value="nama">Nama Lengkap</option>
+                  <option value="alamat">Alamat / Domisili</option>
+                  <option value="ttl">Tempat & Tanggal Lahir</option>
+                  <option value="pekerjaan">Pekerjaan</option>
+                  <option value="status">Status Perkawinan</option>
+                  <option value="agama">Agama</option>
+                  <option value="lainnya">Data Lainnya</option>
+                </select>
+              </div>
+
+              <!-- Diff fields -->
+              <div id="diffSection" style="display:none;">
+                <div class="kd-field-lbl" style="margin-bottom:8px;" id="diffLabel">Perubahan Data</div>
+                <div class="kd-diff-row">
+                  <div>
+                    <div class="kd-field-lbl" style="color:rgba(200,80,80,.8)">📋 Data Saat Ini (Salah)</div>
+                    <input class="kd-input kd-field-old" type="text" id="diffOld" placeholder="Data yang tercatat di KTP/KK saat ini" required/>
+                  </div>
+                  <div class="kd-diff-arrow">→</div>
+                  <div>
+                    <div class="kd-field-lbl" style="color:rgba(90,158,106,.9)">✏️ Data Seharusnya (Benar)</div>
+                    <input class="kd-input kd-field-new" type="text" id="diffNew" placeholder="Data yang benar sesuai dokumen pendukung" required/>
+                  </div>
+                </div>
+              </div>
+
+              <div id="alasanSection" style="display:none;">
+                <div class="kd-fg">
+                  <label class="kd-label">Alasan / Penjelasan Perbaikan</label>
+                  <textarea class="kd-textarea" id="reqAlasan" placeholder="Jelaskan mengapa data ini perlu diperbaiki dan bagaimana kesalahan ini terjadi..." required></textarea>
+                </div>
+
+                <div class="kd-fg">
+                  <label class="kd-label">Upload Dokumen Pendukung <span style="color:var(--gold)">*</span></label>
+                  <div class="kd-warn" style="margin-bottom:10px;">
+                    <div class="kd-warn-ico">⚠️</div>
+                    <div class="kd-warn-text">Lampirkan dokumen yang membuktikan kebenaran data baru (contoh: <strong>akta kelahiran, ijazah, buku nikah, atau KK lama</strong>). Pengajuan tanpa dokumen pendukung tidak akan diproses.</div>
+                  </div>
+                  <div class="kd-upload-sm" id="reqUploadArea">
+                    <input type="file" id="reqUpload" accept=".jpg,.jpeg,.png,.pdf" multiple onchange="handleReqUpload(this)"/>
+                    <div class="kd-upload-sm-ico">📎</div>
+                    <div>
+                      <div class="kd-upload-sm-text">Klik untuk upload dokumen pendukung</div>
+                      <div class="kd-upload-sm-sub">JPG, PNG, PDF · Maks. 5MB</div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="kd-fg" style="display:flex; gap:12px; align-items:flex-start; flex-wrap:wrap; padding-top:4px;">
+                  <button type="submit" class="kd-btn-gold" style="max-width:240px;">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                    Kirim Pengajuan Perbaikan
+                  </button>
+                  <div style="font-family:var(--font-body); font-size:12px; color:var(--text-muted); line-height:1.6; padding-top:4px;">Pengajuan akan ditinjau admin desa<br>dalam <strong style="color:var(--gold)">2×24 jam kerja</strong>.</div>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- ══ TAB: PROFIL ══ -->
+        <div class="kd-tab-panel" id="panel-profil">
+          <div class="kd-profil-grid" id="profilGrid">
+            <!-- JS generated -->
+          </div>
+          <div style="margin-top:20px; padding:18px; background:rgba(90,158,106,.06); border:1px solid rgba(90,158,106,.16); border-radius:14px; font-family:var(--font-body); font-size:13px; color:var(--text-secondary); line-height:1.7;">
+            📌 Data profil bersumber dari database kependudukan Desa Lambai. Jika ada ketidaksesuaian, gunakan fitur <strong style="color:var(--green-bright)">Verifikasi Mandiri</strong> untuk mengajukan perbaikan.
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- ═══ FOOTER ═══ -->
+  <footer class="footer">
+    <div class="footer-top"><div class="container"><div class="footer-grid">
+      <div class="f-brand">
+        <div class="f-logo-row"><svg width="38" height="38" viewBox="0 0 34 34" fill="none"><circle cx="17" cy="17" r="17" fill="rgba(90,158,106,0.18)"/><circle cx="17" cy="17" r="17" stroke="#5A9E6A" stroke-width="1" fill="none"/><path d="M17 5 L20.5 12.5 L28.5 12.5 L22.5 17.5 L24.5 25 L17 21 L9.5 25 L11.5 17.5 L5.5 12.5 L13.5 12.5 Z" fill="#5A9E6A" opacity="0.9"/><circle cx="17" cy="17" r="3.5" fill="#E0A848"/></svg><div><span class="f-name">Desa Lambai</span><span class="f-subname">Kab. Kolaka Utara</span></div></div>
+        <p class="f-desc">Website resmi Pemerintah Desa Lambai, Kecamatan Lambai, Kabupaten Kolaka Utara, Provinsi Sulawesi Tenggara.</p>
+        <p class="f-motto">"Bersatu Membangun Desa Lambai yang Maju dan Sejahtera"</p>
+      </div>
+      <div class="f-col"><h4>Navigasi</h4><ul><li><a href="index.html">Beranda</a></li><li><a href="surat_online.html">Surat Online</a></li><li><a href="kependudukan_digital.html">Kependudukan Digital</a></li><li><a href="tentang_desa.html">Tentang Desa</a></li><li><a href="index.html#kontak">Kontak</a></li></ul></div>
+      <div class="f-col"><h4>Layanan Warga</h4><ul><li><a href="kependudukan_digital.html">Digital Vault</a></li><li><a href="kependudukan_digital.html">Verifikasi Mandiri</a></li><li><a href="surat_online.html">Surat Domisili</a></li><li><a href="surat_online.html">Surat Keterangan Usaha</a></li></ul></div>
+      <div class="f-col"><h4>Kontak</h4><ul class="f-contact"><li><span>📍</span><span>Jl. Poros Lambai No. 01, Kec. Lambai, Kab. Kolaka Utara 93561</span></li><li><span>📞</span><span>(0405) 21 1234</span></li><li><span>✉️</span><span>desalambai@kolakautarakab.go.id</span></li><li><span>🕐</span><span>Senin–Jumat 08.00–16.00 WITA</span></li></ul></div>
+    </div></div></div>
+    <div class="footer-bot"><div class="container"><div class="footer-bot-inner"><p>© 2024 Pemerintah Desa Lambai. Hak Cipta Dilindungi.</p><p>Dibuat dengan ❤️ untuk kemajuan Desa Lambai</p></div></div></div>
+  </footer>
+
+  <button class="top-btn" id="topBtn" aria-label="Kembali ke atas"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="18 15 12 9 6 15"/></svg></button>
+  <div class="scroll-hint" id="scrollHint"><div class="sh-inner"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg><span>Gulir ke bawah</span></div></div>
+
+  <!-- Modal -->
+  <div class="kd-modal-bg" id="docModal">
+    <div class="kd-modal">
+      <button class="kd-modal-close" onclick="closeModal()">×</button>
+      <div class="kd-modal-title" id="modalTitle">—</div>
+      <div class="kd-modal-sub" id="modalSub">—</div>
+      <div class="kd-modal-preview">
+        <div class="ico" id="modalIco">📄</div>
+        <div id="modalPreviewText">File tersimpan di vault</div>
+      </div>
+      <div class="kd-modal-meta" id="modalMeta"></div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="kd-toast" id="toast">
+    <span id="toastIco">✅</span>
+    <span id="toastMsg">—</span>
+  </div>
+
+  <script src="script.js"></script>
+  <script>
+    'use strict';
+
+    /* ════════════════════════════════════════
+       DATA WARGA (demo)
+    ════════════════════════════════════════ */
+    const USERS = {
+      '3317010110980001': { dob:'1998-01-10', nama:'Ahmad Fauzi', nik:'3317010110980001', ttl:'Lambai, 10 Januari 1998', jk:'Laki-laki', agama:'Islam', status:'Belum Menikah', pekerjaan:'Petani', alamat:'Dusun Sejahtera RT 002/001, Desa Lambai', dusun:'Dusun Sejahtera', avatar:'👨' },
+      '3317020305920002': { dob:'1992-03-05', nama:'Siti Rahmawati', nik:'3317020305920002', ttl:'Lambai, 5 Maret 1992', jk:'Perempuan', agama:'Islam', status:'Menikah', pekerjaan:'Wirausaha', alamat:'Dusun Makmur RT 001/002, Desa Lambai', dusun:'Dusun Makmur', avatar:'👩' },
+    };
+    // Allow any NIK starting with 3317 for demo
+    function findUser(nik, dob) {
+      if (USERS[nik]) return USERS[nik].dob === dob ? USERS[nik] : null;
+      if (nik.startsWith('3317') && nik.length === 16) {
+        return { dob, nama:'Warga Demo Lambai', nik, ttl:'Lambai, 1 Januari 2000', jk:'Laki-laki', agama:'Islam', status:'Belum Menikah', pekerjaan:'Petani', alamat:'Dusun Harapan RT 001/001, Desa Lambai', dusun:'Dusun Harapan', avatar:'🧑' };
+      }
+      return null;
+    }
+
+    let currentUser = null;
+
+    /* Dokumen default per user */
+    function defaultDocs() {
+      return [
+        { id:'ktp', name:'KTP', ico:'🪪', hasFile:true, fileName:'KTP_scan.pdf', size:'412 KB', uploaded:'12 Jan 2024' },
+        { id:'kk',  name:'Kartu Keluarga', ico:'👨‍👩‍👧', hasFile:true, fileName:'KK_scan.jpg', size:'1,8 MB', uploaded:'12 Jan 2024' },
+        { id:'akta', name:'Akta Kelahiran', ico:'📜', hasFile:false, fileName:'', size:'', uploaded:'' },
+        { id:'bpjs', name:'Kartu BPJS', ico:'🏥', hasFile:false, fileName:'', size:'', uploaded:'' },
+        { id:'nikah', name:'Buku Nikah', ico:'💍', hasFile:false, fileName:'', size:'', uploaded:'' },
+      ];
+    }
+
+    /* Riwayat verifikasi dummy */
+    function defaultReqs() {
+      return [
+        { type:'Perbaikan Nama', detail:'Ahmad Fauzi → Ahmad Fauzi S.P.', status:'approved', date:'3 Mar 2024' },
+        { type:'Perbaikan Alamat', detail:'Dusun Sejahtera RT 001 → RT 002', status:'pending', date:'28 Feb 2024' },
+      ];
+    }
+
+    let vault = [];
+    let reqs  = [];
+
+    /* ════════════════════════════════════════
+       LOGIN
+    ════════════════════════════════════════ */
+    document.getElementById('loginForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const nik = document.getElementById('loginNik').value.trim();
+      const dob = document.getElementById('loginDob').value;
+      const errEl = document.getElementById('loginError');
+      errEl.style.display = 'none';
+
+      const user = findUser(nik, dob);
+      if (!user) {
+        errEl.style.display = 'block';
+        errEl.textContent = 'NIK atau tanggal lahir tidak ditemukan dalam database Desa Lambai. Pastikan data Anda sudah terdaftar, atau hubungi kantor desa untuk aktivasi akun.';
+        return;
+      }
+
+      currentUser = user;
+      vault = defaultDocs();
+      reqs  = currentUser.nama === 'Ahmad Fauzi' ? defaultReqs() : [];
+
+      // Update UI
+      document.getElementById('userName').textContent  = user.nama;
+      document.getElementById('userNik').textContent   = 'NIK: ' + user.nik;
+      document.getElementById('userAvatar').textContent = user.avatar;
+
+      renderVault();
+      renderReqs();
+      renderProfil();
+
+      // Switch screens
+      document.getElementById('loginSection').style.display = 'none';
+      const app = document.getElementById('appSection');
+      app.classList.add('active');
+      app.scrollIntoView({ behavior:'smooth', block:'start' });
+
+      showTab('vault');
+    });
+
+    /* ════════════════════════════════════════
+       TABS
+    ════════════════════════════════════════ */
+    function showTab(id) {
+      document.querySelectorAll('.kd-tab-panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.kd-tab').forEach(t => t.classList.remove('active'));
+      document.getElementById('panel-' + id).classList.add('active');
+      document.getElementById('tab-' + id).classList.add('active');
+    }
+
+    /* ════════════════════════════════════════
+       VAULT — render
+    ════════════════════════════════════════ */
+    function renderVault() {
+      const grid = document.getElementById('docGrid');
+      grid.innerHTML = '';
+
+      vault.forEach(doc => {
+        const card = document.createElement('div');
+        card.className = 'kd-doc-card' + (doc.hasFile ? ' has-file' : '');
+        card.innerHTML = `
+          <div class="kd-doc-status ${doc.hasFile ? 'ok' : 'empty'}">${doc.hasFile ? '✓' : '+'}</div>
+          <div class="kd-doc-ico">${doc.ico}</div>
+          <div class="kd-doc-name">${doc.name}</div>
+          <div class="kd-doc-meta">${doc.hasFile ? doc.size + ' · ' + doc.uploaded : 'Belum diunggah'}</div>
+          <div class="kd-doc-actions">
+            ${doc.hasFile
+              ? `<button class="kd-doc-btn view" onclick="viewDoc('${doc.id}')">Lihat</button>
+                 <button class="kd-doc-btn del" onclick="deleteDoc('${doc.id}')">Hapus</button>`
+              : `<button class="kd-doc-btn upload" onclick="triggerUpload('${doc.id}')">Upload</button>`
+            }
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+
+      // Add card
+      const addCard = document.createElement('div');
+      addCard.className = 'kd-doc-add';
+      addCard.innerHTML = `<div class="kd-doc-add-ico">📤</div><div class="kd-doc-add-text">Upload Dokumen Baru</div>`;
+      addCard.onclick = () => document.getElementById('addDocInput').click();
+      grid.appendChild(addCard);
+    }
+
+    function triggerUpload(docId) {
+      const inp = document.createElement('input');
+      inp.type = 'file'; inp.accept = '.jpg,.jpeg,.png,.pdf';
+      inp.style.display = 'none';
+      inp.onchange = () => {
+        const f = inp.files[0]; if (!f) return;
+        const doc = vault.find(d => d.id === docId);
+        if (doc) {
+          doc.hasFile  = true;
+          doc.fileName = f.name;
+          doc.size     = (f.size / 1024).toFixed(0) + ' KB';
+          doc.uploaded = new Date().toLocaleDateString('id-ID', {day:'numeric', month:'short', year:'numeric'});
+          renderVault(); showToast('✅', doc.name + ' berhasil diunggah');
+        }
+      };
+      document.body.appendChild(inp); inp.click(); document.body.removeChild(inp);
+    }
+
+    function addNewDoc(inp) {
+      const f = inp.files[0]; if (!f) return;
+      const name = f.name.replace(/\.[^.]+$/, '').replace(/[_-]/g,' ').replace(/\b\w/g,c=>c.toUpperCase());
+      const ico = f.type.includes('pdf') ? '📄' : '🖼️';
+      vault.push({ id:'doc_'+Date.now(), name, ico, hasFile:true, fileName:f.name, size:(f.size/1024).toFixed(0)+' KB', uploaded:new Date().toLocaleDateString('id-ID',{day:'numeric',month:'short',year:'numeric'}) });
+      renderVault(); showToast('✅', '"'+name+'" berhasil ditambahkan ke Vault');
+      inp.value = '';
+    }
+
+    function deleteDoc(docId) {
+      const doc = vault.find(d => d.id === docId);
+      if (!doc) return;
+      if (!confirm('Hapus "'+doc.name+'" dari Vault? Tindakan ini tidak bisa dibatalkan.')) return;
+      doc.hasFile = false; doc.fileName = ''; doc.size = ''; doc.uploaded = '';
+      renderVault(); showToast('🗑️', doc.name + ' dihapus dari Vault');
+    }
+
+    function viewDoc(docId) {
+      const doc = vault.find(d => d.id === docId);
+      if (!doc) return;
+      document.getElementById('modalTitle').textContent = doc.name;
+      document.getElementById('modalSub').textContent   = 'File: ' + doc.fileName;
+      document.getElementById('modalIco').textContent   = doc.ico;
+      document.getElementById('modalPreviewText').textContent = 'File tersimpan aman di Vault Anda';
+      document.getElementById('modalMeta').innerHTML = `
+        <div class="kd-modal-meta-item"><div class="kd-modal-meta-lbl">Ukuran</div><div class="kd-modal-meta-val">${doc.size}</div></div>
+        <div class="kd-modal-meta-item"><div class="kd-modal-meta-lbl">Diunggah</div><div class="kd-modal-meta-val">${doc.uploaded}</div></div>
+        <div class="kd-modal-meta-item"><div class="kd-modal-meta-lbl">Status</div><div class="kd-modal-meta-val" style="color:var(--green-bright)">✓ Tersimpan</div></div>
+        <div class="kd-modal-meta-item"><div class="kd-modal-meta-lbl">Format</div><div class="kd-modal-meta-val">${doc.fileName.split('.').pop().toUpperCase()}</div></div>
+      `;
+      document.getElementById('docModal').classList.add('open');
+    }
+
+    function closeModal() { document.getElementById('docModal').classList.remove('open'); }
+    document.getElementById('docModal').addEventListener('click', e => { if (e.target === document.getElementById('docModal')) closeModal(); });
+
+    /* ════════════════════════════════════════
+       VERIFIKASI MANDIRI
+    ════════════════════════════════════════ */
+    function renderReqs() {
+      const list = document.getElementById('reqList');
+      list.innerHTML = '';
+      if (reqs.length === 0) {
+        list.innerHTML = '<div style="padding:20px; text-align:center; font-family:var(--font-body); font-size:13px; color:var(--text-muted); background:rgba(255,255,255,.02); border:1px dashed rgba(255,255,255,.08); border-radius:12px;">Belum ada riwayat pengajuan perbaikan.</div>';
+        return;
+      }
+      reqs.forEach(r => {
+        const el = document.createElement('div');
+        el.className = 'kd-req-item';
+        el.innerHTML = `
+          <div class="kd-req-status-dot ${r.status}"></div>
+          <div class="kd-req-body">
+            <div class="kd-req-type">${r.type}</div>
+            <div class="kd-req-detail">${r.detail}</div>
+            <div class="kd-req-meta">
+              <span class="kd-req-badge badge-${r.status}">${r.status === 'pending' ? '⏳ Menunggu Persetujuan' : r.status === 'approved' ? '✅ Disetujui' : '❌ Ditolak'}</span>
+              <span class="kd-req-date">${r.date}</span>
+            </div>
+          </div>
+        `;
+        list.appendChild(el);
+      });
+    }
+
+    function updateDiffFields() {
+      const type = document.getElementById('reqType').value;
+      const diffSec   = document.getElementById('diffSection');
+      const alasanSec = document.getElementById('alasanSection');
+      if (!type) { diffSec.style.display='none'; alasanSec.style.display='none'; return; }
+      const labels = { nama:'Nama Lengkap', alamat:'Alamat', ttl:'Tempat & Tanggal Lahir', pekerjaan:'Pekerjaan', status:'Status Perkawinan', agama:'Agama', lainnya:'Data' };
+      document.getElementById('diffLabel').textContent = 'Perubahan: ' + labels[type];
+      const placeholders = {
+        nama:['Nama sesuai KTP sekarang', 'Nama yang benar'],
+        alamat:['Alamat tercatat sekarang', 'Alamat yang benar'],
+        ttl:['Tempat/tgl lahir tercatat', 'Tempat/tgl lahir yang benar'],
+        pekerjaan:['Pekerjaan tercatat', 'Pekerjaan yang benar'],
+        status:['Status saat ini', 'Status yang benar'],
+        agama:['Agama tercatat', 'Agama yang benar'],
+        lainnya:['Data tercatat (salah)', 'Data yang benar'],
+      };
+      document.getElementById('diffOld').placeholder = placeholders[type]?.[0] || 'Data lama';
+      document.getElementById('diffNew').placeholder = placeholders[type]?.[1] || 'Data baru';
+      diffSec.style.display = 'block';
+      alasanSec.style.display = 'block';
+    }
+
+    function handleReqUpload(inp) {
+      if (!inp.files.length) return;
+      const area = document.getElementById('reqUploadArea');
+      area.querySelector('.kd-upload-sm-text').textContent = inp.files.length + ' file dipilih';
+      area.querySelector('.kd-upload-sm-sub').textContent  = Array.from(inp.files).map(f=>f.name).join(', ');
+      area.style.borderColor = 'rgba(90,158,106,.4)';
+    }
+
+    document.getElementById('reqForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const type     = document.getElementById('reqType');
+      const oldVal   = document.getElementById('diffOld').value.trim();
+      const newVal   = document.getElementById('diffNew').value.trim();
+      const typeLabels = { nama:'Perbaikan Nama', alamat:'Perbaikan Alamat', ttl:'Perbaikan TTL', pekerjaan:'Perbaikan Pekerjaan', status:'Perbaikan Status', agama:'Perbaikan Agama', lainnya:'Perbaikan Data Lainnya' };
+      reqs.unshift({ type: typeLabels[type.value] || 'Perbaikan Data', detail: oldVal + ' → ' + newVal, status:'pending', date: new Date().toLocaleDateString('id-ID',{day:'numeric',month:'short',year:'numeric'}) });
+      renderReqs();
+      // Reset
+      document.getElementById('reqForm').reset();
+      document.getElementById('diffSection').style.display   = 'none';
+      document.getElementById('alasanSection').style.display = 'none';
+      const area = document.getElementById('reqUploadArea');
+      area.querySelector('.kd-upload-sm-text').textContent = 'Klik untuk upload dokumen pendukung';
+      area.querySelector('.kd-upload-sm-sub').textContent  = 'JPG, PNG, PDF · Maks. 5MB';
+      area.style.borderColor = '';
+      showToast('✅', 'Pengajuan perbaikan data berhasil dikirim!');
+    });
+
+    /* ════════════════════════════════════════
+       PROFIL
+    ════════════════════════════════════════ */
+    function renderProfil() {
+      const u = currentUser;
+      document.getElementById('profilGrid').innerHTML = `
+        <div class="kd-profil-card">
+          <div class="kd-profil-card-title">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            Data Diri
+          </div>
+          <div class="kd-profil-field"><div class="kd-profil-lbl">Nama Lengkap</div><div class="kd-profil-val">${u.nama}</div></div>
+          <div class="kd-profil-field"><div class="kd-profil-lbl">NIK</div><div class="kd-profil-val" style="font-family:var(--font-display);letter-spacing:1px">${u.nik}</div></div>
+          <div class="kd-profil-field"><div class="kd-profil-lbl">Tempat, Tanggal Lahir</div><div class="kd-profil-val">${u.ttl}</div></div>
+          <div class="kd-profil-field"><div class="kd-profil-lbl">Jenis Kelamin</div><div class="kd-profil-val">${u.jk}</div></div>
+          <div class="kd-profil-field"><div class="kd-profil-lbl">Agama</div><div class="kd-profil-val">${u.agama}</div></div>
+        </div>
+        <div class="kd-profil-card">
+          <div class="kd-profil-card-title">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+            Kependudukan
+          </div>
+          <div class="kd-profil-field"><div class="kd-profil-lbl">Status Perkawinan</div><div class="kd-profil-val">${u.status}</div></div>
+          <div class="kd-profil-field"><div class="kd-profil-lbl">Pekerjaan</div><div class="kd-profil-val">${u.pekerjaan}</div></div>
+          <div class="kd-profil-field"><div class="kd-profil-lbl">Alamat</div><div class="kd-profil-val">${u.alamat}</div></div>
+          <div class="kd-profil-field"><div class="kd-profil-lbl">Dusun</div><div class="kd-profil-val">${u.dusun}</div></div>
+          <div class="kd-profil-field"><div class="kd-profil-lbl">Desa / Kecamatan</div><div class="kd-profil-val">Lambai / Kec. Lambai</div></div>
+        </div>
+      `;
+    }
+
+    /* ════════════════════════════════════════
+       LOGOUT
+    ════════════════════════════════════════ */
+    function logout() {
+      currentUser = null; vault = []; reqs = [];
+      document.getElementById('appSection').classList.remove('active');
+      document.getElementById('loginSection').style.display = '';
+      document.getElementById('loginForm').reset();
+      document.getElementById('loginError').style.display = 'none';
+      window.scrollTo({ top:0, behavior:'smooth' });
+    }
+
+    /* ════════════════════════════════════════
+       TOAST
+    ════════════════════════════════════════ */
+    let toastTimer;
+    function showToast(ico, msg) {
+      clearTimeout(toastTimer);
+      document.getElementById('toastIco').textContent = ico;
+      document.getElementById('toastMsg').textContent = msg;
+      const t = document.getElementById('toast');
+      t.classList.add('show');
+      toastTimer = setTimeout(() => t.classList.remove('show'), 3500);
+    }
+
+    /* ════════════════════════════════════════
+       MISC
+    ════════════════════════════════════════ */
+    // Fade-in
+    document.querySelectorAll('.kd-fi').forEach(el => {
+      new IntersectionObserver(([e]) => { if (e.isIntersecting) el.classList.add('kd-fi--v'); }, { threshold:.1 }).observe(el);
+    });
+
+    // Scroll bar
+    const bar = document.getElementById('scrollBar');
+    if (bar) window.addEventListener('scroll', () => { const h = document.documentElement.scrollHeight - window.innerHeight; bar.style.width = (h > 0 ? window.scrollY / h * 100 : 0) + '%'; }, { passive:true });
+
+    // Back to top
+    const topBtn = document.getElementById('topBtn');
+    if (topBtn) { window.addEventListener('scroll', () => topBtn.classList.toggle('visible', window.scrollY > 400), { passive:true }); topBtn.addEventListener('click', () => window.scrollTo({ top:0, behavior:'smooth' })); }
+
+    // Scroll hint
+    const hint = document.getElementById('scrollHint');
+    if (hint) { hint.classList.add('sh-visible'); window.addEventListener('scroll', () => hint.classList.remove('sh-visible'), { passive:true, once:true }); }
+
+    // NIK format hint
+    document.getElementById('loginNik').addEventListener('input', e => {
+      e.target.value = e.target.value.replace(/\D/g, '').slice(0, 16);
+    });
+  </script>
+
+  <!-- Lenis smooth scroll + GSAP ScrollTrigger -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="scroll-animations.js"></script>
+</body>
+</html>

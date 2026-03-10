@@ -1,0 +1,1196 @@
+<!doctype html>
+<html lang="id">
+<head>
+<style id="body-hidden">body{opacity:0!important;transition:none!important}</style>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="Surat Online Desa Lambai — Pengajuan Surat Keterangan Tanpa Antri"/>
+  <title>Surat Online — Desa Lambai</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Nunito:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+
+  <style>
+    /* ============================================================
+       surat_online.css — Halaman Layanan Surat Desa Lambai
+       ============================================================ */
+
+    .so-fi {
+      opacity: 0; transform: translateY(22px);
+      transition: opacity 0.5s cubic-bezier(0.22,1,0.36,1), transform 0.5s cubic-bezier(0.22,1,0.36,1);
+    }
+    .so-fi--visible { opacity: 1; transform: translateY(0); }
+
+    /* ══ HERO ══ */
+    .so-hero {
+      position: relative; padding: 112px 0 72px; overflow: hidden;
+    }
+    .so-hero-bg {
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 70% 60% at 15% 30%, rgba(224,168,72,0.11) 0%, transparent 55%),
+        radial-gradient(ellipse 55% 55% at 85% 70%, rgba(90,158,106,0.08) 0%, transparent 55%),
+        linear-gradient(180deg, var(--bg-base) 0%, var(--bg-alt) 100%);
+      z-index: 0;
+    }
+    .so-hero-grain {
+      position: absolute; inset: 0; z-index: 0; opacity: 0.025;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+    }
+    .so-hero .container { position: relative; z-index: 1; }
+
+    .so-breadcrumb {
+      display: flex; align-items: center; gap: 8px;
+      font-family: var(--font-display); font-size: 11px; font-weight: 700;
+      letter-spacing: 1.5px; text-transform: uppercase;
+      color: var(--text-dim); margin-bottom: 24px;
+    }
+    .so-breadcrumb a { color: var(--gold); text-decoration: none; transition: var(--t); }
+    .so-breadcrumb a:hover { color: var(--gold-bright); }
+
+    .so-hero-kicker {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-family: var(--font-display); font-size: 11px; font-weight: 700;
+      letter-spacing: 2px; text-transform: uppercase; color: var(--gold); margin-bottom: 18px;
+    }
+    .so-hero-kicker::before {
+      content: ''; width: 6px; height: 6px; border-radius: 50%;
+      background: var(--gold); box-shadow: 0 0 8px rgba(224,168,72,0.9);
+      animation: pulse 2.2s ease infinite;
+    }
+    .so-hero h1 {
+      font-family: var(--font-display); font-size: clamp(28px, 4vw, 50px);
+      font-weight: 900; letter-spacing: -0.03em; color: var(--text-bright);
+      line-height: 1.1; margin-bottom: 18px;
+    }
+    .so-hero h1 em {
+      font-style: normal;
+      background: linear-gradient(135deg, var(--gold) 0%, var(--gold-bright) 50%, var(--green-bright) 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    }
+    .so-hero-desc {
+      font-family: var(--font-body); font-size: 15px; color: var(--text-secondary);
+      line-height: 1.9; max-width: 560px; margin-bottom: 32px;
+    }
+    /* Step pills */
+    .so-hero-steps {
+      display: flex; gap: 8px; flex-wrap: wrap;
+    }
+    .so-step-pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.09);
+      border-radius: 99px; padding: 7px 14px;
+      font-family: var(--font-display); font-size: 11px; font-weight: 700;
+      color: var(--text-secondary); white-space: nowrap;
+    }
+    .so-step-pill span:first-child {
+      width: 20px; height: 20px; border-radius: 50%;
+      background: rgba(224,168,72,0.15); border: 1px solid rgba(224,168,72,0.3);
+      color: var(--gold); font-family: var(--font-display); font-size: 10px; font-weight: 900;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .so-step-arrow {
+      color: var(--text-dim); font-size: 14px; padding: 0 4px; align-self: center;
+    }
+
+    /* ══ MAIN LAYOUT ══ */
+    .so-layout {
+      display: grid; grid-template-columns: 320px 1fr; gap: 24px;
+      padding: 56px 0 80px; align-items: start;
+    }
+
+    /* ══ SURAT LIST (kiri) ══ */
+    .so-sidebar {
+      position: sticky; top: 24px;
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .so-sidebar-label {
+      font-family: var(--font-display); font-size: 10px; font-weight: 800;
+      letter-spacing: 2px; text-transform: uppercase; color: var(--text-muted);
+      padding: 0 4px; margin-bottom: 4px;
+    }
+    .so-surat-btn {
+      display: flex; align-items: center; gap: 12px;
+      padding: 14px 16px; border-radius: 14px; cursor: pointer;
+      border: 1px solid rgba(255,255,255,0.07);
+      background: rgba(255,255,255,0.03);
+      transition: all 0.22s cubic-bezier(0.22,1,0.36,1);
+      text-align: left; width: 100%;
+    }
+    .so-surat-btn:hover {
+      background: rgba(255,255,255,0.06); border-color: rgba(255,255,255,0.12);
+      transform: translateX(3px);
+    }
+    .so-surat-btn.active {
+      background: rgba(224,168,72,0.1); border-color: rgba(224,168,72,0.3);
+      box-shadow: 0 0 0 1px rgba(224,168,72,0.1) inset;
+    }
+    .so-surat-btn.active .so-surat-ico { background: rgba(224,168,72,0.15); border-color: rgba(224,168,72,0.3); }
+    .so-surat-btn.active .so-surat-name { color: var(--gold); }
+    .so-surat-ico {
+      width: 38px; height: 38px; border-radius: 10px; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center; font-size: 17px;
+      background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.09);
+      transition: all 0.2s ease;
+    }
+    .so-surat-info { flex: 1; min-width: 0; }
+    .so-surat-name {
+      font-family: var(--font-display); font-size: 13px; font-weight: 700;
+      color: var(--text-bright); line-height: 1.3; transition: color 0.2s ease;
+    }
+    .so-surat-sub {
+      font-family: var(--font-body); font-size: 11px; color: var(--text-muted);
+      margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .so-surat-dur {
+      font-family: var(--font-display); font-size: 10px; font-weight: 700;
+      color: var(--text-dim); flex-shrink: 0;
+    }
+    .so-surat-btn.active .so-surat-dur { color: var(--gold); }
+
+    /* ══ FORM PANEL (kanan) ══ */
+    .so-panel {
+      display: none; flex-direction: column; gap: 24px;
+    }
+    .so-panel.active { display: flex; animation: panelIn 0.35s cubic-bezier(0.22,1,0.36,1); }
+    @keyframes panelIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Panel header */
+    .so-panel-header {
+      background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 18px; padding: 28px;
+      position: relative; overflow: hidden;
+    }
+    .so-panel-header::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+      background: linear-gradient(90deg, var(--gold), var(--gold-bright), var(--green-bright));
+      border-radius: 18px 18px 0 0;
+    }
+    .so-panel-top {
+      display: flex; align-items: flex-start; gap: 16px; margin-bottom: 16px;
+    }
+    .so-panel-ico {
+      width: 52px; height: 52px; border-radius: 14px; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center; font-size: 24px;
+      background: rgba(224,168,72,0.1); border: 1px solid rgba(224,168,72,0.22);
+    }
+    .so-panel-title {
+      font-family: var(--font-display); font-size: 20px; font-weight: 900;
+      color: var(--text-bright); letter-spacing: -0.02em; margin-bottom: 4px;
+    }
+    .so-panel-sub {
+      font-family: var(--font-body); font-size: 13px; color: var(--text-secondary);
+    }
+    .so-panel-badges {
+      display: flex; flex-wrap: wrap; gap: 8px;
+    }
+    .so-badge {
+      display: inline-flex; align-items: center; gap: 5px;
+      font-family: var(--font-display); font-size: 10px; font-weight: 700;
+      padding: 4px 10px; border-radius: 99px; letter-spacing: 0.3px;
+    }
+    .badge-gold  { background: rgba(224,168,72,0.1); color: var(--gold); border: 1px solid rgba(224,168,72,0.22); }
+    .badge-green { background: rgba(90,158,106,0.1); color: var(--green-bright); border: 1px solid rgba(90,158,106,0.22); }
+    .badge-teal  { background: rgba(26,120,136,0.1); color: var(--teal-bright); border: 1px solid rgba(26,120,136,0.22); }
+
+    /* Syarat & ketentuan */
+    .so-syarat {
+      background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 16px; padding: 22px;
+    }
+    .so-syarat-title {
+      font-family: var(--font-display); font-size: 12px; font-weight: 800;
+      letter-spacing: 1px; text-transform: uppercase; color: var(--text-muted);
+      margin-bottom: 14px; display: flex; align-items: center; gap: 7px;
+    }
+    .so-syarat-list {
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .so-syarat-item {
+      display: flex; align-items: flex-start; gap: 10px;
+      font-family: var(--font-body); font-size: 13px; color: var(--text-secondary);
+      line-height: 1.6;
+    }
+    .so-syarat-check {
+      width: 18px; height: 18px; border-radius: 5px; flex-shrink: 0; margin-top: 1px;
+      background: rgba(90,158,106,0.12); border: 1px solid rgba(90,158,106,0.25);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .so-syarat-check svg { color: var(--green-bright); }
+
+    /* Form */
+    .so-form-wrap {
+      background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 18px; padding: 28px;
+    }
+    .so-form-title {
+      font-family: var(--font-display); font-size: 13px; font-weight: 800;
+      letter-spacing: 1px; text-transform: uppercase; color: var(--text-muted);
+      margin-bottom: 22px; display: flex; align-items: center; gap: 8px;
+    }
+    .so-form {
+      display: flex; flex-direction: column; gap: 16px;
+    }
+    .so-form-row {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 14px;
+    }
+    .so-fg { display: flex; flex-direction: column; gap: 6px; }
+    .so-label {
+      font-family: var(--font-display); font-size: 11px; font-weight: 700;
+      letter-spacing: 0.5px; color: var(--text-secondary);
+    }
+    .so-label .req { color: var(--gold); margin-left: 3px; }
+    .so-input, .so-select, .so-textarea {
+      background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 10px; padding: 11px 14px;
+      font-family: var(--font-body); font-size: 14px; color: var(--text-bright);
+      width: 100%; transition: all 0.2s ease; outline: none;
+      -webkit-appearance: none;
+    }
+    .so-input::placeholder, .so-textarea::placeholder { color: var(--text-muted); }
+    .so-input:focus, .so-select:focus, .so-textarea:focus {
+      border-color: rgba(224,168,72,0.4); background: rgba(255,255,255,0.07);
+      box-shadow: 0 0 0 3px rgba(224,168,72,0.08);
+    }
+    .so-select { cursor: pointer; }
+    .so-select option { background: #1A1810; }
+    .so-textarea { resize: vertical; min-height: 90px; line-height: 1.6; }
+
+    /* Upload area */
+    .so-upload {
+      border: 1.5px dashed rgba(255,255,255,0.12); border-radius: 12px;
+      padding: 20px; text-align: center; cursor: pointer;
+      transition: all 0.2s ease; position: relative;
+    }
+    .so-upload:hover { border-color: rgba(224,168,72,0.35); background: rgba(224,168,72,0.03); }
+    .so-upload input { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; height: 100%; }
+    .so-upload-ico { font-size: 28px; margin-bottom: 8px; }
+    .so-upload-text {
+      font-family: var(--font-display); font-size: 12px; font-weight: 700;
+      color: var(--text-secondary); margin-bottom: 4px;
+    }
+    .so-upload-sub {
+      font-family: var(--font-body); font-size: 11px; color: var(--text-muted);
+    }
+
+    /* Submit */
+    .so-submit-row {
+      display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+      padding-top: 8px;
+    }
+    .so-btn-submit {
+      display: inline-flex; align-items: center; gap: 9px;
+      background: linear-gradient(135deg, var(--gold) 0%, var(--gold-bright) 100%);
+      color: #100E0A; font-family: var(--font-display); font-size: 13px; font-weight: 800;
+      padding: 13px 28px; border-radius: 12px; border: none; cursor: pointer;
+      transition: all 0.25s ease; box-shadow: 0 4px 20px rgba(224,168,72,0.25);
+      letter-spacing: 0.3px;
+    }
+    .so-btn-submit:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(224,168,72,0.35); }
+    .so-btn-submit:active { transform: translateY(0); }
+    .so-submit-note {
+      font-family: var(--font-body); font-size: 12px; color: var(--text-muted); line-height: 1.5;
+    }
+
+    /* Success state */
+    .so-success {
+      display: none; flex-direction: column; align-items: center; text-align: center;
+      padding: 48px 24px; gap: 16px;
+      background: rgba(90,158,106,0.05); border: 1px solid rgba(90,158,106,0.2);
+      border-radius: 18px;
+    }
+    .so-success.show { display: flex; animation: panelIn 0.4s ease; }
+    .so-success-ico { font-size: 52px; }
+    .so-success-title {
+      font-family: var(--font-display); font-size: 20px; font-weight: 900;
+      color: var(--green-bright); letter-spacing: -0.02em;
+    }
+    .so-success-sub {
+      font-family: var(--font-body); font-size: 14px; color: var(--text-secondary); max-width: 380px;
+    }
+    .so-success-ref {
+      background: rgba(90,158,106,0.1); border: 1px solid rgba(90,158,106,0.2);
+      border-radius: 10px; padding: 12px 20px;
+      font-family: var(--font-display); font-size: 13px; font-weight: 700; color: var(--green-bright);
+    }
+
+    /* Empty state (belum pilih) */
+    .so-empty {
+      display: flex; flex-direction: column; align-items: center; text-align: center;
+      padding: 72px 24px; gap: 16px;
+      background: rgba(255,255,255,0.02); border: 1px dashed rgba(255,255,255,0.08); border-radius: 20px;
+    }
+    .so-empty-ico { font-size: 48px; opacity: 0.5; }
+    .so-empty-title {
+      font-family: var(--font-display); font-size: 17px; font-weight: 800;
+      color: var(--text-bright); margin-bottom: 4px;
+    }
+    .so-empty-sub {
+      font-family: var(--font-body); font-size: 14px; color: var(--text-muted); max-width: 300px;
+    }
+
+    /* ══ INFO STRIP ══ */
+    .so-info-strip {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px;
+    }
+    .so-info-tile {
+      display: flex; align-items: flex-start; gap: 12px;
+      background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 14px; padding: 16px;
+    }
+    .so-info-tile-ico {
+      width: 36px; height: 36px; border-radius: 9px; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center; font-size: 16px;
+      background: rgba(224,168,72,0.09); border: 1px solid rgba(224,168,72,0.16);
+    }
+    .so-info-tile-lbl {
+      font-family: var(--font-display); font-size: 10px; font-weight: 800;
+      letter-spacing: 1px; text-transform: uppercase; color: var(--text-muted); margin-bottom: 3px;
+    }
+    .so-info-tile-val {
+      font-family: var(--font-body); font-size: 13px; font-weight: 600;
+      color: var(--text-bright); line-height: 1.4;
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 880px) {
+      .so-layout { grid-template-columns: 1fr; }
+      .so-sidebar { position: static; display: grid; grid-template-columns: 1fr 1fr; }
+      .so-sidebar-label { grid-column: 1 / -1; }
+    }
+    @media (max-width: 560px) {
+      .so-sidebar { grid-template-columns: 1fr; }
+      .so-form-row { grid-template-columns: 1fr; }
+      .so-submit-row { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+<script src="loader.js"></script>
+
+  <div class="scroll-progress"><div class="scroll-progress-bar" id="scrollBar"></div></div>
+
+  <!-- ═══ TOOLBAR ═══ -->
+  <div class="ft-bar" id="ftBar">
+    <button class="ft-btn" id="ftLang" aria-label="Ganti Bahasa" data-tooltip="Bahasa Indonesia">
+      <svg class="ft-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+      <span class="ft-label">ID</span>
+    </button>
+    <div class="ft-divider"></div>
+    <button class="ft-btn" id="ftTheme" aria-label="Ganti Tema" data-tooltip="Mode Gelap">
+      <svg class="ft-icon ft-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      <svg class="ft-icon ft-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:none"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+    </button>
+    <div class="ft-divider"></div>
+    <button class="ft-btn" id="ftUser" aria-label="Akun Developer" data-tooltip="Developer">
+      <svg class="ft-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+    </button>
+    <div class="ft-tooltip" id="ftTooltip"></div>
+  </div>
+
+  <!-- ═══ SIDEBAR ═══ -->
+  <aside class="sidebar" id="sidebar">
+    <a href="index.html#home" class="sb-logo" data-tip="Desa Lambai">
+      <svg width="32" height="32" viewBox="0 0 34 34" fill="none"><circle cx="17" cy="17" r="17" fill="rgba(90,158,106,0.2)"/><circle cx="17" cy="17" r="17" stroke="#5A9E6A" stroke-width="1.2" fill="none"/><path d="M17 5 L20.5 12.5 L28.5 12.5 L22.5 17.5 L24.5 25 L17 21 L9.5 25 L11.5 17.5 L5.5 12.5 L13.5 12.5 Z" fill="#5A9E6A" opacity="0.9"/><circle cx="17" cy="17" r="3.5" fill="#E0A848"/></svg>
+    </a>
+    <div class="sb-divider"></div>
+    <nav class="sb-nav">
+      <button class="sb-btn" data-tip="Beranda" data-href="index.html#home">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      </button>
+      <button class="sb-btn sb-active sb-has-drop" data-tip="Layanan" data-drop="drop-layanan">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+        <span class="sb-dot"></span>
+      </button>
+      <button class="sb-btn" data-tip="Berita" data-href="index.html#berita">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+      </button>
+      <button class="sb-btn sb-has-drop" data-tip="Profil Desa" data-drop="drop-profil">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        <span class="sb-dot"></span>
+      </button>
+    </nav>
+    <div class="sb-bottom">
+      <div class="sb-divider"></div>
+      <button class="sb-btn" data-tip="Kontak" data-href="index.html#kontak">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+      </button>
+      <button class="sb-btn sb-has-drop sb-info-btn" data-tip="Info Desa" data-drop="drop-info">
+        <svg width="18" height="18" viewBox="0 0 34 34" fill="none"><circle cx="17" cy="17" r="16" fill="rgba(90,158,106,0.25)" stroke="#5A9E6A" stroke-width="1.5"/><path d="M17 6 L19.5 11.5 L25.5 11.5 L20.5 15.5 L22 21 L17 18 L12 21 L13.5 15.5 L8.5 11.5 L14.5 11.5 Z" fill="#5A9E6A"/><circle cx="17" cy="15" r="2.5" fill="#E0A848"/></svg>
+      </button>
+    </div>
+  </aside>
+
+  <!-- ═══ DROPDOWNS ═══ -->
+  <div class="sb-dropdown" id="drop-layanan">
+    <div class="sbd-head"><span class="sbd-title">Layanan Cepat</span><span class="sbd-sub">Akses layanan desa</span></div>
+    <div class="sbd-list">
+      <a href="surat_online.html" class="sbd-item">
+        <div class="sbd-ico" style="--ic:#E0A848;--ib:rgba(224,168,72,0.12)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--ic)" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><line x1="9" y1="15" x2="15" y2="15"/></svg></div>
+        <div><span class="sbd-iname">Surat Online</span><span class="sbd-idesc">Pengajuan surat keterangan</span></div>
+      </a>
+      <a href="index.html#kontak" class="sbd-item">
+        <div class="sbd-ico" style="--ic:#50C8B8;--ib:rgba(80,200,184,0.12)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--ic)" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+        <div><span class="sbd-iname">Aspirasi</span><span class="sbd-idesc">Sampaikan pendapat</span></div>
+      </a>
+    </div>
+  </div>
+  <div class="sb-dropdown" id="drop-profil">
+    <div class="sbd-head"><span class="sbd-title">Profil Desa</span><span class="sbd-sub">Tentang Desa Lambai</span></div>
+    <div class="sbd-list">
+      <a href="tentang_desa.html" class="sbd-item">
+        <div class="sbd-ico" style="--ic:#5A9E6A;--ib:rgba(90,158,106,0.12)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--ic)" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></div>
+        <div><span class="sbd-iname">Tentang Desa</span><span class="sbd-idesc">Sejarah & Visi Misi</span></div>
+      </a>
+      <a href="struktur_pemerintahan.html" class="sbd-item">
+        <div class="sbd-ico" style="--ic:#E0A848;--ib:rgba(224,168,72,0.12)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--ic)" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg></div>
+        <div><span class="sbd-iname">Perangkat Desa</span><span class="sbd-idesc">Struktur pemerintahan</span></div>
+      </a>
+      <a href="potensi_desa.html" class="sbd-item">
+        <div class="sbd-ico" style="--ic:#1A7888;--ib:rgba(26,120,136,0.12)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--ic)" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+        <div><span class="sbd-iname">Potensi Desa</span><span class="sbd-idesc">Ekonomi & wisata</span></div>
+      </a>
+    </div>
+  </div>
+  <div class="sb-dropdown" id="drop-info">
+    <div class="sbd-info-card">
+      <div class="sbd-logo-row">
+        <svg width="36" height="36" viewBox="0 0 34 34" fill="none"><circle cx="17" cy="17" r="17" fill="rgba(90,158,106,0.18)"/><circle cx="17" cy="17" r="17" stroke="#5A9E6A" stroke-width="1" fill="none"/><path d="M17 5 L20.5 12.5 L28.5 12.5 L22.5 17.5 L24.5 25 L17 21 L9.5 25 L11.5 17.5 L5.5 12.5 L13.5 12.5 Z" fill="#5A9E6A" opacity="0.9"/><circle cx="17" cy="17" r="3.5" fill="#E0A848"/></svg>
+        <div><div class="sbd-vname">Desa Lambai</div><div class="sbd-vtype">Pemerintah Desa Resmi</div></div>
+      </div>
+      <div class="sbd-vdesc">Kecamatan Lambai · Kab. Kolaka Utara · Sulawesi Tenggara</div>
+    </div>
+    <div class="sbd-stats-row">
+      <div class="sbd-stat"><span class="sbd-sn">3.247</span><span class="sbd-sl">Jiwa</span></div>
+      <div class="sbd-stat"><span class="sbd-sn">896</span><span class="sbd-sl">KK</span></div>
+      <div class="sbd-stat"><span class="sbd-sn">4</span><span class="sbd-sl">Dusun</span></div>
+    </div>
+    <div class="sbd-links">
+      <span class="sbd-link sbd-version">v1.0 · 2024</span>
+    </div>
+  </div>
+
+  <div class="sb-tooltip" id="sbTooltip"></div>
+  <div class="sb-overlay" id="sbOverlay"></div>
+  <button class="mob-toggle" id="mobToggle" aria-label="Menu">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+  </button>
+
+  <main class="page-wrapper">
+    <!-- ═══ HERO ═══ -->
+    <section class="so-hero">
+      <div class="so-hero-bg"></div>
+      <div class="so-hero-grain"></div>
+      <div class="container">
+        <div class="so-breadcrumb">
+          <a href="index.html">Beranda</a><span>›</span>
+          <span>Surat Online</span>
+        </div>
+        <div class="so-hero-kicker">Layanan Digital</div>
+        <h1>Surat <em>Online</em> Desa Lambai</h1>
+        <p class="so-hero-desc">Ajukan surat keterangan resmi tanpa perlu antri di kantor desa. Pilih jenis surat, isi formulir, dan pengurus akan memproses dalam 1×24 jam kerja.</p>
+        <div class="so-hero-steps">
+          <div class="so-step-pill"><span>1</span>Pilih Jenis Surat</div>
+          <span class="so-step-arrow">›</span>
+          <div class="so-step-pill"><span>2</span>Isi Formulir</div>
+          <span class="so-step-arrow">›</span>
+          <div class="so-step-pill"><span>3</span>Upload Dokumen</div>
+          <span class="so-step-arrow">›</span>
+          <div class="so-step-pill"><span>4</span>Kirim & Tunggu</div>
+          <span class="so-step-arrow">›</span>
+          <div class="so-step-pill"><span>5</span>Ambil Surat</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ MAIN CONTENT ═══ -->
+    <section style="padding-bottom: 80px;">
+      <div class="container">
+
+        <!-- Info strip -->
+        <div class="so-info-strip so-fi" style="margin-bottom:32px;">
+          <div class="so-info-tile">
+            <div class="so-info-tile-ico">⚡</div>
+            <div>
+              <div class="so-info-tile-lbl">Waktu Proses</div>
+              <div class="so-info-tile-val">1×24 jam kerja</div>
+            </div>
+          </div>
+          <div class="so-info-tile">
+            <div class="so-info-tile-ico">🆓</div>
+            <div>
+              <div class="so-info-tile-lbl">Biaya</div>
+              <div class="so-info-tile-val">Gratis (tanpa pungutan)</div>
+            </div>
+          </div>
+          <div class="so-info-tile">
+            <div class="so-info-tile-ico">📋</div>
+            <div>
+              <div class="so-info-tile-lbl">Jenis Surat</div>
+              <div class="so-info-tile-val">8 jenis surat tersedia</div>
+            </div>
+          </div>
+          <div class="so-info-tile">
+            <div class="so-info-tile-ico">📍</div>
+            <div>
+              <div class="so-info-tile-lbl">Pengambilan</div>
+              <div class="so-info-tile-val">Kantor Desa atau Dikirim</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Main 2-col layout -->
+        <div class="so-layout">
+
+          <!-- ═══ KIRI: DAFTAR SURAT ═══ -->
+          <div class="so-sidebar so-fi">
+            <div class="so-sidebar-label">Pilih Jenis Surat</div>
+
+            <button class="so-surat-btn" data-surat="domisili">
+              <div class="so-surat-ico">🏠</div>
+              <div class="so-surat-info">
+                <div class="so-surat-name">Surat Keterangan Domisili</div>
+                <div class="so-surat-sub">Bukti tempat tinggal</div>
+              </div>
+              <div class="so-surat-dur">1 hari</div>
+            </button>
+
+            <button class="so-surat-btn" data-surat="usaha">
+              <div class="so-surat-ico">🏪</div>
+              <div class="so-surat-info">
+                <div class="so-surat-name">Surat Keterangan Usaha</div>
+                <div class="so-surat-sub">UMKM & bisnis lokal</div>
+              </div>
+              <div class="so-surat-dur">1 hari</div>
+            </button>
+
+            <button class="so-surat-btn" data-surat="ktp">
+              <div class="so-surat-ico">🪪</div>
+              <div class="so-surat-info">
+                <div class="so-surat-name">Surat Pengantar KTP</div>
+                <div class="so-surat-sub">Untuk pembuatan KTP baru</div>
+              </div>
+              <div class="so-surat-dur">1 hari</div>
+            </button>
+
+            <button class="so-surat-btn" data-surat="ktm">
+              <div class="so-surat-ico">👨‍👩‍👧</div>
+              <div class="so-surat-info">
+                <div class="so-surat-name">Surat Keterangan Tidak Mampu</div>
+                <div class="so-surat-sub">Beasiswa, kesehatan & sosial</div>
+              </div>
+              <div class="so-surat-dur">2 hari</div>
+            </button>
+
+            <button class="so-surat-btn" data-surat="pindah">
+              <div class="so-surat-ico">📦</div>
+              <div class="so-surat-info">
+                <div class="so-surat-name">Surat Keterangan Pindah</div>
+                <div class="so-surat-sub">Pindah domisili / antar desa</div>
+              </div>
+              <div class="so-surat-dur">2 hari</div>
+            </button>
+
+            <button class="so-surat-btn" data-surat="kelahiran">
+              <div class="so-surat-ico">👶</div>
+              <div class="so-surat-info">
+                <div class="so-surat-name">Surat Keterangan Kelahiran</div>
+                <div class="so-surat-sub">Pengantar akte kelahiran</div>
+              </div>
+              <div class="so-surat-dur">1 hari</div>
+            </button>
+
+            <button class="so-surat-btn" data-surat="kematian">
+              <div class="so-surat-ico">📜</div>
+              <div class="so-surat-info">
+                <div class="so-surat-name">Surat Keterangan Kematian</div>
+                <div class="so-surat-sub">Pengantar akte kematian</div>
+              </div>
+              <div class="so-surat-dur">1 hari</div>
+            </button>
+
+            <button class="so-surat-btn" data-surat="belumnikah">
+              <div class="so-surat-ico">💍</div>
+              <div class="so-surat-info">
+                <div class="so-surat-name">Surat Keterangan Belum Menikah</div>
+                <div class="so-surat-sub">Untuk keperluan nikah / instansi</div>
+              </div>
+              <div class="so-surat-dur">1 hari</div>
+            </button>
+          </div>
+
+          <!-- ═══ KANAN: PANEL FORM ═══ -->
+          <div id="formArea">
+
+            <!-- Empty state -->
+            <div class="so-empty" id="emptyState">
+              <div class="so-empty-ico">📋</div>
+              <div class="so-empty-title">Pilih Jenis Surat</div>
+              <div class="so-empty-sub">Klik salah satu jenis surat di sebelah kiri untuk melihat syarat dan mengisi formulir pengajuan.</div>
+            </div>
+
+            <!-- PANEL: DOMISILI -->
+            <div class="so-panel" id="panel-domisili">
+              <div class="so-panel-header">
+                <div class="so-panel-top">
+                  <div class="so-panel-ico">🏠</div>
+                  <div>
+                    <div class="so-panel-title">Surat Keterangan Domisili</div>
+                    <div class="so-panel-sub">Surat resmi yang menyatakan bahwa pemohon berdomisili di Desa Lambai. Diperlukan untuk berbagai keperluan administrasi.</div>
+                  </div>
+                </div>
+                <div class="so-panel-badges">
+                  <span class="so-badge badge-gold">⏱ Proses 1×24 Jam</span>
+                  <span class="so-badge badge-green">✓ Gratis</span>
+                  <span class="so-badge badge-teal">🏛 Ditandatangani Kades</span>
+                </div>
+              </div>
+              <div class="so-syarat">
+                <div class="so-syarat-title">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+                  Syarat & Dokumen yang Diperlukan
+                </div>
+                <div class="so-syarat-list">
+                  <div class="so-syarat-item"><div class="so-syarat-check"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>Fotokopi KTP pemohon (masih berlaku)</div>
+                  <div class="so-syarat-item"><div class="so-syarat-check"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>Fotokopi Kartu Keluarga (KK)</div>
+                  <div class="so-syarat-item"><div class="so-syarat-check"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>Surat pengantar dari RT/Kepala Dusun</div>
+                  <div class="so-syarat-item"><div class="so-syarat-check"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>Menyebutkan keperluan surat (untuk apa digunakan)</div>
+                </div>
+              </div>
+              <div class="so-form-wrap">
+                <div class="so-form-title">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                  Formulir Pengajuan
+                </div>
+                <form class="so-form" onsubmit="submitSurat(event, 'domisili')">
+                  <div class="so-form-row">
+                    <div class="so-fg"><label class="so-label">Nama Lengkap <span class="req">*</span></label><input class="so-input" type="text" placeholder="Sesuai KTP" required/></div>
+                    <div class="so-fg"><label class="so-label">NIK <span class="req">*</span></label><input class="so-input" type="text" maxlength="16" placeholder="16 digit NIK" required/></div>
+                  </div>
+                  <div class="so-form-row">
+                    <div class="so-fg"><label class="so-label">Tempat Lahir <span class="req">*</span></label><input class="so-input" type="text" placeholder="Kota/desa" required/></div>
+                    <div class="so-fg"><label class="so-label">Tanggal Lahir <span class="req">*</span></label><input class="so-input" type="date" required/></div>
+                  </div>
+                  <div class="so-fg"><label class="so-label">Alamat Lengkap <span class="req">*</span></label><input class="so-input" type="text" placeholder="RT/RW, Dusun, Desa Lambai" required/></div>
+                  <div class="so-form-row">
+                    <div class="so-fg"><label class="so-label">Dusun <span class="req">*</span></label>
+                      <select class="so-select" required>
+                        <option value="">Pilih dusun...</option>
+                        <option>Dusun Sejahtera</option><option>Dusun Makmur</option><option>Dusun Damai</option><option>Dusun Harapan</option>
+                      </select>
+                    </div>
+                    <div class="so-fg"><label class="so-label">No. Telepon <span class="req">*</span></label><input class="so-input" type="tel" placeholder="08xxxxxxxxxx" required/></div>
+                  </div>
+                  <div class="so-fg"><label class="so-label">Keperluan Surat <span class="req">*</span></label>
+                    <select class="so-select" required>
+                      <option value="">Pilih keperluan...</option>
+                      <option>Pembukaan rekening bank</option><option>Melamar kerja</option><option>Keperluan sekolah/kampus</option><option>Pembuatan paspor</option><option>Keperluan BPJS</option><option>Lainnya</option>
+                    </select>
+                  </div>
+                  <div class="so-fg"><label class="so-label">Keterangan Tambahan</label><textarea class="so-textarea" placeholder="Informasi tambahan yang perlu disampaikan..."></textarea></div>
+                  <div class="so-fg">
+                    <label class="so-label">Upload Fotokopi KTP & KK <span class="req">*</span></label>
+                    <div class="so-upload"><input type="file" accept=".jpg,.jpeg,.png,.pdf" multiple/><div class="so-upload-ico">📎</div><div class="so-upload-text">Klik atau seret file ke sini</div><div class="so-upload-sub">JPG, PNG, atau PDF · Maks. 2MB per file</div></div>
+                  </div>
+                  <div class="so-submit-row">
+                    <button type="submit" class="so-btn-submit">
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                      Kirim Pengajuan
+                    </button>
+                    <div class="so-submit-note">Pengajuan akan diproses dalam <strong style="color:var(--gold)">1×24 jam kerja</strong>.<br>Anda akan dihubungi via nomor telepon yang didaftarkan.</div>
+                  </div>
+                </form>
+                <div class="so-success" id="success-domisili">
+                  <div class="so-success-ico">✅</div>
+                  <div class="so-success-title">Pengajuan Terkirim!</div>
+                  <div class="so-success-sub">Surat Keterangan Domisili Anda sedang diproses. Petugas desa akan menghubungi Anda dalam 1×24 jam kerja.</div>
+                  <div class="so-success-ref" id="ref-domisili"></div>
+                  <div style="font-family:var(--font-body); font-size:12px; color:var(--text-muted);">Simpan nomor referensi di atas untuk keperluan konfirmasi.</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- PANEL: USAHA -->
+            <div class="so-panel" id="panel-usaha">
+              <div class="so-panel-header">
+                <div class="so-panel-top">
+                  <div class="so-panel-ico">🏪</div>
+                  <div>
+                    <div class="so-panel-title">Surat Keterangan Usaha</div>
+                    <div class="so-panel-sub">Surat resmi yang menerangkan bahwa pemohon menjalankan usaha di Desa Lambai. Diperlukan untuk permodalan, BPJS Ketenagakerjaan, atau izin usaha.</div>
+                  </div>
+                </div>
+                <div class="so-panel-badges"><span class="so-badge badge-gold">⏱ Proses 1×24 Jam</span><span class="so-badge badge-green">✓ Gratis</span><span class="so-badge badge-teal">🏛 Resmi Bermeterai</span></div>
+              </div>
+              <div class="so-syarat">
+                <div class="so-syarat-title"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>Syarat & Dokumen yang Diperlukan</div>
+                <div class="so-syarat-list">
+                  <div class="so-syarat-item"><div class="so-syarat-check"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>Fotokopi KTP pemohon</div>
+                  <div class="so-syarat-item"><div class="so-syarat-check"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>Fotokopi Kartu Keluarga</div>
+                  <div class="so-syarat-item"><div class="so-syarat-check"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>Surat pengantar dari Kepala Dusun</div>
+                  <div class="so-syarat-item"><div class="so-syarat-check"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>Foto tempat usaha (jika ada)</div>
+                  <div class="so-syarat-item"><div class="so-syarat-check"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>Usaha harus berlokasi di wilayah Desa Lambai</div>
+                </div>
+              </div>
+              <div class="so-form-wrap">
+                <div class="so-form-title"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>Formulir Pengajuan</div>
+                <form class="so-form" onsubmit="submitSurat(event, 'usaha')">
+                  <div class="so-form-row">
+                    <div class="so-fg"><label class="so-label">Nama Pemilik Usaha <span class="req">*</span></label><input class="so-input" type="text" placeholder="Sesuai KTP" required/></div>
+                    <div class="so-fg"><label class="so-label">NIK <span class="req">*</span></label><input class="so-input" type="text" maxlength="16" placeholder="16 digit NIK" required/></div>
+                  </div>
+                  <div class="so-form-row">
+                    <div class="so-fg"><label class="so-label">Nama Usaha <span class="req">*</span></label><input class="so-input" type="text" placeholder="Nama toko/usaha" required/></div>
+                    <div class="so-fg"><label class="so-label">Jenis Usaha <span class="req">*</span></label>
+                      <select class="so-select" required>
+                        <option value="">Pilih jenis...</option>
+                        <option>Pertanian / Perkebunan</option><option>Perikanan / Tambak</option><option>Perdagangan</option><option>Jasa / Warung Makan</option><option>Kerajinan / UMKM</option><option>Lainnya</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div class="so-fg"><label class="so-label">Alamat Usaha <span class="req">*</span></label><input class="so-input" type="text" placeholder="Alamat lengkap tempat usaha" required/></div>
+                  <div class="so-form-row">
+                    <div class="so-fg"><label class="so-label">Dusun <span class="req">*</span></label>
+                      <select class="so-select" required><option value="">Pilih dusun...</option><option>Dusun Sejahtera</option><option>Dusun Makmur</option><option>Dusun Damai</option><option>Dusun Harapan</option></select>
+                    </div>
+                    <div class="so-fg"><label class="so-label">No. Telepon <span class="req">*</span></label><input class="so-input" type="tel" placeholder="08xxxxxxxxxx" required/></div>
+                  </div>
+                  <div class="so-fg"><label class="so-label">Keperluan Surat <span class="req">*</span></label>
+                    <select class="so-select" required><option value="">Pilih keperluan...</option><option>Pengajuan pinjaman / KUR</option><option>Pendaftaran BPJS Ketenagakerjaan</option><option>Pembukaan rekening usaha</option><option>Pendaftaran PIRT / izin pangan</option><option>Lainnya</option></select>
+                  </div>
+                  <div class="so-fg"><label class="so-label">Upload KTP & Foto Usaha</label>
+                    <div class="so-upload"><input type="file" accept=".jpg,.jpeg,.png,.pdf" multiple/><div class="so-upload-ico">📎</div><div class="so-upload-text">Klik atau seret file ke sini</div><div class="so-upload-sub">JPG, PNG, atau PDF · Maks. 2MB per file</div></div>
+                  </div>
+                  <div class="so-submit-row">
+                    <button type="submit" class="so-btn-submit"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>Kirim Pengajuan</button>
+                    <div class="so-submit-note">Diproses dalam <strong style="color:var(--gold)">1×24 jam kerja</strong>.<br>Petugas akan menghubungi via telepon.</div>
+                  </div>
+                </form>
+                <div class="so-success" id="success-usaha"><div class="so-success-ico">✅</div><div class="so-success-title">Pengajuan Terkirim!</div><div class="so-success-sub">Surat Keterangan Usaha Anda sedang diproses. Petugas akan menghubungi dalam 1×24 jam kerja.</div><div class="so-success-ref" id="ref-usaha"></div></div>
+              </div>
+            </div>
+
+            <!-- PANEL: KTP -->
+            <div class="so-panel" id="panel-ktp">
+              <div class="so-panel-header">
+                <div class="so-panel-top"><div class="so-panel-ico">🪪</div><div><div class="so-panel-title">Surat Pengantar KTP</div><div class="so-panel-sub">Surat pengantar dari desa untuk pembuatan KTP baru, perpanjangan, atau perubahan data KTP di Dinas Kependudukan dan Catatan Sipil (Dukcapil).</div></div></div>
+                <div class="so-panel-badges"><span class="so-badge badge-gold">⏱ Proses 1×24 Jam</span><span class="so-badge badge-green">✓ Gratis</span></div>
+              </div>
+              <div class="so-syarat">
+                <div class="so-syarat-title"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>Syarat & Dokumen yang Diperlukan</div>
+                <div class="so-syarat-list">
+                  <div class="so-syarat-item"><div class="so-syarat-check"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>Fotokopi Kartu Keluarga</div>
+                  <div class="so-syarat-item"><div class="so-syarat-check"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>KTP lama (untuk perpanjangan/perubahan data)</div>
+                  <div class="so-syarat-item"><div class="so-syarat-check"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>Surat pengantar dari Kepala Dusun</div>
+                  <div class="so-syarat-item"><div class="so-syarat-check"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>Pas foto terbaru 3×4 (2 lembar) — jika diminta</div>
+                </div>
+              </div>
+              <div class="so-form-wrap">
+                <div class="so-form-title"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>Formulir Pengajuan</div>
+                <form class="so-form" onsubmit="submitSurat(event, 'ktp')">
+                  <div class="so-form-row">
+                    <div class="so-fg"><label class="so-label">Nama Lengkap <span class="req">*</span></label><input class="so-input" type="text" placeholder="Sesuai KK" required/></div>
+                    <div class="so-fg"><label class="so-label">NIK (jika sudah ada)</label><input class="so-input" type="text" maxlength="16" placeholder="16 digit NIK"/></div>
+                  </div>
+                  <div class="so-form-row">
+                    <div class="so-fg"><label class="so-label">Tanggal Lahir <span class="req">*</span></label><input class="so-input" type="date" required/></div>
+                    <div class="so-fg"><label class="so-label">Jenis Permohonan <span class="req">*</span></label>
+                      <select class="so-select" required><option value="">Pilih...</option><option>KTP Baru (pertama kali)</option><option>Perpanjangan KTP</option><option>Perubahan Data</option><option>KTP Hilang / Rusak</option></select>
+                    </div>
+                  </div>
+                  <div class="so-fg"><label class="so-label">Alamat Sesuai KK <span class="req">*</span></label><input class="so-input" type="text" placeholder="Alamat lengkap" required/></div>
+                  <div class="so-form-row">
+                    <div class="so-fg"><label class="so-label">Dusun <span class="req">*</span></label>
+                      <select class="so-select" required><option value="">Pilih dusun...</option><option>Dusun Sejahtera</option><option>Dusun Makmur</option><option>Dusun Damai</option><option>Dusun Harapan</option></select>
+                    </div>
+                    <div class="so-fg"><label class="so-label">No. Telepon <span class="req">*</span></label><input class="so-input" type="tel" placeholder="08xxxxxxxxxx" required/></div>
+                  </div>
+                  <div class="so-fg"><label class="so-label">Upload Fotokopi KK <span class="req">*</span></label>
+                    <div class="so-upload"><input type="file" accept=".jpg,.jpeg,.png,.pdf" multiple/><div class="so-upload-ico">📎</div><div class="so-upload-text">Klik atau seret file ke sini</div><div class="so-upload-sub">JPG, PNG, atau PDF · Maks. 2MB per file</div></div>
+                  </div>
+                  <div class="so-submit-row">
+                    <button type="submit" class="so-btn-submit"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>Kirim Pengajuan</button>
+                    <div class="so-submit-note">Diproses dalam <strong style="color:var(--gold)">1×24 jam kerja</strong>.</div>
+                  </div>
+                </form>
+                <div class="so-success" id="success-ktp"><div class="so-success-ico">✅</div><div class="so-success-title">Pengajuan Terkirim!</div><div class="so-success-sub">Surat Pengantar KTP Anda sedang disiapkan. Petugas akan menghubungi Anda segera.</div><div class="so-success-ref" id="ref-ktp"></div></div>
+              </div>
+            </div>
+
+            <!-- PANEL: KTM (Tidak Mampu) -->
+            <div class="so-panel" id="panel-ktm">
+              <div class="so-panel-header">
+                <div class="so-panel-top"><div class="so-panel-ico">👨‍👩‍👧</div><div><div class="so-panel-title">Surat Keterangan Tidak Mampu</div><div class="so-panel-sub">Surat resmi sebagai bukti kondisi ekonomi keluarga. Diperlukan untuk pengajuan beasiswa, keringanan biaya kesehatan (BPJS), bantuan sosial, atau keperluan pendidikan.</div></div></div>
+                <div class="so-panel-badges"><span class="so-badge badge-gold">⏱ Proses 2×24 Jam</span><span class="so-badge badge-green">✓ Gratis</span><span class="so-badge badge-teal">🔍 Diverifikasi Kades</span></div>
+              </div>
+              <div class="so-syarat">
+                <div class="so-syarat-title"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>Syarat & Dokumen yang Diperlukan</div>
+                <div class="so-syarat-list">
+                  <div class="so-syarat-item"><div class="so-syarat-check"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>Fotokopi KTP & KK seluruh anggota keluarga</div>
+                  <div class="so-syarat-item"><div class="so-syarat-check"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>Surat pengantar dari Kepala Dusun</div>
+                  <div class="so-syarat-item"><div class="so-syarat-check"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>Keterangan kondisi ekonomi keluarga</div>
+                  <div class="so-syarat-item"><div class="so-syarat-check"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>Dokumen pendukung (surat keterangan sekolah/RS, dsb)</div>
+                  <div class="so-syarat-item"><div class="so-syarat-check"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>Proses melibatkan kunjungan verifikasi petugas (opsional)</div>
+                </div>
+              </div>
+              <div class="so-form-wrap">
+                <div class="so-form-title"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>Formulir Pengajuan</div>
+                <form class="so-form" onsubmit="submitSurat(event, 'ktm')">
+                  <div class="so-form-row">
+                    <div class="so-fg"><label class="so-label">Nama Kepala Keluarga <span class="req">*</span></label><input class="so-input" type="text" placeholder="Sesuai KK" required/></div>
+                    <div class="so-fg"><label class="so-label">NIK <span class="req">*</span></label><input class="so-input" type="text" maxlength="16" placeholder="16 digit NIK" required/></div>
+                  </div>
+                  <div class="so-form-row">
+                    <div class="so-fg"><label class="so-label">Jumlah Tanggungan <span class="req">*</span></label><input class="so-input" type="number" min="1" max="20" placeholder="Jumlah anggota KK" required/></div>
+                    <div class="so-fg"><label class="so-label">Dusun <span class="req">*</span></label>
+                      <select class="so-select" required><option value="">Pilih dusun...</option><option>Dusun Sejahtera</option><option>Dusun Makmur</option><option>Dusun Damai</option><option>Dusun Harapan</option></select>
+                    </div>
+                  </div>
+                  <div class="so-fg"><label class="so-label">Keperluan Surat <span class="req">*</span></label>
+                    <select class="so-select" required><option value="">Pilih keperluan...</option><option>Beasiswa pendidikan</option><option>Keringanan biaya RS / BPJS</option><option>Bantuan sosial / PKH</option><option>Keringanan biaya sekolah</option><option>Lainnya</option></select>
+                  </div>
+                  <div class="so-fg"><label class="so-label">Keterangan Kondisi Keluarga <span class="req">*</span></label><textarea class="so-textarea" placeholder="Jelaskan kondisi ekonomi keluarga secara singkat..." required></textarea></div>
+                  <div class="so-fg"><label class="so-label">No. Telepon <span class="req">*</span></label><input class="so-input" type="tel" placeholder="08xxxxxxxxxx" required/></div>
+                  <div class="so-fg"><label class="so-label">Upload KTP & KK <span class="req">*</span></label>
+                    <div class="so-upload"><input type="file" accept=".jpg,.jpeg,.png,.pdf" multiple/><div class="so-upload-ico">📎</div><div class="so-upload-text">Klik atau seret file ke sini</div><div class="so-upload-sub">JPG, PNG, atau PDF · Maks. 2MB per file</div></div>
+                  </div>
+                  <div class="so-submit-row">
+                    <button type="submit" class="so-btn-submit"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>Kirim Pengajuan</button>
+                    <div class="so-submit-note">Diproses dalam <strong style="color:var(--gold)">2×24 jam kerja</strong>.<br>Mungkin ada kunjungan verifikasi dari petugas.</div>
+                  </div>
+                </form>
+                <div class="so-success" id="success-ktm"><div class="so-success-ico">✅</div><div class="so-success-title">Pengajuan Terkirim!</div><div class="so-success-sub">Surat SKTM Anda dalam proses verifikasi. Petugas akan menghubungi dalam 2×24 jam kerja.</div><div class="so-success-ref" id="ref-ktm"></div></div>
+              </div>
+            </div>
+
+            <!-- PANEL: PINDAH -->
+            <div class="so-panel" id="panel-pindah">
+              <div class="so-panel-header">
+                <div class="so-panel-top"><div class="so-panel-ico">📦</div><div><div class="so-panel-title">Surat Keterangan Pindah</div><div class="so-panel-sub">Surat keterangan berpindah domisili dari Desa Lambai ke desa/kota lain. Diperlukan untuk memindahkan data kependudukan.</div></div></div>
+                <div class="so-panel-badges"><span class="so-badge badge-gold">⏱ Proses 2×24 Jam</span><span class="so-badge badge-green">✓ Gratis</span></div>
+              </div>
+              <div class="so-syarat">
+                <div class="so-syarat-title"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>Syarat & Dokumen yang Diperlukan</div>
+                <div class="so-syarat-list">
+                  <div class="so-syarat-item"><div class="so-syarat-check"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>Fotokopi KTP & KK</div>
+                  <div class="so-syarat-item"><div class="so-syarat-check"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>Surat pengantar dari Kepala Dusun</div>
+                  <div class="so-syarat-item"><div class="so-syarat-check"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>Alamat tujuan pindah yang lengkap dan jelas</div>
+                  <div class="so-syarat-item"><div class="so-syarat-check"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>Tidak memiliki tunggakan kewajiban desa</div>
+                </div>
+              </div>
+              <div class="so-form-wrap">
+                <div class="so-form-title"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>Formulir Pengajuan</div>
+                <form class="so-form" onsubmit="submitSurat(event, 'pindah')">
+                  <div class="so-form-row">
+                    <div class="so-fg"><label class="so-label">Nama Lengkap <span class="req">*</span></label><input class="so-input" type="text" required/></div>
+                    <div class="so-fg"><label class="so-label">NIK <span class="req">*</span></label><input class="so-input" type="text" maxlength="16" required/></div>
+                  </div>
+                  <div class="so-fg"><label class="so-label">Alamat Asal (Desa Lambai) <span class="req">*</span></label><input class="so-input" type="text" placeholder="RT/RW, Dusun" required/></div>
+                  <div class="so-fg"><label class="so-label">Alamat Tujuan Pindah <span class="req">*</span></label><textarea class="so-textarea" placeholder="Alamat lengkap tujuan pindah: RT/RW, Desa/Kelurahan, Kecamatan, Kabupaten, Provinsi" required style="min-height:70px"></textarea></div>
+                  <div class="so-form-row">
+                    <div class="so-fg"><label class="so-label">Alasan Pindah <span class="req">*</span></label>
+                      <select class="so-select" required><option value="">Pilih alasan...</option><option>Pindah kerja</option><option>Ikut suami/istri</option><option>Melanjutkan pendidikan</option><option>Mengikuti orang tua</option><option>Lainnya</option></select>
+                    </div>
+                    <div class="so-fg"><label class="so-label">No. Telepon <span class="req">*</span></label><input class="so-input" type="tel" placeholder="08xxxxxxxxxx" required/></div>
+                  </div>
+                  <div class="so-fg"><label class="so-label">Upload KTP & KK <span class="req">*</span></label>
+                    <div class="so-upload"><input type="file" accept=".jpg,.jpeg,.png,.pdf" multiple/><div class="so-upload-ico">📎</div><div class="so-upload-text">Klik atau seret file ke sini</div><div class="so-upload-sub">JPG, PNG, atau PDF · Maks. 2MB per file</div></div>
+                  </div>
+                  <div class="so-submit-row">
+                    <button type="submit" class="so-btn-submit"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>Kirim Pengajuan</button>
+                    <div class="so-submit-note">Diproses dalam <strong style="color:var(--gold)">2×24 jam kerja</strong>.</div>
+                  </div>
+                </form>
+                <div class="so-success" id="success-pindah"><div class="so-success-ico">✅</div><div class="so-success-title">Pengajuan Terkirim!</div><div class="so-success-sub">Surat Keterangan Pindah Anda sedang diproses.</div><div class="so-success-ref" id="ref-pindah"></div></div>
+              </div>
+            </div>
+
+            <!-- PANEL: KELAHIRAN -->
+            <div class="so-panel" id="panel-kelahiran">
+              <div class="so-panel-header">
+                <div class="so-panel-top"><div class="so-panel-ico">👶</div><div><div class="so-panel-title">Surat Keterangan Kelahiran</div><div class="so-panel-sub">Surat pengantar dari desa sebagai salah satu syarat pengurusan Akte Kelahiran di Dinas Dukcapil Kab. Kolaka Utara.</div></div></div>
+                <div class="so-panel-badges"><span class="so-badge badge-gold">⏱ Proses 1×24 Jam</span><span class="so-badge badge-green">✓ Gratis</span></div>
+              </div>
+              <div class="so-syarat">
+                <div class="so-syarat-title"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>Syarat & Dokumen yang Diperlukan</div>
+                <div class="so-syarat-list">
+                  <div class="so-syarat-item"><div class="so-syarat-check"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>Surat keterangan lahir dari bidan/dokter/puskesmas</div>
+                  <div class="so-syarat-item"><div class="so-syarat-check"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>Fotokopi KTP kedua orang tua</div>
+                  <div class="so-syarat-item"><div class="so-syarat-check"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>Fotokopi Kartu Keluarga</div>
+                  <div class="so-syarat-item"><div class="so-syarat-check"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>Fotokopi Buku Nikah / Akta Perkawinan orang tua</div>
+                </div>
+              </div>
+              <div class="so-form-wrap">
+                <div class="so-form-title"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>Formulir Pengajuan</div>
+                <form class="so-form" onsubmit="submitSurat(event, 'kelahiran')">
+                  <div class="so-form-row">
+                    <div class="so-fg"><label class="so-label">Nama Bayi <span class="req">*</span></label><input class="so-input" type="text" placeholder="Nama lengkap bayi" required/></div>
+                    <div class="so-fg"><label class="so-label">Tanggal Lahir Bayi <span class="req">*</span></label><input class="so-input" type="date" required/></div>
+                  </div>
+                  <div class="so-form-row">
+                    <div class="so-fg"><label class="so-label">Jenis Kelamin <span class="req">*</span></label>
+                      <select class="so-select" required><option value="">Pilih...</option><option>Laki-laki</option><option>Perempuan</option></select>
+                    </div>
+                    <div class="so-fg"><label class="so-label">Tempat Lahir <span class="req">*</span></label><input class="so-input" type="text" placeholder="RS / Puskesmas / Rumah" required/></div>
+                  </div>
+                  <div class="so-form-row">
+                    <div class="so-fg"><label class="so-label">Nama Ayah <span class="req">*</span></label><input class="so-input" type="text" required/></div>
+                    <div class="so-fg"><label class="so-label">Nama Ibu <span class="req">*</span></label><input class="so-input" type="text" required/></div>
+                  </div>
+                  <div class="so-form-row">
+                    <div class="so-fg"><label class="so-label">Dusun <span class="req">*</span></label>
+                      <select class="so-select" required><option value="">Pilih dusun...</option><option>Dusun Sejahtera</option><option>Dusun Makmur</option><option>Dusun Damai</option><option>Dusun Harapan</option></select>
+                    </div>
+                    <div class="so-fg"><label class="so-label">No. Telepon <span class="req">*</span></label><input class="so-input" type="tel" placeholder="08xxxxxxxxxx" required/></div>
+                  </div>
+                  <div class="so-fg"><label class="so-label">Upload Surat Lahir & KTP Orang Tua <span class="req">*</span></label>
+                    <div class="so-upload"><input type="file" accept=".jpg,.jpeg,.png,.pdf" multiple/><div class="so-upload-ico">📎</div><div class="so-upload-text">Klik atau seret file ke sini</div><div class="so-upload-sub">JPG, PNG, atau PDF · Maks. 2MB per file</div></div>
+                  </div>
+                  <div class="so-submit-row">
+                    <button type="submit" class="so-btn-submit"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>Kirim Pengajuan</button>
+                    <div class="so-submit-note">Diproses dalam <strong style="color:var(--gold)">1×24 jam kerja</strong>.</div>
+                  </div>
+                </form>
+                <div class="so-success" id="success-kelahiran"><div class="so-success-ico">✅</div><div class="so-success-title">Pengajuan Terkirim!</div><div class="so-success-sub">Surat Keterangan Kelahiran sedang diproses. Petugas akan menghubungi Anda segera.</div><div class="so-success-ref" id="ref-kelahiran"></div></div>
+              </div>
+            </div>
+
+            <!-- PANEL: KEMATIAN -->
+            <div class="so-panel" id="panel-kematian">
+              <div class="so-panel-header">
+                <div class="so-panel-top"><div class="so-panel-ico">📜</div><div><div class="so-panel-title">Surat Keterangan Kematian</div><div class="so-panel-sub">Surat pengantar resmi dari desa untuk pengurusan Akte Kematian di Dukcapil dan keperluan administrasi lainnya seperti waris atau asuransi.</div></div></div>
+                <div class="so-panel-badges"><span class="so-badge badge-gold">⏱ Proses 1×24 Jam</span><span class="so-badge badge-green">✓ Gratis</span></div>
+              </div>
+              <div class="so-syarat">
+                <div class="so-syarat-title"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>Syarat & Dokumen yang Diperlukan</div>
+                <div class="so-syarat-list">
+                  <div class="so-syarat-item"><div class="so-syarat-check"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>Surat kematian dari dokter / puskesmas (jika ada)</div>
+                  <div class="so-syarat-item"><div class="so-syarat-check"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>Fotokopi KTP almarhum/almarhumah</div>
+                  <div class="so-syarat-item"><div class="so-syarat-check"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>Fotokopi KTP pelapor (ahli waris)</div>
+                  <div class="so-syarat-item"><div class="so-syarat-check"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>Fotokopi Kartu Keluarga</div>
+                </div>
+              </div>
+              <div class="so-form-wrap">
+                <div class="so-form-title"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>Formulir Pengajuan</div>
+                <form class="so-form" onsubmit="submitSurat(event, 'kematian')">
+                  <div class="so-form-row">
+                    <div class="so-fg"><label class="so-label">Nama Almarhum/ah <span class="req">*</span></label><input class="so-input" type="text" required/></div>
+                    <div class="so-fg"><label class="so-label">NIK Almarhum/ah</label><input class="so-input" type="text" maxlength="16"/></div>
+                  </div>
+                  <div class="so-form-row">
+                    <div class="so-fg"><label class="so-label">Tanggal Meninggal <span class="req">*</span></label><input class="so-input" type="date" required/></div>
+                    <div class="so-fg"><label class="so-label">Tempat Meninggal <span class="req">*</span></label><input class="so-input" type="text" placeholder="Rumah / RS / dll" required/></div>
+                  </div>
+                  <div class="so-form-row">
+                    <div class="so-fg"><label class="so-label">Nama Pelapor / Ahli Waris <span class="req">*</span></label><input class="so-input" type="text" required/></div>
+                    <div class="so-fg"><label class="so-label">Hubungan dengan Almarhum <span class="req">*</span></label>
+                      <select class="so-select" required><option value="">Pilih...</option><option>Anak</option><option>Suami/Istri</option><option>Orang Tua</option><option>Saudara</option><option>Lainnya</option></select>
+                    </div>
+                  </div>
+                  <div class="so-form-row">
+                    <div class="so-fg"><label class="so-label">Dusun <span class="req">*</span></label>
+                      <select class="so-select" required><option value="">Pilih dusun...</option><option>Dusun Sejahtera</option><option>Dusun Makmur</option><option>Dusun Damai</option><option>Dusun Harapan</option></select>
+                    </div>
+                    <div class="so-fg"><label class="so-label">No. Telepon Pelapor <span class="req">*</span></label><input class="so-input" type="tel" placeholder="08xxxxxxxxxx" required/></div>
+                  </div>
+                  <div class="so-fg"><label class="so-label">Upload KTP & Surat Kematian</label>
+                    <div class="so-upload"><input type="file" accept=".jpg,.jpeg,.png,.pdf" multiple/><div class="so-upload-ico">📎</div><div class="so-upload-text">Klik atau seret file ke sini</div><div class="so-upload-sub">JPG, PNG, atau PDF · Maks. 2MB per file</div></div>
+                  </div>
+                  <div class="so-submit-row">
+                    <button type="submit" class="so-btn-submit"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>Kirim Pengajuan</button>
+                    <div class="so-submit-note">Diproses dalam <strong style="color:var(--gold)">1×24 jam kerja</strong>.</div>
+                  </div>
+                </form>
+                <div class="so-success" id="success-kematian"><div class="so-success-ico">✅</div><div class="so-success-title">Pengajuan Terkirim!</div><div class="so-success-sub">Surat Keterangan Kematian sedang diproses. Petugas akan menghubungi Anda segera.</div><div class="so-success-ref" id="ref-kematian"></div></div>
+              </div>
+            </div>
+
+            <!-- PANEL: BELUM NIKAH -->
+            <div class="so-panel" id="panel-belumnikah">
+              <div class="so-panel-header">
+                <div class="so-panel-top"><div class="so-panel-ico">💍</div><div><div class="so-panel-title">Surat Keterangan Belum Menikah</div><div class="so-panel-sub">Surat resmi yang menyatakan pemohon belum pernah menikah. Diperlukan untuk pendaftaran pernikahan, keperluan kerja, atau syarat instansi.</div></div></div>
+                <div class="so-panel-badges"><span class="so-badge badge-gold">⏱ Proses 1×24 Jam</span><span class="so-badge badge-green">✓ Gratis</span><span class="so-badge badge-teal">🏛 Bermeterai</span></div>
+              </div>
+              <div class="so-syarat">
+                <div class="so-syarat-title"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>Syarat & Dokumen yang Diperlukan</div>
+                <div class="so-syarat-list">
+                  <div class="so-syarat-item"><div class="so-syarat-check"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>Fotokopi KTP pemohon</div>
+                  <div class="so-syarat-item"><div class="so-syarat-check"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>Fotokopi Kartu Keluarga</div>
+                  <div class="so-syarat-item"><div class="so-syarat-check"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>Surat pengantar dari Kepala Dusun</div>
+                  <div class="so-syarat-item"><div class="so-syarat-check"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>Menyebutkan keperluan surat dengan jelas</div>
+                </div>
+              </div>
+              <div class="so-form-wrap">
+                <div class="so-form-title"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>Formulir Pengajuan</div>
+                <form class="so-form" onsubmit="submitSurat(event, 'belumnikah')">
+                  <div class="so-form-row">
+                    <div class="so-fg"><label class="so-label">Nama Lengkap <span class="req">*</span></label><input class="so-input" type="text" placeholder="Sesuai KTP" required/></div>
+                    <div class="so-fg"><label class="so-label">NIK <span class="req">*</span></label><input class="so-input" type="text" maxlength="16" required/></div>
+                  </div>
+                  <div class="so-form-row">
+                    <div class="so-fg"><label class="so-label">Tempat, Tanggal Lahir <span class="req">*</span></label><input class="so-input" type="text" placeholder="Cth: Lambai, 10 Maret 1998" required/></div>
+                    <div class="so-fg"><label class="so-label">Jenis Kelamin <span class="req">*</span></label>
+                      <select class="so-select" required><option value="">Pilih...</option><option>Laki-laki</option><option>Perempuan</option></select>
+                    </div>
+                  </div>
+                  <div class="so-fg"><label class="so-label">Keperluan Surat <span class="req">*</span></label>
+                    <select class="so-select" required><option value="">Pilih keperluan...</option><option>Pendaftaran pernikahan (KUA)</option><option>Syarat melamar kerja</option><option>Keperluan instansi / sekolah</option><option>Pembuatan paspor</option><option>Lainnya</option></select>
+                  </div>
+                  <div class="so-form-row">
+                    <div class="so-fg"><label class="so-label">Dusun <span class="req">*</span></label>
+                      <select class="so-select" required><option value="">Pilih dusun...</option><option>Dusun Sejahtera</option><option>Dusun Makmur</option><option>Dusun Damai</option><option>Dusun Harapan</option></select>
+                    </div>
+                    <div class="so-fg"><label class="so-label">No. Telepon <span class="req">*</span></label><input class="so-input" type="tel" placeholder="08xxxxxxxxxx" required/></div>
+                  </div>
+                  <div class="so-fg"><label class="so-label">Upload KTP & KK <span class="req">*</span></label>
+                    <div class="so-upload"><input type="file" accept=".jpg,.jpeg,.png,.pdf" multiple/><div class="so-upload-ico">📎</div><div class="so-upload-text">Klik atau seret file ke sini</div><div class="so-upload-sub">JPG, PNG, atau PDF · Maks. 2MB per file</div></div>
+                  </div>
+                  <div class="so-submit-row">
+                    <button type="submit" class="so-btn-submit"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>Kirim Pengajuan</button>
+                    <div class="so-submit-note">Diproses dalam <strong style="color:var(--gold)">1×24 jam kerja</strong>.</div>
+                  </div>
+                </form>
+                <div class="so-success" id="success-belumnikah"><div class="so-success-ico">✅</div><div class="so-success-title">Pengajuan Terkirim!</div><div class="so-success-sub">Surat Keterangan Belum Menikah sedang diproses. Petugas akan menghubungi Anda segera.</div><div class="so-success-ref" id="ref-belumnikah"></div></div>
+              </div>
+            </div>
+
+          </div><!-- end #formArea -->
+        </div><!-- end .so-layout -->
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-top"><div class="container"><div class="footer-grid">
+      <div class="f-brand">
+        <div class="f-logo-row">
+          <svg width="38" height="38" viewBox="0 0 34 34" fill="none"><circle cx="17" cy="17" r="17" fill="rgba(90,158,106,0.18)"/><circle cx="17" cy="17" r="17" stroke="#5A9E6A" stroke-width="1" fill="none"/><path d="M17 5 L20.5 12.5 L28.5 12.5 L22.5 17.5 L24.5 25 L17 21 L9.5 25 L11.5 17.5 L5.5 12.5 L13.5 12.5 Z" fill="#5A9E6A" opacity="0.9"/><circle cx="17" cy="17" r="3.5" fill="#E0A848"/></svg>
+          <div><span class="f-name">Desa Lambai</span><span class="f-subname">Kab. Kolaka Utara</span></div>
+        </div>
+        <p class="f-desc">Website resmi Pemerintah Desa Lambai, Kecamatan Lambai, Kabupaten Kolaka Utara, Provinsi Sulawesi Tenggara.</p>
+        <p class="f-motto">"Bersatu Membangun Desa Lambai yang Maju dan Sejahtera"</p>
+      </div>
+      <div class="f-col"><h4>Navigasi</h4><ul><li><a href="index.html">Beranda</a></li><li><a href="surat_online.html">Surat Online</a></li><li><a href="tentang_desa.html">Tentang Desa</a></li><li><a href="potensi_desa.html">Potensi Desa</a></li><li><a href="index.html#kontak">Kontak</a></li></ul></div>
+      <div class="f-col"><h4>Surat Online</h4><ul><li><a href="surat_online.html">Surat Domisili</a></li><li><a href="surat_online.html">Surat Keterangan Usaha</a></li><li><a href="surat_online.html">Pengantar KTP</a></li><li><a href="surat_online.html">Surat Tidak Mampu</a></li><li><a href="surat_online.html">Surat Kelahiran</a></li></ul></div>
+      <div class="f-col"><h4>Kontak</h4><ul class="f-contact"><li><span>📍</span><span>Jl. Poros Lambai No. 01, Kec. Lambai, Kab. Kolaka Utara 93561</span></li><li><span>📞</span><span>(0405) 21 1234</span></li><li><span>✉️</span><span>desalambai@kolakautarakab.go.id</span></li><li><span>🕐</span><span>Senin–Jumat 08.00–16.00 WITA</span></li></ul></div>
+    </div></div></div>
+    <div class="footer-bot"><div class="container"><div class="footer-bot-inner"><p>© 2024 Pemerintah Desa Lambai. Hak Cipta Dilindungi.</p><p>Dibuat dengan ❤️ untuk kemajuan Desa Lambai</p></div></div></div>
+  </footer>
+
+  <button class="top-btn" id="topBtn" aria-label="Kembali ke atas">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="18 15 12 9 6 15"/></svg>
+  </button>
+  <div class="scroll-hint" id="scrollHint">
+    <div class="sh-inner">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg>
+      <span>Gulir ke bawah</span>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+  <script>
+    'use strict';
+
+    /* ── Fade-in ── */
+    document.querySelectorAll('.so-fi').forEach(el => {
+      new IntersectionObserver(([e]) => {
+        if (e.isIntersecting) { el.classList.add('so-fi--visible'); }
+      }, { threshold: 0.1 }).observe(el);
+    });
+
+    /* ── Pilih surat ── */
+    const btns = document.querySelectorAll('.so-surat-btn');
+    const panels = document.querySelectorAll('.so-panel');
+    const empty = document.getElementById('emptyState');
+
+    btns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const id = btn.dataset.surat;
+
+        // Update button states
+        btns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        // Hide empty, hide all panels
+        empty.style.display = 'none';
+        panels.forEach(p => p.classList.remove('active'));
+
+        // Show target panel
+        const target = document.getElementById('panel-' + id);
+        if (target) {
+          target.classList.add('active');
+          // Smooth scroll to panel on mobile
+          if (window.innerWidth < 880) {
+            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        }
+      });
+    });
+
+    /* ── Submit handler ── */
+    function submitSurat(e, id) {
+      e.preventDefault();
+      const form = e.target;
+      const success = document.getElementById('success-' + id);
+      const ref = document.getElementById('ref-' + id);
+
+      // Generate reference number
+      const refNum = 'LMB-' + Date.now().toString(36).toUpperCase().slice(-6) + '-' + id.slice(0,3).toUpperCase();
+      if (ref) ref.textContent = 'No. Referensi: ' + refNum;
+
+      // Hide form, show success
+      form.style.display = 'none';
+      if (success) success.classList.add('show');
+
+      // Scroll to success message
+      success.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    /* ── Scroll progress ── */
+    const bar = document.getElementById('scrollBar');
+    if (bar) window.addEventListener('scroll', () => {
+      const h = document.documentElement.scrollHeight - window.innerHeight;
+      bar.style.width = (h > 0 ? (window.scrollY / h) * 100 : 0) + '%';
+    }, { passive: true });
+
+    /* ── Back to top ── */
+    const topBtn = document.getElementById('topBtn');
+    if (topBtn) {
+      window.addEventListener('scroll', () => topBtn.classList.toggle('visible', window.scrollY > 400), { passive: true });
+      topBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+    }
+
+    /* ── Scroll hint ── */
+    const hint = document.getElementById('scrollHint');
+    if (hint) {
+      hint.classList.add('sh-visible');
+      window.addEventListener('scroll', () => hint.classList.remove('sh-visible'), { passive: true, once: true });
+    }
+
+    /* ── Upload label feedback ── */
+    document.querySelectorAll('.so-upload input[type=file]').forEach(input => {
+      input.addEventListener('change', () => {
+        const wrap = input.closest('.so-upload');
+        const files = input.files;
+        if (files.length > 0) {
+          const names = Array.from(files).map(f => f.name).join(', ');
+          wrap.querySelector('.so-upload-text').textContent = files.length + ' file dipilih';
+          wrap.querySelector('.so-upload-sub').textContent = names.length > 50 ? names.slice(0, 50) + '…' : names;
+          wrap.style.borderColor = 'rgba(90,158,106,0.4)';
+          wrap.style.background = 'rgba(90,158,106,0.04)';
+        }
+      });
+    });
+  </script>
+
+  <!-- Lenis smooth scroll + GSAP ScrollTrigger -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="scroll-animations.js"></script>
+</body>
+</html>

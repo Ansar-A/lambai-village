@@ -1,0 +1,1291 @@
+<!doctype html>
+<html lang="id">
+<head>
+<style id="body-hidden">body{opacity:0!important;transition:none!important}</style>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="Struktur Pemerintahan Desa Lambai — Perangkat Desa & Bagan Organisasi"/>
+  <title>Perangkat Desa Lambai — Struktur Pemerintahan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Nunito:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <!-- Global styles -->
+  <link rel="stylesheet" href="style.css"/>
+
+  <style>
+    /* ============================================================
+       struktur_pemerintahan.css — Halaman Perangkat Desa Lambai
+       ============================================================ */
+
+    /* ── Fade-in utility ── */
+    .sp-fi {
+      opacity: 0; transform: translateY(24px);
+      transition: opacity 0.55s cubic-bezier(0.22,1,0.36,1), transform 0.55s cubic-bezier(0.22,1,0.36,1);
+    }
+    .sp-fi--visible { opacity: 1; transform: translateY(0); }
+    .sp-fi-left {
+      opacity: 0; transform: translateX(-20px);
+      transition: opacity 0.5s cubic-bezier(0.22,1,0.36,1), transform 0.5s cubic-bezier(0.22,1,0.36,1);
+    }
+    .sp-fi-left--visible { opacity: 1; transform: translateX(0); }
+
+    /* ── Hero ── */
+    .sp-hero {
+      position: relative;
+      padding: 120px 0 80px;
+      overflow: hidden;
+    }
+    .sp-hero-bg {
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 70% 60% at 15% 25%, rgba(224,168,72,0.1) 0%, transparent 60%),
+        radial-gradient(ellipse 55% 50% at 85% 75%, rgba(90,158,106,0.08) 0%, transparent 55%),
+        radial-gradient(ellipse 40% 40% at 50% 50%, rgba(26,120,136,0.06) 0%, transparent 60%),
+        linear-gradient(180deg, var(--bg-base) 0%, var(--bg-alt) 100%);
+      z-index: 0;
+    }
+    .sp-hero-grain {
+      position: absolute; inset: 0; z-index: 0; opacity: 0.025;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E");
+    }
+    .sp-hero .container { position: relative; z-index: 1; }
+
+    .sp-breadcrumb {
+      display: flex; align-items: center; gap: 8px;
+      font-family: var(--font-display); font-size: 11px; font-weight: 700;
+      letter-spacing: 1.5px; text-transform: uppercase;
+      color: var(--text-dim); margin-bottom: 24px;
+    }
+    .sp-breadcrumb a { color: var(--gold); text-decoration: none; transition: var(--t); }
+    .sp-breadcrumb a:hover { color: var(--gold-bright); }
+    .sp-breadcrumb span { color: var(--text-dim); }
+
+    .sp-hero-kicker {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-family: var(--font-display); font-size: 11px; font-weight: 700;
+      letter-spacing: 2px; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 20px;
+    }
+    .sp-hero-kicker::before {
+      content: ''; width: 6px; height: 6px; border-radius: 50%;
+      background: var(--gold); box-shadow: 0 0 8px rgba(224,168,72,0.8);
+      animation: pulse 2.2s ease infinite;
+    }
+
+    .sp-hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(30px, 4.5vw, 52px);
+      font-weight: 900; letter-spacing: -0.03em;
+      color: var(--text-bright); line-height: 1.1;
+      margin-bottom: 20px;
+    }
+    .sp-hero h1 em {
+      font-style: normal;
+      background: linear-gradient(135deg, var(--gold) 0%, var(--green-bright) 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .sp-hero-desc {
+      font-family: var(--font-body); font-size: 16px;
+      color: var(--text-secondary); line-height: 1.9;
+      max-width: 580px; margin-bottom: 36px;
+    }
+    .sp-hero-meta {
+      display: flex; gap: 24px; flex-wrap: wrap; align-items: center;
+    }
+    .sp-meta-item {
+      display: flex; align-items: center; gap: 8px;
+      font-family: var(--font-display); font-size: 12px; font-weight: 600;
+      color: var(--text-secondary);
+    }
+    .sp-meta-dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--gold); box-shadow: 0 0 6px rgba(224,168,72,0.6);
+    }
+    .sp-period-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 6px 14px; border-radius: 99px;
+      background: var(--gold-glow); border: 1px solid var(--gold-border);
+      font-family: var(--font-display); font-size: 11px; font-weight: 700;
+      color: var(--gold); letter-spacing: 0.5px;
+    }
+    .sp-period-pill svg { flex-shrink: 0; }
+
+    /* ── Section wrapper ── */
+    .sp-sec {
+      padding: 72px 0;
+      position: relative;
+    }
+    .sp-sec-alt {
+      background: var(--bg-alt);
+    }
+    .sp-sec-head {
+      margin-bottom: 48px;
+    }
+    .sp-sec-label {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-family: var(--font-display); font-size: 10px; font-weight: 800;
+      letter-spacing: 2.5px; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 12px;
+    }
+    .sp-sec-label::before {
+      content: ''; display: inline-block; width: 20px; height: 2px;
+      background: var(--gold); border-radius: 2px;
+    }
+    .sp-sec-title {
+      font-family: var(--font-display); font-size: clamp(22px, 3vw, 32px);
+      font-weight: 800; color: var(--text-bright);
+      letter-spacing: -0.02em; margin-bottom: 12px;
+    }
+    .sp-sec-sub {
+      font-family: var(--font-body); font-size: 15px;
+      color: var(--text-secondary); max-width: 520px;
+    }
+
+    /* ═══════════════════════════════════════
+       ORG CHART — Bagan Struktur
+    ═══════════════════════════════════════ */
+    .sp-org {
+      display: flex; flex-direction: column;
+      align-items: center; gap: 0;
+      position: relative; width: 100%;
+      padding-bottom: 16px;
+    }
+
+    /* Connector lines */
+    .sp-org-connector {
+      width: 2px; height: 32px;
+      background: linear-gradient(180deg, rgba(224,168,72,0.5) 0%, rgba(90,158,106,0.3) 100%);
+      position: relative; z-index: 0;
+    }
+    .sp-org-h-line {
+      height: 2px; width: 100%;
+      background: linear-gradient(90deg, transparent 0%, rgba(224,168,72,0.35) 20%, rgba(90,158,106,0.3) 80%, transparent 100%);
+      position: relative;
+      margin-bottom: 0;
+    }
+    .sp-org-branch {
+      display: flex; flex-direction: column; align-items: center;
+      width: 100%;
+    }
+    .sp-org-connector-up {
+      width: 2px; height: 28px;
+      background: linear-gradient(180deg, rgba(224,168,72,0.35) 0%, rgba(90,158,106,0.25) 100%);
+    }
+
+    /* Row layouts */
+    .sp-org-row {
+      display: flex; justify-content: center; gap: 16px;
+      width: 100%; position: relative;
+    }
+    .sp-org-row-3 { gap: 12px; }
+    .sp-org-row-4 { gap: 10px; }
+    .sp-org-col {
+      display: flex; flex-direction: column; align-items: center;
+      flex: 1; min-width: 0;
+    }
+
+    /* ── Node Cards ── */
+    .sp-node {
+      position: relative;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 16px; padding: 20px 16px;
+      text-align: center; width: 100%;
+      transition: all 0.28s cubic-bezier(0.22,1,0.36,1);
+      cursor: default;
+    }
+    .sp-node:hover {
+      transform: translateY(-4px);
+      border-color: rgba(224,168,72,0.3);
+      background: rgba(224,168,72,0.06);
+      box-shadow: 0 12px 40px rgba(0,0,0,0.3), 0 0 0 1px rgba(224,168,72,0.12) inset;
+    }
+
+    /* Featured — Kepala Desa */
+    .sp-node-featured {
+      background: linear-gradient(135deg, rgba(224,168,72,0.12) 0%, rgba(90,158,106,0.08) 100%);
+      border: 1px solid rgba(224,168,72,0.28);
+      box-shadow: 0 0 48px rgba(224,168,72,0.1), 0 8px 32px rgba(0,0,0,0.25);
+      padding: 28px 24px;
+      border-radius: 20px;
+      max-width: 280px;
+    }
+    .sp-node-featured:hover {
+      border-color: rgba(224,168,72,0.5);
+      box-shadow: 0 16px 56px rgba(224,168,72,0.15), 0 0 0 1px rgba(224,168,72,0.2) inset;
+    }
+    .sp-node-featured::before {
+      content: '';
+      position: absolute; top: 0; left: 10%; right: 10%; height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(224,168,72,0.5), transparent);
+      border-radius: 9999px;
+    }
+
+    /* Secretary */
+    .sp-node-sekdes {
+      border-color: rgba(80,200,184,0.22);
+      background: rgba(80,200,184,0.04);
+      max-width: 220px;
+    }
+    .sp-node-sekdes:hover {
+      border-color: rgba(80,200,184,0.4);
+      background: rgba(80,200,184,0.08);
+    }
+
+    /* BPD */
+    .sp-node-bpd {
+      border-color: rgba(90,158,106,0.22);
+      background: rgba(90,158,106,0.04);
+      max-width: 200px;
+    }
+    .sp-node-bpd:hover {
+      border-color: rgba(90,158,106,0.4);
+    }
+
+    /* Sub nodes */
+    .sp-node-kaur {
+      border-color: rgba(26,120,136,0.2);
+      padding: 16px 12px;
+    }
+    .sp-node-kaur:hover { border-color: rgba(26,120,136,0.4); background: rgba(26,120,136,0.06); }
+    .sp-node-kasi {
+      border-color: rgba(90,158,106,0.18);
+      padding: 16px 12px;
+    }
+    .sp-node-kasi:hover { border-color: rgba(90,158,106,0.38); background: rgba(90,158,106,0.06); }
+    .sp-node-kadus {
+      border-color: rgba(168,152,120,0.2);
+      padding: 14px 10px;
+    }
+    .sp-node-kadus:hover { border-color: rgba(168,152,120,0.4); background: rgba(168,152,120,0.06); }
+    .sp-node-operator {
+      border-color: rgba(212,128,96,0.2);
+      padding: 14px 10px;
+    }
+    .sp-node-operator:hover { border-color: rgba(212,128,96,0.4); background: rgba(212,128,96,0.06); }
+
+    /* Node internals */
+    .sp-node-avatar {
+      width: 52px; height: 52px; border-radius: 50%;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.12);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 22px; margin: 0 auto 12px;
+    }
+    .sp-node-featured .sp-node-avatar {
+      width: 64px; height: 64px; font-size: 28px;
+      background: rgba(224,168,72,0.1);
+      border-color: rgba(224,168,72,0.25);
+      box-shadow: 0 0 24px rgba(224,168,72,0.15);
+      margin-bottom: 14px;
+    }
+    .sp-node-sm .sp-node-avatar {
+      width: 40px; height: 40px; font-size: 18px; margin-bottom: 10px;
+    }
+    .sp-node-role {
+      font-family: var(--font-display); font-size: 9px; font-weight: 800;
+      letter-spacing: 1.5px; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 6px;
+    }
+    .sp-node-featured .sp-node-role { font-size: 10px; color: var(--gold-bright); }
+    .sp-node-sekdes .sp-node-role { color: var(--teal-bright); }
+    .sp-node-bpd .sp-node-role { color: var(--green-bright); }
+    .sp-node-kaur .sp-node-role { color: rgba(80,200,184,0.85); }
+    .sp-node-kasi .sp-node-role { color: rgba(143,216,144,0.85); }
+    .sp-node-kadus .sp-node-role { color: #A89878; }
+    .sp-node-operator .sp-node-role { color: #D48060; }
+    .sp-node-name {
+      font-family: var(--font-display); font-size: 13px; font-weight: 700;
+      color: var(--text-bright); line-height: 1.3; margin-bottom: 4px;
+    }
+    .sp-node-featured .sp-node-name { font-size: 16px; margin-bottom: 6px; }
+    .sp-node-since {
+      font-family: var(--font-body); font-size: 10px;
+      color: var(--text-muted); margin-top: 4px;
+    }
+    .sp-node-sm .sp-node-name { font-size: 12px; }
+    .sp-node-sm .sp-node-role { font-size: 8.5px; }
+
+    /* BPD note label */
+    .sp-bpd-note {
+      font-family: var(--font-body); font-size: 9px;
+      color: var(--text-muted); margin-top: 4px; line-height: 1.4;
+    }
+
+    /* Divider between BPD and main structure */
+    .sp-dash-line {
+      height: 1px; width: 80px;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+      margin: 8px 0;
+    }
+
+    /* Top row: BPD + KesDes + Operator */
+    .sp-top-row {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 24px; align-items: start;
+      width: 100%; margin-bottom: 0;
+    }
+    .sp-top-left { display: flex; flex-direction: column; align-items: flex-end; }
+    .sp-top-center { display: flex; flex-direction: column; align-items: center; }
+    .sp-top-right { display: flex; flex-direction: column; align-items: flex-start; }
+
+    /* Visual connector dashed for BPD (advisory) */
+    .sp-dashed-line {
+      width: 100%; height: 2px;
+      background: repeating-linear-gradient(90deg,
+        rgba(90,158,106,0.35) 0px, rgba(90,158,106,0.35) 6px,
+        transparent 6px, transparent 12px
+      );
+      margin-top: 16px;
+    }
+    .sp-dashed-v {
+      width: 2px; height: 28px;
+      background: repeating-linear-gradient(180deg,
+        rgba(90,158,106,0.35) 0px, rgba(90,158,106,0.35) 6px,
+        transparent 6px, transparent 12px
+      );
+    }
+
+    /* ═══ SECTION: Tabel Detail Perangkat ═══ */
+    .sp-table-wrap {
+      overflow-x: auto;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.02);
+    }
+    .sp-table {
+      width: 100%; border-collapse: collapse;
+      font-family: var(--font-body); font-size: 14px;
+    }
+    .sp-table thead tr {
+      background: rgba(255,255,255,0.04);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .sp-table thead th {
+      padding: 14px 20px; text-align: left;
+      font-family: var(--font-display); font-size: 10px; font-weight: 800;
+      letter-spacing: 1.5px; text-transform: uppercase; color: var(--text-dim);
+    }
+    .sp-table tbody tr {
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+      transition: background 0.2s ease;
+    }
+    .sp-table tbody tr:hover { background: rgba(255,255,255,0.03); }
+    .sp-table tbody tr:last-child { border-bottom: none; }
+    .sp-table td { padding: 14px 20px; color: var(--text-primary); vertical-align: middle; }
+    .sp-table td:first-child { color: var(--text-muted); font-size: 12px; text-align: center; width: 48px; }
+
+    .sp-tbl-avatar {
+      width: 36px; height: 36px; border-radius: 50%;
+      background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);
+      display: flex; align-items: center; justify-content: center; font-size: 16px;
+    }
+    .sp-tbl-name { font-weight: 600; color: var(--text-bright); }
+    .sp-tbl-role-badge {
+      display: inline-flex; padding: 3px 10px; border-radius: 99px;
+      font-family: var(--font-display); font-size: 10px; font-weight: 700;
+      letter-spacing: 0.5px; white-space: nowrap;
+    }
+    .badge-gold { background: var(--gold-glow); color: var(--gold); border: 1px solid var(--gold-border); }
+    .badge-teal { background: rgba(26,120,136,0.12); color: var(--teal-bright); border: 1px solid rgba(26,120,136,0.25); }
+    .badge-green { background: rgba(90,158,106,0.12); color: var(--green-bright); border: 1px solid rgba(90,158,106,0.25); }
+    .badge-muted { background: rgba(255,255,255,0.05); color: var(--text-secondary); border: 1px solid rgba(255,255,255,0.1); }
+    .sp-tbl-since {
+      font-size: 12px; color: var(--text-muted);
+    }
+
+    /* ═══ SECTION: Kadus Grid ═══ */
+    .sp-kadus-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 16px;
+    }
+    .sp-kadus-card {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 16px; padding: 24px 20px;
+      display: flex; flex-direction: column; align-items: center;
+      text-align: center; gap: 10px;
+      transition: all 0.28s cubic-bezier(0.22,1,0.36,1);
+      position: relative; overflow: hidden;
+    }
+    .sp-kadus-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 40px rgba(0,0,0,0.25);
+    }
+    .sp-kadus-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+      border-radius: 16px 16px 0 0;
+    }
+    .sp-kc-1::before { background: linear-gradient(90deg, var(--green), var(--green-bright)); border-color: rgba(90,158,106,0.25); }
+    .sp-kc-2::before { background: linear-gradient(90deg, var(--teal), var(--teal-bright)); }
+    .sp-kc-3::before { background: linear-gradient(90deg, var(--gold), var(--gold-bright)); }
+    .sp-kc-4::before { background: linear-gradient(90deg, #D48060, #E89878); }
+    .sp-kc-1 { border-color: rgba(90,158,106,0.2); }
+    .sp-kc-2 { border-color: rgba(26,120,136,0.2); }
+    .sp-kc-3 { border-color: rgba(224,168,72,0.2); }
+    .sp-kc-4 { border-color: rgba(212,128,96,0.2); }
+    .sp-kc-1:hover { background: rgba(90,158,106,0.06); }
+    .sp-kc-2:hover { background: rgba(26,120,136,0.06); }
+    .sp-kc-3:hover { background: rgba(224,168,72,0.06); }
+    .sp-kc-4:hover { background: rgba(212,128,96,0.06); }
+    .sp-kadus-ico {
+      width: 48px; height: 48px; border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 22px; flex-shrink: 0;
+    }
+    .sp-kc-1 .sp-kadus-ico { background: rgba(90,158,106,0.12); }
+    .sp-kc-2 .sp-kadus-ico { background: rgba(26,120,136,0.12); }
+    .sp-kc-3 .sp-kadus-ico { background: rgba(224,168,72,0.12); }
+    .sp-kc-4 .sp-kadus-ico { background: rgba(212,128,96,0.12); }
+    .sp-kadus-dusun {
+      font-family: var(--font-display); font-size: 11px; font-weight: 800;
+      letter-spacing: 1px; text-transform: uppercase;
+    }
+    .sp-kc-1 .sp-kadus-dusun { color: var(--green-bright); }
+    .sp-kc-2 .sp-kadus-dusun { color: var(--teal-bright); }
+    .sp-kc-3 .sp-kadus-dusun { color: var(--gold); }
+    .sp-kc-4 .sp-kadus-dusun { color: #D48060; }
+    .sp-kadus-name {
+      font-family: var(--font-display); font-size: 14px; font-weight: 700;
+      color: var(--text-bright);
+    }
+    .sp-kadus-since {
+      font-family: var(--font-body); font-size: 11px;
+      color: var(--text-muted);
+    }
+    .sp-kadus-pop {
+      font-family: var(--font-body); font-size: 11px;
+      color: var(--text-secondary);
+      background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 8px; padding: 4px 10px;
+    }
+
+    /* ═══ INFO STRIP — Kontak & Jam Pelayanan ═══ */
+    .sp-info-strip {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 16px; margin-top: 48px;
+    }
+    .sp-info-tile {
+      display: flex; align-items: flex-start; gap: 14px;
+      background: rgba(255,255,255,0.03); border: 1px solid var(--border);
+      border-radius: 14px; padding: 20px;
+      transition: background 0.2s ease;
+    }
+    .sp-info-tile:hover { background: rgba(255,255,255,0.05); }
+    .sp-info-ico {
+      width: 40px; height: 40px; border-radius: 10px; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center; font-size: 18px;
+      background: rgba(224,168,72,0.1); border: 1px solid rgba(224,168,72,0.18);
+    }
+    .sp-info-label {
+      font-family: var(--font-display); font-size: 10px; font-weight: 800;
+      letter-spacing: 1px; text-transform: uppercase;
+      color: var(--text-muted); margin-bottom: 4px;
+    }
+    .sp-info-val {
+      font-family: var(--font-body); font-size: 14px; font-weight: 600;
+      color: var(--text-bright); line-height: 1.5;
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 900px) {
+      .sp-top-row { grid-template-columns: 1fr; gap: 0; }
+      .sp-top-left, .sp-top-right { align-items: center; }
+      .sp-dashed-line { display: none; }
+      .sp-org-row { flex-wrap: wrap; }
+      .sp-org-row-4 { gap: 8px; }
+      .sp-org-col { min-width: 140px; }
+    }
+    @media (max-width: 640px) {
+      .sp-hero h1 { font-size: 28px; }
+      .sp-org-row { flex-wrap: wrap; }
+      .sp-node-featured { max-width: 220px; }
+      .sp-table thead { display: none; }
+      .sp-table tr { display: block; padding: 10px 0; }
+      .sp-table td { display: block; padding: 6px 16px; }
+    }
+  </style>
+</head>
+<body>
+<script src="loader.js"></script>
+<!-- Global mesh orb layer — covers entire page -->
+<div class="global-orb-layer" aria-hidden="true">
+  <div class="global-orb global-orb--1"></div>
+  <div class="global-orb global-orb--2"></div>
+  <div class="global-orb global-orb--3"></div>
+  <div class="global-orb global-orb--4"></div>
+</div>
+<!-- ═══ TOP NAVBAR ═══ -->
+<header class="topnav" id="topnav">
+  <div class="topnav-inner">
+
+    <!-- KIRI: Logo -->
+    <a class="topnav-logo" href="#home">
+      <div class="topnav-logo-emblem">
+        <svg fill="none" viewBox="0 0 34 34" width="34" height="34">
+          <circle cx="17" cy="17" r="17" fill="rgba(0,196,238,0.15)"/>
+          <circle cx="17" cy="17" r="17" fill="none" stroke="#00C4EE" stroke-width="1.2"/>
+          <path d="M17 5 L20.5 12.5 L28.5 12.5 L22.5 17.5 L24.5 25 L17 21 L9.5 25 L11.5 17.5 L5.5 12.5 L13.5 12.5 Z" fill="#00C4EE" opacity="0.9"/>
+          <circle cx="17" cy="17" r="3.5" fill="#00E8D8"/>
+        </svg>
+      </div>
+      <div class="topnav-logo-text">
+        <span class="topnav-logo-name">Desa Lambai</span>
+        <span class="topnav-logo-sub">Kab. Kolaka Utara</span>
+      </div>
+    </a>
+
+    <!-- TENGAH: Menu utama -->
+    <nav class="topnav-menu">
+      <a class="topnav-link topnav-link--active" href="#home">Beranda</a>
+      <div class="topnav-dropdown">
+        <a class="topnav-link topnav-link--arrow">Profile Desa <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></a>
+        <div class="topnav-dropdown-panel">
+          <a class="topnav-dropdown-item" href="tentang_desa.html">🏡 Tentang Desa</a>
+          <a class="topnav-dropdown-item" href="struktur_pemerintahan.html">👥 Perangkat Desa</a>
+          <a class="topnav-dropdown-item" href="potensi_desa.html">🌿 Potensi Desa</a>
+          <a class="topnav-dropdown-item" href="peta_desa.html">🗺️ Peta Desa</a>
+        </div>
+      </div>
+      <a class="topnav-link" href="#layanan">Layanan</a>
+      <a class="topnav-link" href="#berita">Berita</a>
+      <a class="topnav-link" href="#lapak">Lapak Desa</a>
+      <a class="topnav-link" href="#statistik">Statistik</a>
+      <a class="topnav-link" href="#potensi">Potensi</a>
+      <a class="topnav-link" href="#galeri">Galeri</a>
+    </nav>
+
+    <!-- KANAN: CTA + utilities -->
+    <div class="topnav-right">
+      <a class="topnav-btn-surat" href="surat_online.html">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+        Surat Online
+      </a>
+      <div class="topnav-util-divider"></div>
+      <!-- Globe / bahasa -->
+      <button class="topnav-util-btn" id="ftLang" data-tooltip="Bahasa Indonesia" aria-label="Ganti Bahasa">
+        <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+        <span class="topnav-util-label">ID</span>
+      </button>
+      <!-- Theme toggle -->
+      <button class="topnav-util-btn" id="ftTheme" data-tooltip="Mode Gelap" aria-label="Ganti Tema">
+        <svg class="ft-icon-moon" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="ft-icon-sun" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" style="display:none"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+      </button>
+      <!-- User -->
+      <button class="topnav-util-btn" id="ftUser" data-tooltip="Akun" aria-label="Akun">
+        <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      </button>
+      <!-- Mobile hamburger -->
+      <button class="topnav-hamburger" id="topnavHamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+
+  </div>
+</header>
+<!-- Mobile menu overlay -->
+<div class="topnav-mobile-menu" id="topnavMobile">
+  <a href="#home">Beranda</a>
+  <a href="#layanan">Layanan</a>
+  <a href="semua_berita.html">Berita Desa</a>
+  <a href="potensi_desa.html">Potensi Desa</a>
+  <a href="tentang_desa.html">Tentang Desa</a>
+  <a href="struktur_pemerintahan.html">Pemerintahan</a>
+  <a href="kependudukan_digital.html">Kependudukan</a>
+  <a href="lapak_desa.html">Lapak Desa</a>
+  <a href="pusat_aduan.html">Aduan</a>
+  <a href="surat_online.html" class="topnav-mobile-cta">Surat Online</a>
+</div>
+
+<!-- Scroll progress -->
+<div class="scroll-progress"><div class="scroll-progress-bar" id="scrollBar"></div></div>
+<!-- Custom scrollbar -->
+<div class="custom-scrollbar" id="customScrollbar">
+  <div class="custom-scrollbar-thumb" id="customScrollThumb"></div>
+</div>
+
+<!-- Sidebar -->
+<aside class="sidebar" id="sidebar">
+<!-- Logo -->
+
+<div class="sb-divider"></div>
+<!-- Nav icons -->
+<nav class="sb-nav">
+<!-- Beranda -->
+<button class="sb-btn sb-active" data-href="#home" data-tip="Beranda">
+<svg fill="none" height="18" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="18"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+</button>
+<!-- Layanan — dropdown -->
+<button class="sb-btn sb-has-drop" data-drop="drop-layanan" data-tip="Layanan">
+<svg fill="none" height="18" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="18"><rect height="14" rx="2" width="20" x="2" y="3"></rect><path d="M8 21h8M12 17v4"></path></svg>
+<span class="sb-dot"></span>
+</button>
+<!-- Berita -->
+<button class="sb-btn" data-href="#berita" data-tip="Berita">
+<svg fill="none" height="18" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="18"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" x2="8" y1="13" y2="13"></line><line x1="16" x2="8" y1="17" y2="17"></line></svg>
+</button>
+<!-- Statistik -->
+<button class="sb-btn" data-href="#statistik" data-tip="Statistik">
+<svg fill="none" height="18" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="18"><line x1="18" x2="18" y1="20" y2="10"></line><line x1="12" x2="12" y1="20" y2="4"></line><line x1="6" x2="6" y1="20" y2="14"></line></svg>
+</button>
+<!-- Potensi -->
+<button class="sb-btn" data-href="#potensi" data-tip="Potensi">
+<svg fill="none" height="18" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="18"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+</button>
+<!-- Galeri -->
+<button class="sb-btn" data-href="#galeri" data-tip="Galeri">
+<svg fill="none" height="18" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="18"><rect height="18" rx="2" width="18" x="3" y="3"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
+</button>
+<!-- Peta -->
+<button class="sb-btn" data-href="#peta" data-tip="Peta">
+<svg fill="none" height="18" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="18"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"></polygon><line x1="8" x2="8" y1="2" y2="18"></line><line x1="16" x2="16" y1="6" y2="22"></line></svg>
+</button>
+<!-- Profil Desa — dropdown -->
+<button class="sb-btn sb-has-drop" data-drop="drop-profil" data-tip="Profil Desa">
+<svg fill="none" height="18" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="18"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+<span class="sb-dot"></span>
+</button>
+</nav>
+<!-- Bottom: kontak + info desa -->
+<div class="sb-bottom">
+<div class="sb-divider"></div>
+<button class="sb-btn" data-href="#kontak" data-tip="Kontak">
+<svg fill="none" height="18" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="18"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+</button>
+<!-- Info desa — dropdown -->
+<button class="sb-btn sb-has-drop sb-info-btn" data-drop="drop-info" data-tip="Info Desa">
+<svg fill="none" height="18" viewbox="0 0 34 34" width="18">
+<circle cx="17" cy="17" fill="rgba(90,158,106,0.25)" r="16" stroke="#5A9E6A" stroke-width="1.5"></circle>
+<path d="M17 6 L19.5 11.5 L25.5 11.5 L20.5 15.5 L22 21 L17 18 L12 21 L13.5 15.5 L8.5 11.5 L14.5 11.5 Z" fill="#5A9E6A"></path>
+<circle cx="17" cy="15" fill="#E0A848" r="2.5"></circle>
+</svg>
+</button>
+</div>
+</aside>
+
+  <!-- ═══ DROPDOWNS ═══ -->
+  <div class="sb-dropdown" id="drop-layanan">
+    <div class="sbd-head"><span class="sbd-title">Layanan Cepat</span><span class="sbd-sub">Akses layanan desa</span></div>
+    <div class="sbd-list">
+      <a href="index.html#layanan" class="sbd-item">
+        <div class="sbd-ico" style="--ic:#E0A848;--ib:rgba(224,168,72,0.12)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--ic)" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><line x1="9" y1="15" x2="15" y2="15"/></svg></div>
+        <div><span class="sbd-iname">Surat Online</span><span class="sbd-idesc">Pengajuan surat keterangan</span></div>
+      </a>
+      <a href="index.html#kontak" class="sbd-item">
+        <div class="sbd-ico" style="--ic:#50C8B8;--ib:rgba(80,200,184,0.12)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--ic)" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+        <div><span class="sbd-iname">Aspirasi</span><span class="sbd-idesc">Sampaikan pendapat</span></div>
+      </a>
+    </div>
+  </div>
+
+  <div class="sb-dropdown" id="drop-profil">
+    <div class="sbd-head"><span class="sbd-title">Profil Desa</span><span class="sbd-sub">Tentang Desa Lambai</span></div>
+    <div class="sbd-list">
+      <a href="tentang_desa.html" class="sbd-item">
+        <div class="sbd-ico" style="--ic:#5A9E6A;--ib:rgba(90,158,106,0.12)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--ic)" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></div>
+        <div><span class="sbd-iname">Tentang Desa</span><span class="sbd-idesc">Sejarah, Visi Misi</span></div>
+      </a>
+      <a href="struktur_pemerintahan.html" class="sbd-item">
+        <div class="sbd-ico" style="--ic:#E0A848;--ib:rgba(224,168,72,0.12)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--ic)" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg></div>
+        <div><span class="sbd-iname">Perangkat Desa</span><span class="sbd-idesc">Struktur pemerintahan</span></div>
+      </a>
+    </div>
+  </div>
+
+  <div class="sb-dropdown" id="drop-info">
+    <div class="sbd-info-card">
+      <div class="sbd-logo-row">
+        <svg width="36" height="36" viewBox="0 0 34 34" fill="none"><circle cx="17" cy="17" r="17" fill="rgba(90,158,106,0.18)"/><circle cx="17" cy="17" r="17" stroke="#5A9E6A" stroke-width="1" fill="none"/><path d="M17 5 L20.5 12.5 L28.5 12.5 L22.5 17.5 L24.5 25 L17 21 L9.5 25 L11.5 17.5 L5.5 12.5 L13.5 12.5 Z" fill="#5A9E6A" opacity="0.9"/><circle cx="17" cy="17" r="3.5" fill="#E0A848"/></svg>
+        <div><div class="sbd-vname">Desa Lambai</div><div class="sbd-vtype">Pemerintah Desa Resmi</div></div>
+      </div>
+      <div class="sbd-vdesc">Kecamatan Lambai · Kab. Kolaka Utara · Sulawesi Tenggara</div>
+    </div>
+    <div class="sbd-stats-row">
+      <div class="sbd-stat"><span class="sbd-sn">3.247</span><span class="sbd-sl">Jiwa</span></div>
+      <div class="sbd-stat"><span class="sbd-sn">896</span><span class="sbd-sl">KK</span></div>
+      <div class="sbd-stat"><span class="sbd-sn">4</span><span class="sbd-sl">Dusun</span></div>
+    </div>
+    <div class="sbd-links">
+      <a href="tel:040521234" class="sbd-link"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>(0405) 21 1234</a>
+      <span class="sbd-link sbd-version">v1.0 · 2024</span>
+    </div>
+  </div>
+
+  <div class="sb-tooltip" id="sbTooltip"></div>
+  <div class="sb-overlay" id="sbOverlay"></div>
+  <button class="mob-toggle" id="mobToggle" aria-label="Menu">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+  </button>
+
+  <main class="page-wrapper">
+
+    <!-- ═══ HERO ═══ -->
+    <section class="sp-hero">
+      <div class="sp-hero-bg"></div>
+      <div class="sp-hero-grain"></div>
+      <div class="container">
+        <div class="sp-breadcrumb">
+          <a href="index.html">Beranda</a>
+          <span>›</span>
+          <a href="tentang_desa.html">Profil Desa</a>
+          <span>›</span>
+          <span>Perangkat Desa</span>
+        </div>
+        <div class="sp-hero-kicker">Struktur Organisasi</div>
+        <h1>Perangkat <em>Desa Lambai</em></h1>
+        <p class="sp-hero-desc">
+          Mengenal para abdi masyarakat yang menjalankan roda pemerintahan Desa Lambai — bekerja dengan dedikasi untuk kemajuan dan kesejahteraan seluruh warga.
+        </p>
+        <div class="sp-hero-meta">
+          <div class="sp-meta-item">
+            <div class="sp-meta-dot"></div>Pemerintah Desa Lambai
+          </div>
+          <div class="sp-meta-item">
+            <div class="sp-meta-dot" style="background:var(--green); box-shadow:0 0 6px rgba(90,158,106,0.6)"></div>Kec. Lambai, Kab. Kolaka Utara
+          </div>
+          <div class="sp-period-pill">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            Periode 2022 – 2028
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ BAGAN STRUKTUR ═══ -->
+    <section class="sp-sec">
+      <div class="container">
+        <div class="sp-sec-head sp-fi">
+          <span class="sp-sec-label">Bagan Organisasi</span>
+          <h2 class="sp-sec-title">Struktur Pemerintahan Desa</h2>
+          <p class="sp-sec-sub">Hirarki organisasi perangkat Desa Lambai berdasarkan Permendagri No. 84 Tahun 2015.</p>
+        </div>
+
+        <!-- ORG CHART -->
+        <div class="sp-org sp-fi">
+
+          <!-- TOP ROW: BPD (kiri) + Kepala Desa (tengah) + Operator (kanan) -->
+          <div class="sp-top-row">
+
+            <!-- BPD — kiri (lembaga pengawas, garis putus) -->
+            <div class="sp-top-left">
+              <div class="sp-node sp-node-bpd" style="text-align:center; width:180px;">
+                <div class="sp-node-avatar" style="background:rgba(90,158,106,0.1); border-color:rgba(90,158,106,0.25)">🏛️</div>
+                <div class="sp-node-role">BPD</div>
+                <div class="sp-node-name" style="font-size:12px;">Badan Permusyawaratan Desa</div>
+                <div class="sp-bpd-note">Lembaga legislatif & pengawas</div>
+              </div>
+              <div class="sp-dashed-line" style="width:100%; margin-top:28px; align-self:stretch; margin-right:-12px;"></div>
+            </div>
+
+            <!-- Kepala Desa — tengah -->
+            <div class="sp-top-center">
+              <div class="sp-node sp-node-featured">
+                <div class="sp-node-avatar">👨‍💼</div>
+                <div class="sp-node-role">Kepala Desa</div>
+                <div class="sp-node-name">Ahmad Sulaiman</div>
+                <div class="sp-node-since">Menjabat sejak 2022</div>
+              </div>
+            </div>
+
+            <!-- Operator Desa — kanan -->
+            <div class="sp-top-right">
+              <div class="sp-dashed-line" style="width:100%; margin-top:28px; align-self:stretch; margin-left:-12px;"></div>
+              <div class="sp-node sp-node-operator" style="text-align:center; width:180px;">
+                <div class="sp-node-avatar sp-node-sm" style="background:rgba(212,128,96,0.1); border-color:rgba(212,128,96,0.25)">🌐</div>
+                <div class="sp-node-role">Operator Desa</div>
+                <div class="sp-node-name" style="font-size:12px;">Muh. Arif</div>
+                <div class="sp-node-since">Sejak 2023</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Connector turun ke Sekdes -->
+          <div class="sp-org-connector"></div>
+
+          <!-- Sekdes -->
+          <div class="sp-org-branch">
+            <div class="sp-node sp-node-sekdes" style="text-align:center;">
+              <div class="sp-node-avatar" style="background:rgba(80,200,184,0.1); border-color:rgba(80,200,184,0.22)">📋</div>
+              <div class="sp-node-role">Sekretaris Desa</div>
+              <div class="sp-node-name">Rahmat Hidayat</div>
+              <div class="sp-node-since">Menjabat sejak 2020</div>
+            </div>
+          </div>
+
+          <!-- Connector + H-Line ke Kaur & Kasi -->
+          <div class="sp-org-connector"></div>
+          <div style="width:80%; position:relative;">
+            <div class="sp-org-h-line"></div>
+          </div>
+
+          <!-- Row: Kaur (3 kolom) + Kasi (3 kolom) -->
+          <div class="sp-org-row" style="width:90%; align-items:flex-start;">
+
+            <!-- Kaur Tata Usaha -->
+            <div class="sp-org-col">
+              <div class="sp-org-connector-up"></div>
+              <div class="sp-node sp-node-kaur sp-node-sm" style="text-align:center;">
+                <div class="sp-node-avatar sp-node-sm" style="background:rgba(26,120,136,0.1); border-color:rgba(26,120,136,0.22)">📁</div>
+                <div class="sp-node-role">Kaur TU & Umum</div>
+                <div class="sp-node-name">Hasrul</div>
+                <div class="sp-node-since">Sejak 2021</div>
+              </div>
+            </div>
+
+            <!-- Kaur Keuangan -->
+            <div class="sp-org-col">
+              <div class="sp-org-connector-up"></div>
+              <div class="sp-node sp-node-kaur sp-node-sm" style="text-align:center;">
+                <div class="sp-node-avatar sp-node-sm" style="background:rgba(26,120,136,0.1); border-color:rgba(26,120,136,0.22)">💰</div>
+                <div class="sp-node-role">Kaur Keuangan</div>
+                <div class="sp-node-name">Siti Aminah</div>
+                <div class="sp-node-since">Sejak 2022</div>
+              </div>
+            </div>
+
+            <!-- Kaur Perencanaan -->
+            <div class="sp-org-col">
+              <div class="sp-org-connector-up"></div>
+              <div class="sp-node sp-node-kaur sp-node-sm" style="text-align:center;">
+                <div class="sp-node-avatar sp-node-sm" style="background:rgba(26,120,136,0.1); border-color:rgba(26,120,136,0.22)">📐</div>
+                <div class="sp-node-role">Kaur Perencanaan</div>
+                <div class="sp-node-name">Baharuddin</div>
+                <div class="sp-node-since">Sejak 2022</div>
+              </div>
+            </div>
+
+            <!-- Kasi Pemerintahan -->
+            <div class="sp-org-col">
+              <div class="sp-org-connector-up"></div>
+              <div class="sp-node sp-node-kasi sp-node-sm" style="text-align:center;">
+                <div class="sp-node-avatar sp-node-sm" style="background:rgba(90,158,106,0.1); border-color:rgba(90,158,106,0.22)">⚙️</div>
+                <div class="sp-node-role">Kasi Pemerintahan</div>
+                <div class="sp-node-name">Syarifuddin</div>
+                <div class="sp-node-since">Sejak 2021</div>
+              </div>
+            </div>
+
+            <!-- Kasi Kesejahteraan -->
+            <div class="sp-org-col">
+              <div class="sp-org-connector-up"></div>
+              <div class="sp-node sp-node-kasi sp-node-sm" style="text-align:center;">
+                <div class="sp-node-avatar sp-node-sm" style="background:rgba(90,158,106,0.1); border-color:rgba(90,158,106,0.22)">🤲</div>
+                <div class="sp-node-role">Kasi Kesejahteraan</div>
+                <div class="sp-node-name">Nurhayati</div>
+                <div class="sp-node-since">Sejak 2022</div>
+              </div>
+            </div>
+
+            <!-- Kasi Pembangunan -->
+            <div class="sp-org-col">
+              <div class="sp-org-connector-up"></div>
+              <div class="sp-node sp-node-kasi sp-node-sm" style="text-align:center;">
+                <div class="sp-node-avatar sp-node-sm" style="background:rgba(90,158,106,0.1); border-color:rgba(90,158,106,0.22)">🏗️</div>
+                <div class="sp-node-role">Kasi Pembangunan</div>
+                <div class="sp-node-name">La Ode Bakri</div>
+                <div class="sp-node-since">Sejak 2019</div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Connector + H-Line ke Kadus -->
+          <div class="sp-org-connector"></div>
+          <div style="width:60%; position:relative;">
+            <div class="sp-org-h-line" style="background:linear-gradient(90deg, transparent, rgba(168,152,120,0.35), transparent)"></div>
+          </div>
+
+          <!-- Row: 4 Kepala Dusun -->
+          <div class="sp-org-row sp-org-row-4" style="width:75%; align-items:flex-start;">
+            <div class="sp-org-col">
+              <div class="sp-org-connector-up" style="background:linear-gradient(180deg,rgba(90,158,106,0.3) 0%,rgba(168,152,120,0.2) 100%)"></div>
+              <div class="sp-node sp-node-kadus sp-node-sm" style="text-align:center; border-color:rgba(90,158,106,0.2)">
+                <div class="sp-node-avatar sp-node-sm" style="background:rgba(90,158,106,0.1); border-color:rgba(90,158,106,0.22)">🏡</div>
+                <div class="sp-node-role" style="color:var(--green-bright)">Dusun Sejahtera</div>
+                <div class="sp-node-name">Kamaruddin</div>
+              </div>
+            </div>
+            <div class="sp-org-col">
+              <div class="sp-org-connector-up" style="background:linear-gradient(180deg,rgba(26,120,136,0.3) 0%,rgba(168,152,120,0.2) 100%)"></div>
+              <div class="sp-node sp-node-kadus sp-node-sm" style="text-align:center; border-color:rgba(26,120,136,0.2)">
+                <div class="sp-node-avatar sp-node-sm" style="background:rgba(26,120,136,0.1); border-color:rgba(26,120,136,0.22)">🏡</div>
+                <div class="sp-node-role" style="color:var(--teal-bright)">Dusun Makmur</div>
+                <div class="sp-node-name">Hamid Saputra</div>
+              </div>
+            </div>
+            <div class="sp-org-col">
+              <div class="sp-org-connector-up" style="background:linear-gradient(180deg,rgba(224,168,72,0.3) 0%,rgba(168,152,120,0.2) 100%)"></div>
+              <div class="sp-node sp-node-kadus sp-node-sm" style="text-align:center; border-color:rgba(224,168,72,0.2)">
+                <div class="sp-node-avatar sp-node-sm" style="background:rgba(224,168,72,0.1); border-color:rgba(224,168,72,0.22)">🏡</div>
+                <div class="sp-node-role" style="color:var(--gold)">Dusun Damai</div>
+                <div class="sp-node-name">Syarifuddin</div>
+              </div>
+            </div>
+            <div class="sp-org-col">
+              <div class="sp-org-connector-up" style="background:linear-gradient(180deg,rgba(212,128,96,0.3) 0%,rgba(168,152,120,0.2) 100%)"></div>
+              <div class="sp-node sp-node-kadus sp-node-sm" style="text-align:center; border-color:rgba(212,128,96,0.2)">
+                <div class="sp-node-avatar sp-node-sm" style="background:rgba(212,128,96,0.1); border-color:rgba(212,128,96,0.22)">🏡</div>
+                <div class="sp-node-role" style="color:#D48060">Dusun Harapan</div>
+                <div class="sp-node-name">La Ode Bakri</div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+        <!-- end .sp-org -->
+
+        <!-- Legenda -->
+        <div style="display:flex; flex-wrap:wrap; gap:16px; margin-top:32px; justify-content:center;" class="sp-fi">
+          <div style="display:flex; align-items:center; gap:8px; font-family:var(--font-display); font-size:11px; color:var(--text-muted);">
+            <div style="width:24px; height:2px; background:repeating-linear-gradient(90deg,rgba(90,158,106,0.5) 0,rgba(90,158,106,0.5) 5px,transparent 5px,transparent 10px); border-radius:2px;"></div>
+            Garis putus = hubungan koordinasi (BPD/Operator)
+          </div>
+          <div style="display:flex; align-items:center; gap:8px; font-family:var(--font-display); font-size:11px; color:var(--text-muted);">
+            <div style="width:24px; height:2px; background:linear-gradient(90deg,rgba(224,168,72,0.5),rgba(90,158,106,0.3)); border-radius:2px;"></div>
+            Garis solid = garis komando
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ TABEL PERANGKAT ═══ -->
+    <section class="sp-sec sp-sec-alt">
+      <div class="container">
+        <div class="sp-sec-head sp-fi">
+          <span class="sp-sec-label">Direktori</span>
+          <h2 class="sp-sec-title">Daftar Perangkat Desa</h2>
+          <p class="sp-sec-sub">Data lengkap seluruh perangkat desa yang aktif bertugas melayani masyarakat.</p>
+        </div>
+
+        <div class="sp-table-wrap sp-fi">
+          <table class="sp-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Nama</th>
+                <th>Jabatan</th>
+                <th>Bidang</th>
+                <th>Menjabat Sejak</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>1</td>
+                <td>
+                  <div style="display:flex; align-items:center; gap:12px;">
+                    <div class="sp-tbl-avatar">👨‍💼</div>
+                    <div><div class="sp-tbl-name">Ahmad Sulaiman</div></div>
+                  </div>
+                </td>
+                <td><span class="sp-tbl-role-badge badge-gold">Kepala Desa</span></td>
+                <td><span style="font-size:13px; color:var(--text-secondary);">Pimpinan Pemerintahan</span></td>
+                <td><span class="sp-tbl-since">2022</span></td>
+              </tr>
+              <tr>
+                <td>2</td>
+                <td>
+                  <div style="display:flex; align-items:center; gap:12px;">
+                    <div class="sp-tbl-avatar">📋</div>
+                    <div><div class="sp-tbl-name">Rahmat Hidayat</div></div>
+                  </div>
+                </td>
+                <td><span class="sp-tbl-role-badge badge-teal">Sekretaris Desa</span></td>
+                <td><span style="font-size:13px; color:var(--text-secondary);">Sekretariat</span></td>
+                <td><span class="sp-tbl-since">2020</span></td>
+              </tr>
+              <tr>
+                <td>3</td>
+                <td>
+                  <div style="display:flex; align-items:center; gap:12px;">
+                    <div class="sp-tbl-avatar">📁</div>
+                    <div><div class="sp-tbl-name">Hasrul</div></div>
+                  </div>
+                </td>
+                <td><span class="sp-tbl-role-badge badge-muted">Kaur TU & Umum</span></td>
+                <td><span style="font-size:13px; color:var(--text-secondary);">Tata Usaha</span></td>
+                <td><span class="sp-tbl-since">2021</span></td>
+              </tr>
+              <tr>
+                <td>4</td>
+                <td>
+                  <div style="display:flex; align-items:center; gap:12px;">
+                    <div class="sp-tbl-avatar">💰</div>
+                    <div><div class="sp-tbl-name">Siti Aminah</div></div>
+                  </div>
+                </td>
+                <td><span class="sp-tbl-role-badge badge-muted">Kaur Keuangan</span></td>
+                <td><span style="font-size:13px; color:var(--text-secondary);">Keuangan</span></td>
+                <td><span class="sp-tbl-since">2022</span></td>
+              </tr>
+              <tr>
+                <td>5</td>
+                <td>
+                  <div style="display:flex; align-items:center; gap:12px;">
+                    <div class="sp-tbl-avatar">📐</div>
+                    <div><div class="sp-tbl-name">Baharuddin</div></div>
+                  </div>
+                </td>
+                <td><span class="sp-tbl-role-badge badge-muted">Kaur Perencanaan</span></td>
+                <td><span style="font-size:13px; color:var(--text-secondary);">Perencanaan</span></td>
+                <td><span class="sp-tbl-since">2022</span></td>
+              </tr>
+              <tr>
+                <td>6</td>
+                <td>
+                  <div style="display:flex; align-items:center; gap:12px;">
+                    <div class="sp-tbl-avatar">⚙️</div>
+                    <div><div class="sp-tbl-name">Syarifuddin</div></div>
+                  </div>
+                </td>
+                <td><span class="sp-tbl-role-badge badge-green">Kasi Pemerintahan</span></td>
+                <td><span style="font-size:13px; color:var(--text-secondary);">Pemerintahan</span></td>
+                <td><span class="sp-tbl-since">2021</span></td>
+              </tr>
+              <tr>
+                <td>7</td>
+                <td>
+                  <div style="display:flex; align-items:center; gap:12px;">
+                    <div class="sp-tbl-avatar">🤲</div>
+                    <div><div class="sp-tbl-name">Nurhayati</div></div>
+                  </div>
+                </td>
+                <td><span class="sp-tbl-role-badge badge-green">Kasi Kesejahteraan</span></td>
+                <td><span style="font-size:13px; color:var(--text-secondary);">Pelayanan Sosial</span></td>
+                <td><span class="sp-tbl-since">2022</span></td>
+              </tr>
+              <tr>
+                <td>8</td>
+                <td>
+                  <div style="display:flex; align-items:center; gap:12px;">
+                    <div class="sp-tbl-avatar">🏗️</div>
+                    <div><div class="sp-tbl-name">La Ode Bakri</div></div>
+                  </div>
+                </td>
+                <td><span class="sp-tbl-role-badge badge-green">Kasi Pembangunan</span></td>
+                <td><span style="font-size:13px; color:var(--text-secondary);">Pembangunan</span></td>
+                <td><span class="sp-tbl-since">2019</span></td>
+              </tr>
+              <tr>
+                <td>9</td>
+                <td>
+                  <div style="display:flex; align-items:center; gap:12px;">
+                    <div class="sp-tbl-avatar">🌐</div>
+                    <div><div class="sp-tbl-name">Muh. Arif</div></div>
+                  </div>
+                </td>
+                <td><span class="sp-tbl-role-badge badge-muted">Operator Desa</span></td>
+                <td><span style="font-size:13px; color:var(--text-secondary);">Administrasi Digital</span></td>
+                <td><span class="sp-tbl-since">2023</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ KEPALA DUSUN ═══ -->
+    <section class="sp-sec">
+      <div class="container">
+        <div class="sp-sec-head sp-fi">
+          <span class="sp-sec-label">Kepala Dusun</span>
+          <h2 class="sp-sec-title">4 Dusun di Desa Lambai</h2>
+          <p class="sp-sec-sub">Setiap dusun dipimpin oleh kepala dusun yang bertanggung jawab langsung kepada kepala desa.</p>
+        </div>
+        <div class="sp-kadus-grid">
+          <div class="sp-kadus-card sp-kc-1 sp-fi">
+            <div class="sp-kadus-ico">🏡</div>
+            <div class="sp-kadus-dusun">Dusun Sejahtera</div>
+            <div class="sp-kadus-name">Kamaruddin</div>
+            <div class="sp-kadus-since">Menjabat sejak 2022</div>
+            <div class="sp-kadus-pop">± 812 Jiwa · 224 KK</div>
+          </div>
+          <div class="sp-kadus-card sp-kc-2 sp-fi" style="transition-delay:0.08s">
+            <div class="sp-kadus-ico">🏡</div>
+            <div class="sp-kadus-dusun">Dusun Makmur</div>
+            <div class="sp-kadus-name">Hamid Saputra</div>
+            <div class="sp-kadus-since">Menjabat sejak 2020</div>
+            <div class="sp-kadus-pop">± 890 Jiwa · 245 KK</div>
+          </div>
+          <div class="sp-kadus-card sp-kc-3 sp-fi" style="transition-delay:0.16s">
+            <div class="sp-kadus-ico">🏡</div>
+            <div class="sp-kadus-dusun">Dusun Damai</div>
+            <div class="sp-kadus-name">Syarifuddin</div>
+            <div class="sp-kadus-since">Menjabat sejak 2021</div>
+            <div class="sp-kadus-pop">± 768 Jiwa · 210 KK</div>
+          </div>
+          <div class="sp-kadus-card sp-kc-4 sp-fi" style="transition-delay:0.24s">
+            <div class="sp-kadus-ico">🏡</div>
+            <div class="sp-kadus-dusun">Dusun Harapan</div>
+            <div class="sp-kadus-name">La Ode Bakri</div>
+            <div class="sp-kadus-since">Menjabat sejak 2019</div>
+            <div class="sp-kadus-pop">± 777 Jiwa · 217 KK</div>
+          </div>
+        </div>
+
+        <!-- Info Strip -->
+        <div class="sp-info-strip sp-fi">
+          <div class="sp-info-tile">
+            <div class="sp-info-ico">📍</div>
+            <div>
+              <div class="sp-info-label">Alamat Kantor</div>
+              <div class="sp-info-val">Jl. Poros Lambai No. 01, Kec. Lambai, Kab. Kolaka Utara 93561</div>
+            </div>
+          </div>
+          <div class="sp-info-tile">
+            <div class="sp-info-ico">🕐</div>
+            <div>
+              <div class="sp-info-label">Jam Pelayanan</div>
+              <div class="sp-info-val">Senin – Jumat<br>08.00 – 16.00 WITA</div>
+            </div>
+          </div>
+          <div class="sp-info-tile">
+            <div class="sp-info-ico">📞</div>
+            <div>
+              <div class="sp-info-label">Telepon</div>
+              <div class="sp-info-val">(0405) 21 1234</div>
+            </div>
+          </div>
+          <div class="sp-info-tile">
+            <div class="sp-info-ico">✉️</div>
+            <div>
+              <div class="sp-info-label">Email</div>
+              <div class="sp-info-val">desalambai@kolakautarakab.go.id</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ═══ FOOTER ═══ -->
+  <footer class="footer">
+    <div class="footer-top">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="f-brand">
+            <div class="f-logo-row">
+              <svg width="38" height="38" viewBox="0 0 34 34" fill="none"><circle cx="17" cy="17" r="17" fill="rgba(90,158,106,0.18)"/><circle cx="17" cy="17" r="17" stroke="#5A9E6A" stroke-width="1" fill="none"/><path d="M17 5 L20.5 12.5 L28.5 12.5 L22.5 17.5 L24.5 25 L17 21 L9.5 25 L11.5 17.5 L5.5 12.5 L13.5 12.5 Z" fill="#5A9E6A" opacity="0.9"/><circle cx="17" cy="17" r="3.5" fill="#E0A848"/></svg>
+              <div><span class="f-name">Desa Lambai</span><span class="f-subname">Kab. Kolaka Utara</span></div>
+            </div>
+            <p class="f-desc">Website resmi Pemerintah Desa Lambai, Kecamatan Lambai, Kabupaten Kolaka Utara, Provinsi Sulawesi Tenggara.</p>
+            <p class="f-motto">"Bersatu Membangun Desa Lambai yang Maju dan Sejahtera"</p>
+          </div>
+          <div class="f-col">
+            <h4>Navigasi</h4>
+            <ul>
+              <li><a href="index.html">Beranda</a></li>
+              <li><a href="tentang_desa.html">Tentang Desa</a></li>
+              <li><a href="struktur_pemerintahan.html">Perangkat Desa</a></li>
+              <li><a href="index.html#berita">Berita</a></li>
+              <li><a href="index.html#galeri">Galeri</a></li>
+              <li><a href="index.html#kontak">Kontak</a></li>
+            </ul>
+          </div>
+          <div class="f-col">
+            <h4>Layanan Online</h4>
+            <ul>
+              <li><a href="#">Surat Ket. Domisili</a></li>
+              <li><a href="#">Surat Ket. Usaha</a></li>
+              <li><a href="#">Surat Pengantar KTP</a></li>
+              <li><a href="#">Laporan Aspirasi</a></li>
+              <li><a href="#">Transparansi APBDes</a></li>
+            </ul>
+          </div>
+          <div class="f-col">
+            <h4>Kontak</h4>
+            <ul class="f-contact">
+              <li><span>📍</span><span>Jl. Poros Lambai No. 01, Kec. Lambai, Kab. Kolaka Utara 93561</span></li>
+              <li><span>📞</span><span>(0405) 21 1234</span></li>
+              <li><span>✉️</span><span>desalambai@kolakautarakab.go.id</span></li>
+              <li><span>🕐</span><span>Senin–Jumat 08.00–16.00 WITA</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bot">
+      <div class="container">
+        <div class="footer-bot-inner">
+          <p>© 2024 Pemerintah Desa Lambai. Hak Cipta Dilindungi.</p>
+          <p>Dibuat dengan ❤️ untuk kemajuan Desa Lambai</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Back to top -->
+  <button class="top-btn" id="topBtn" aria-label="Kembali ke atas">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="18 15 12 9 6 15"/></svg>
+  </button>
+
+  <!-- Scroll hint -->
+  <div class="scroll-hint" id="scrollHint">
+    <div class="sh-inner">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg>
+      <span>Gulir ke bawah</span>
+    </div>
+  </div>
+
+  <!-- Global JS -->
+  <script src="script.js"></script>
+
+  <!-- Page-specific JS -->
+  <script>
+    'use strict';
+
+    /* ── Fade-in on scroll ── */
+    const fiEls = document.querySelectorAll('.sp-fi, .sp-fi-left');
+    const fiObs = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          const el = e.target;
+          const delay = el.style.transitionDelay || '0s';
+          setTimeout(() => {
+            el.classList.add(el.classList.contains('sp-fi-left') ? 'sp-fi-left--visible' : 'sp-fi--visible');
+          }, parseFloat(delay) * 1000);
+          fiObs.unobserve(el);
+        }
+      });
+    }, { threshold: 0.12 });
+    fiEls.forEach(el => fiObs.observe(el));
+
+    /* ── Scroll progress ── */
+    const bar = document.getElementById('scrollBar');
+    if (bar) {
+      window.addEventListener('scroll', () => {
+        const h = document.documentElement.scrollHeight - window.innerHeight;
+        bar.style.width = (h > 0 ? (window.scrollY / h) * 100 : 0) + '%';
+      }, { passive: true });
+    }
+
+    /* ── Back to top ── */
+    const topBtn = document.getElementById('topBtn');
+    if (topBtn) {
+      window.addEventListener('scroll', () => {
+        topBtn.classList.toggle('visible', window.scrollY > 400);
+      }, { passive: true });
+      topBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+    }
+
+    /* ── Scroll hint ── */
+    const hint = document.getElementById('scrollHint');
+    if (hint) {
+      hint.classList.add('sh-visible');
+      window.addEventListener('scroll', () => {
+        if (window.scrollY > 80) hint.classList.remove('sh-visible');
+      }, { passive: true, once: true });
+    }
+  </script>
+
+
+  <!-- Lenis smooth scroll + GSAP ScrollTrigger -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="scroll-animations.js"></script>
+</body>
+</html>

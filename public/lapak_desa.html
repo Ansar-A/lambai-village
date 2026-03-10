@@ -1,0 +1,839 @@
+<!doctype html>
+<html lang="id">
+<head>
+<style id="body-hidden">body{opacity:0!important;transition:none!important}</style>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="Lapak Desa Lambai — Direktori UMKM, produk lokal, dan usaha warga Desa Lambai"/>
+  <title>Lapak Desa — Desa Lambai</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Nunito:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+
+  <style>
+    /* ============================================================
+       lapak_desa.css  —  Pasar Digital Desa Lambai
+       ============================================================ */
+
+    .ld-fi { opacity:0; transform:translateY(22px); transition:opacity .55s cubic-bezier(.22,1,.36,1), transform .55s cubic-bezier(.22,1,.36,1); }
+    .ld-fi--v { opacity:1; transform:none; }
+
+    /* ══ CSS VARS LAPAK ══ */
+    :root {
+      --warm:  #C8884A;
+      --warm2: #E0A868;
+      --warm3: #F5C878;
+      --earth: #8B6B44;
+      --leaf:  #5A9E6A;
+    }
+
+    /* ══ HERO ══ */
+    .ld-hero {
+      position:relative; padding:104px 0 56px; overflow:hidden;
+    }
+    .ld-hero-bg {
+      position:absolute; inset:0; z-index:0;
+      background:
+        radial-gradient(ellipse 70% 60% at -5% 30%, rgba(200,136,74,.14) 0%, transparent 52%),
+        radial-gradient(ellipse 50% 50% at 105% 70%, rgba(90,158,106,.1) 0%, transparent 52%),
+        radial-gradient(ellipse 35% 35% at 55% 10%, rgba(224,168,72,.07) 0%, transparent 55%),
+        linear-gradient(175deg, var(--bg-base) 0%, #0D0C08 100%);
+    }
+    /* Batik-like diagonal pattern */
+    .ld-hero-pattern {
+      position:absolute; inset:0; z-index:0; opacity:.028;
+      background-image:
+        repeating-linear-gradient(45deg, rgba(200,136,74,1) 0px, rgba(200,136,74,1) 1px, transparent 1px, transparent 28px),
+        repeating-linear-gradient(-45deg, rgba(90,158,106,1) 0px, rgba(90,158,106,1) 1px, transparent 1px, transparent 28px);
+    }
+    .ld-hero .container { position:relative; z-index:1; }
+
+    .ld-breadcrumb { display:flex; align-items:center; gap:8px; font-family:var(--font-display); font-size:11px; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; color:var(--text-dim); margin-bottom:22px; }
+    .ld-breadcrumb a { color:var(--warm); text-decoration:none; transition:var(--t); }
+    .ld-breadcrumb a:hover { color:var(--warm2); }
+
+    .ld-hero-top { display:grid; grid-template-columns:1fr auto; gap:32px; align-items:flex-end; }
+
+    .ld-kicker { display:inline-flex; align-items:center; gap:8px; font-family:var(--font-display); font-size:11px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:var(--warm2); margin-bottom:16px; }
+    .ld-kicker::before { content:'🏪'; font-size:14px; }
+
+    .ld-hero h1 { font-family:var(--font-display); font-size:clamp(28px,4.5vw,56px); font-weight:900; letter-spacing:-.03em; color:var(--text-bright); line-height:1.05; margin-bottom:16px; }
+    .ld-hero h1 .accent { background:linear-gradient(135deg, var(--warm) 0%, var(--warm3) 55%, var(--leaf) 100%); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+
+    .ld-hero-desc { font-family:var(--font-body); font-size:15px; color:var(--text-secondary); line-height:1.85; max-width:520px; }
+
+    /* Hero stats */
+    .ld-hero-stats { display:flex; align-items:flex-end; gap:20px; padding-bottom:4px; }
+    .ld-hstat { text-align:right; }
+    .ld-hstat-n { font-family:var(--font-display); font-size:32px; font-weight:900; color:var(--text-bright); line-height:1; }
+    .ld-hstat-n span { font-size:18px; color:var(--warm2); }
+    .ld-hstat-l { font-family:var(--font-display); font-size:10px; font-weight:700; letter-spacing:1px; text-transform:uppercase; color:var(--text-muted); margin-top:4px; }
+
+    /* ══ FILTER BAR ══ */
+    .ld-filter-wrap { padding:28px 0 0; position:sticky; top:0; z-index:50; background:linear-gradient(180deg, var(--bg-base) 80%, transparent 100%); }
+    .ld-filter-inner { display:flex; gap:12px; align-items:center; flex-wrap:wrap; padding-bottom:20px; }
+    .ld-search-wrap { position:relative; flex:1; min-width:200px; max-width:320px; }
+    .ld-search-ico { position:absolute; left:12px; top:50%; transform:translateY(-50%); color:var(--text-muted); pointer-events:none; }
+    .ld-search { width:100%; background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.1); border-radius:10px; padding:9px 14px 9px 36px; font-family:var(--font-body); font-size:13px; color:var(--text-bright); outline:none; transition:all .2s; }
+    .ld-search::placeholder { color:var(--text-muted); }
+    .ld-search:focus { border-color:rgba(200,136,74,.4); box-shadow:0 0 0 3px rgba(200,136,74,.08); }
+
+    .ld-cats { display:flex; gap:6px; flex-wrap:wrap; }
+    .ld-cat { font-family:var(--font-display); font-size:11px; font-weight:700; padding:7px 14px; border-radius:99px; cursor:pointer; border:1px solid rgba(255,255,255,.1); background:rgba(255,255,255,.04); color:var(--text-secondary); transition:all .2s ease; white-space:nowrap; }
+    .ld-cat:hover { background:rgba(255,255,255,.08); color:var(--text-bright); }
+    .ld-cat.active { background:rgba(200,136,74,.15); border-color:rgba(200,136,74,.35); color:var(--warm2); }
+
+    .ld-sort { margin-left:auto; font-family:var(--font-display); font-size:11px; font-weight:700; color:var(--text-muted); display:flex; align-items:center; gap:8px; }
+    .ld-sort select { background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.09); border-radius:8px; padding:6px 10px; font-family:var(--font-display); font-size:11px; font-weight:700; color:var(--text-secondary); outline:none; cursor:pointer; }
+    .ld-sort select option { background:#1A1810; }
+
+    /* ══ GRID ══ */
+    .ld-grid-wrap { padding:8px 0 80px; }
+    .ld-count { font-family:var(--font-display); font-size:12px; font-weight:700; color:var(--text-muted); letter-spacing:.3px; margin-bottom:18px; }
+    .ld-count span { color:var(--warm2); }
+
+    .ld-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(280px, 1fr)); gap:16px; }
+
+    /* ══ LAPAK CARD ══ */
+    .ld-card {
+      background:rgba(255,255,255,.03); border:1px solid rgba(255,255,255,.08);
+      border-radius:18px; overflow:hidden;
+      transition:all .3s cubic-bezier(.22,1,.36,1);
+      cursor:pointer; display:flex; flex-direction:column;
+    }
+    .ld-card:hover { transform:translateY(-4px); box-shadow:0 16px 48px rgba(0,0,0,.25), 0 0 0 1px rgba(200,136,74,.15); background:rgba(255,255,255,.05); }
+
+    /* Thumbnail */
+    .ld-card-thumb { position:relative; height:160px; overflow:hidden; flex-shrink:0; }
+    .ld-thumb-bg { width:100%; height:100%; display:flex; align-items:center; justify-content:center; font-size:64px; transition:transform .4s ease; }
+    .ld-card:hover .ld-thumb-bg { transform:scale(1.08); }
+
+    .ld-card-badge-wrap { position:absolute; top:10px; left:10px; display:flex; gap:5px; flex-wrap:wrap; }
+    .ld-badge { font-family:var(--font-display); font-size:9px; font-weight:800; padding:3px 8px; border-radius:99px; letter-spacing:.5px; text-transform:uppercase; }
+    .ld-badge-cat { background:rgba(16,14,10,.7); border:1px solid rgba(255,255,255,.15); color:var(--text-secondary); backdrop-filter:blur(6px); }
+    .ld-badge-new { background:rgba(200,136,74,.85); color:#fff; }
+    .ld-badge-top { background:rgba(90,158,106,.85); color:#fff; }
+    .ld-badge-bumdes { background:rgba(26,120,136,.85); color:#fff; }
+
+    /* WA button hover */
+    .ld-wa-btn {
+      position:absolute; bottom:10px; right:10px;
+      background:#25D366; color:#fff;
+      font-family:var(--font-display); font-size:10px; font-weight:800;
+      padding:5px 10px; border-radius:99px;
+      display:flex; align-items:center; gap:5px;
+      opacity:0; transform:translateY(6px);
+      transition:all .25s ease;
+      text-decoration:none;
+    }
+    .ld-card:hover .ld-wa-btn { opacity:1; transform:translateY(0); }
+
+    /* Card body */
+    .ld-card-body { padding:16px; flex:1; display:flex; flex-direction:column; gap:6px; }
+    .ld-card-name { font-family:var(--font-display); font-size:15px; font-weight:800; color:var(--text-bright); line-height:1.3; }
+    .ld-card-owner { font-family:var(--font-body); font-size:12px; color:var(--text-muted); display:flex; align-items:center; gap:5px; }
+    .ld-card-desc { font-family:var(--font-body); font-size:12px; color:var(--text-secondary); line-height:1.65; flex:1; }
+    .ld-card-produk { display:flex; gap:5px; flex-wrap:wrap; margin-top:4px; }
+    .ld-produk-tag { font-family:var(--font-display); font-size:10px; font-weight:700; padding:3px 9px; border-radius:99px; background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.09); color:var(--text-muted); }
+
+    /* Card footer */
+    .ld-card-foot { padding:12px 16px; border-top:1px solid rgba(255,255,255,.06); display:flex; align-items:center; justify-content:space-between; }
+    .ld-card-loc { font-family:var(--font-display); font-size:10px; font-weight:700; color:var(--text-dim); display:flex; align-items:center; gap:4px; }
+    .ld-card-action { display:flex; gap:6px; }
+    .ld-act-btn { font-family:var(--font-display); font-size:10px; font-weight:700; padding:5px 10px; border-radius:7px; border:none; cursor:pointer; transition:all .2s ease; }
+    .ld-act-btn.detail { background:rgba(200,136,74,.12); border:1px solid rgba(200,136,74,.22); color:var(--warm2); }
+    .ld-act-btn.detail:hover { background:rgba(200,136,74,.22); }
+    .ld-act-btn.wa { background:rgba(37,211,102,.12); border:1px solid rgba(37,211,102,.22); color:#4AE080; }
+    .ld-act-btn.wa:hover { background:rgba(37,211,102,.22); }
+
+    /* ══ EMPTY STATE ══ */
+    .ld-empty { display:none; flex-direction:column; align-items:center; justify-content:center; padding:60px 20px; gap:12px; }
+    .ld-empty.show { display:flex; }
+    .ld-empty-ico { font-size:48px; opacity:.5; }
+    .ld-empty-title { font-family:var(--font-display); font-size:16px; font-weight:800; color:var(--text-secondary); }
+    .ld-empty-sub { font-family:var(--font-body); font-size:13px; color:var(--text-muted); }
+
+    /* ══ FEATURED STRIP ══ */
+    .ld-featured { padding:0 0 36px; }
+    .ld-section-head { display:flex; align-items:center; justify-content:space-between; margin-bottom:18px; }
+    .ld-section-title { font-family:var(--font-display); font-size:13px; font-weight:900; letter-spacing:.5px; text-transform:uppercase; color:var(--text-bright); display:flex; align-items:center; gap:8px; }
+    .ld-section-title::before { content:''; width:18px; height:2px; background:var(--warm); border-radius:2px; }
+    .ld-see-all { font-family:var(--font-display); font-size:11px; font-weight:700; color:var(--warm2); background:none; border:none; cursor:pointer; }
+    .ld-see-all:hover { text-decoration:underline; }
+
+    /* Horizontal scroll strip */
+    .ld-strip { display:flex; gap:12px; overflow-x:auto; padding-bottom:8px; scroll-snap-type:x mandatory; scrollbar-width:none; }
+    .ld-strip::-webkit-scrollbar { display:none; }
+    .ld-strip-card { flex-shrink:0; width:200px; scroll-snap-align:start; background:rgba(200,136,74,.06); border:1px solid rgba(200,136,74,.16); border-radius:14px; padding:16px; transition:all .25s ease; cursor:pointer; }
+    .ld-strip-card:hover { transform:translateY(-3px); background:rgba(200,136,74,.1); border-color:rgba(200,136,74,.28); }
+    .ld-strip-ico { font-size:28px; margin-bottom:8px; }
+    .ld-strip-name { font-family:var(--font-display); font-size:13px; font-weight:800; color:var(--text-bright); margin-bottom:3px; line-height:1.3; }
+    .ld-strip-lbl { font-family:var(--font-display); font-size:10px; font-weight:700; letter-spacing:.5px; text-transform:uppercase; color:var(--warm2); }
+
+    /* ══ BUMDes BANNER ══ */
+    .ld-bumdes-banner {
+      background:linear-gradient(135deg, rgba(26,120,136,.12) 0%, rgba(90,158,106,.08) 100%);
+      border:1px solid rgba(26,120,136,.22); border-radius:18px; padding:24px 28px;
+      display:flex; align-items:center; gap:24px; margin-bottom:36px; flex-wrap:wrap;
+      position:relative; overflow:hidden;
+    }
+    .ld-bumdes-banner::before { content:''; position:absolute; right:-20px; top:-20px; width:140px; height:140px; border-radius:50%; background:rgba(26,120,136,.08); }
+    .ld-bumdes-ico { font-size:44px; flex-shrink:0; }
+    .ld-bumdes-body { flex:1; min-width:200px; }
+    .ld-bumdes-tag { font-family:var(--font-display); font-size:10px; font-weight:800; letter-spacing:1.5px; text-transform:uppercase; color:var(--teal-bright); margin-bottom:6px; }
+    .ld-bumdes-title { font-family:var(--font-display); font-size:18px; font-weight:900; color:var(--text-bright); margin-bottom:6px; }
+    .ld-bumdes-desc { font-family:var(--font-body); font-size:13px; color:var(--text-secondary); line-height:1.7; }
+    .ld-bumdes-stats { display:flex; gap:16px; margin-top:12px; flex-wrap:wrap; }
+    .ld-bumdes-stat { display:flex; flex-direction:column; gap:2px; }
+    .ld-bumdes-stat-n { font-family:var(--font-display); font-size:18px; font-weight:900; color:var(--text-bright); line-height:1; }
+    .ld-bumdes-stat-l { font-family:var(--font-display); font-size:9px; font-weight:700; letter-spacing:.5px; text-transform:uppercase; color:var(--text-muted); }
+    .ld-bumdes-cta { flex-shrink:0; }
+    .ld-btn-teal { display:inline-flex; align-items:center; gap:7px; background:rgba(26,120,136,.2); border:1px solid rgba(26,120,136,.35); color:var(--teal-bright); font-family:var(--font-display); font-size:12px; font-weight:800; padding:10px 18px; border-radius:10px; cursor:pointer; transition:all .2s ease; text-decoration:none; }
+    .ld-btn-teal:hover { background:rgba(26,120,136,.3); transform:translateY(-1px); }
+
+    /* ══ DAFTAR MODAL ══ */
+    .ld-modal-bg { position:fixed; inset:0; background:rgba(0,0,0,.75); backdrop-filter:blur(8px); z-index:1000; display:none; align-items:center; justify-content:center; padding:20px; }
+    .ld-modal-bg.open { display:flex; animation:fadeIn .2s ease; }
+    @keyframes fadeIn { from{opacity:0}to{opacity:1} }
+    .ld-modal { background:#141210; border:1px solid rgba(255,255,255,.1); border-radius:22px; max-width:520px; width:100%; max-height:90vh; overflow-y:auto; position:relative; }
+    .ld-modal::-webkit-scrollbar { width:4px; }
+    .ld-modal::-webkit-scrollbar-thumb { background:rgba(255,255,255,.1); border-radius:4px; }
+    .ld-modal-close { position:absolute; top:16px; right:16px; width:34px; height:34px; border-radius:9px; background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.1); cursor:pointer; display:flex; align-items:center; justify-content:center; color:var(--text-secondary); font-size:18px; line-height:1; transition:all .2s ease; z-index:2; }
+    .ld-modal-close:hover { background:rgba(255,255,255,.13); }
+    .ld-modal-thumb { height:200px; display:flex; align-items:center; justify-content:center; font-size:80px; border-radius:22px 22px 0 0; position:relative; }
+    .ld-modal-badge-row { position:absolute; bottom:14px; left:16px; display:flex; gap:6px; }
+    .ld-modal-body { padding:24px 26px 28px; }
+    .ld-modal-title { font-family:var(--font-display); font-size:22px; font-weight:900; color:var(--text-bright); margin-bottom:4px; }
+    .ld-modal-owner { font-family:var(--font-body); font-size:13px; color:var(--text-muted); display:flex; align-items:center; gap:6px; margin-bottom:14px; }
+    .ld-modal-desc { font-family:var(--font-body); font-size:14px; color:var(--text-secondary); line-height:1.8; margin-bottom:18px; }
+    .ld-modal-section { margin-bottom:16px; }
+    .ld-modal-section-title { font-family:var(--font-display); font-size:10px; font-weight:800; letter-spacing:1.5px; text-transform:uppercase; color:var(--text-muted); margin-bottom:8px; }
+    .ld-modal-tags { display:flex; gap:6px; flex-wrap:wrap; }
+    .ld-modal-tag { font-family:var(--font-display); font-size:11px; font-weight:700; padding:5px 11px; border-radius:99px; background:rgba(200,136,74,.1); border:1px solid rgba(200,136,74,.22); color:var(--warm2); }
+    .ld-modal-info-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+    .ld-modal-info-item { background:rgba(255,255,255,.03); border-radius:10px; padding:10px 13px; }
+    .ld-modal-info-lbl { font-family:var(--font-display); font-size:9px; font-weight:800; letter-spacing:1px; text-transform:uppercase; color:var(--text-muted); margin-bottom:3px; }
+    .ld-modal-info-val { font-family:var(--font-body); font-size:13px; font-weight:600; color:var(--text-bright); }
+    .ld-modal-cta { display:flex; gap:10px; margin-top:20px; flex-wrap:wrap; }
+    .ld-modal-wa { flex:1; display:flex; align-items:center; justify-content:center; gap:8px; background:#25D366; color:#fff; font-family:var(--font-display); font-size:13px; font-weight:800; padding:13px; border-radius:11px; border:none; cursor:pointer; transition:all .25s ease; text-decoration:none; }
+    .ld-modal-wa:hover { background:#1EBA5A; transform:translateY(-2px); box-shadow:0 6px 20px rgba(37,211,102,.25); }
+    .ld-modal-share { display:flex; align-items:center; gap:8px; background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.1); color:var(--text-secondary); font-family:var(--font-display); font-size:12px; font-weight:700; padding:13px 18px; border-radius:11px; border:none; cursor:pointer; transition:all .2s ease; }
+    .ld-modal-share:hover { background:rgba(255,255,255,.09); }
+
+    /* ══ DAFTAR UMKM FORM ══ */
+    .ld-daftar-section { padding:0 0 80px; }
+    .ld-daftar-card {
+      background:linear-gradient(135deg, rgba(200,136,74,.07) 0%, rgba(90,158,106,.04) 100%);
+      border:1px solid rgba(200,136,74,.2); border-radius:20px; padding:32px 36px;
+      display:grid; grid-template-columns:1fr auto; gap:32px; align-items:center; flex-wrap:wrap;
+      position:relative; overflow:hidden;
+    }
+    .ld-daftar-card::after { content:'🏪'; position:absolute; right:36px; bottom:-10px; font-size:90px; opacity:.06; pointer-events:none; }
+    .ld-daftar-kicker { font-family:var(--font-display); font-size:10px; font-weight:800; letter-spacing:2px; text-transform:uppercase; color:var(--warm2); margin-bottom:8px; }
+    .ld-daftar-title { font-family:var(--font-display); font-size:22px; font-weight:900; color:var(--text-bright); margin-bottom:8px; }
+    .ld-daftar-desc { font-family:var(--font-body); font-size:14px; color:var(--text-secondary); line-height:1.75; max-width:480px; }
+    .ld-btn-warm { display:inline-flex; align-items:center; gap:8px; background:linear-gradient(135deg, var(--warm) 0%, var(--warm2) 100%); color:#fff; font-family:var(--font-display); font-size:13px; font-weight:800; padding:13px 24px; border-radius:12px; border:none; cursor:pointer; transition:all .25s ease; box-shadow:0 4px 20px rgba(200,136,74,.25); white-space:nowrap; }
+    .ld-btn-warm:hover { transform:translateY(-2px); box-shadow:0 8px 28px rgba(200,136,74,.35); }
+
+    /* ══ TOAST ══ */
+    .ld-toast { position:fixed; bottom:32px; left:50%; transform:translateX(-50%) translateY(100px); background:rgba(16,14,10,.95); backdrop-filter:blur(16px); border:1px solid rgba(200,136,74,.35); border-radius:14px; padding:14px 22px; display:flex; align-items:center; gap:10px; font-family:var(--font-display); font-size:13px; font-weight:700; color:var(--warm2); z-index:9999; box-shadow:0 8px 40px rgba(0,0,0,.5); transition:transform .4s cubic-bezier(.22,1,.36,1); white-space:nowrap; }
+    .ld-toast.show { transform:translateX(-50%) translateY(0); }
+
+    /* ══ RESPONSIVE ══ */
+    @media (max-width:760px) {
+      .ld-hero-top { grid-template-columns:1fr; }
+      .ld-hero-stats { display:none; }
+      .ld-daftar-card { grid-template-columns:1fr; }
+      .ld-daftar-card::after { display:none; }
+    }
+    @media (max-width:480px) {
+      .ld-grid { grid-template-columns:1fr; }
+      .ld-modal-info-grid { grid-template-columns:1fr; }
+    }
+  </style>
+</head>
+<body>
+<script src="loader.js"></script>
+
+  <div class="scroll-progress"><div class="scroll-progress-bar" id="scrollBar"></div></div>
+
+  <!-- TOOLBAR -->
+  <div class="ft-bar" id="ftBar">
+    <button class="ft-btn" id="ftLang" data-tooltip="Bahasa Indonesia"><svg class="ft-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span class="ft-label">ID</span></button>
+    <div class="ft-divider"></div>
+    <button class="ft-btn" id="ftTheme" data-tooltip="Mode Gelap"><svg class="ft-icon ft-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg><svg class="ft-icon ft-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:none"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg></button>
+    <div class="ft-divider"></div>
+    <button class="ft-btn" id="ftUser" data-tooltip="Warga"><svg class="ft-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></button>
+    <div class="ft-tooltip" id="ftTooltip"></div>
+  </div>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <a href="index.html#home" class="sb-logo" data-tip="Desa Lambai"><svg width="32" height="32" viewBox="0 0 34 34" fill="none"><circle cx="17" cy="17" r="17" fill="rgba(90,158,106,0.2)"/><circle cx="17" cy="17" r="17" stroke="#5A9E6A" stroke-width="1.2" fill="none"/><path d="M17 5 L20.5 12.5 L28.5 12.5 L22.5 17.5 L24.5 25 L17 21 L9.5 25 L11.5 17.5 L5.5 12.5 L13.5 12.5 Z" fill="#5A9E6A" opacity="0.9"/><circle cx="17" cy="17" r="3.5" fill="#E0A848"/></svg></a>
+    <div class="sb-divider"></div>
+    <nav class="sb-nav">
+      <button class="sb-btn" data-tip="Beranda" data-href="index.html#home"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></button>
+      <button class="sb-btn sb-active sb-has-drop" data-tip="Layanan" data-drop="drop-layanan"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg><span class="sb-dot"></span></button>
+      <button class="sb-btn" data-tip="Berita" data-href="index.html#berita"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></button>
+      <button class="sb-btn sb-has-drop" data-tip="Profil Desa" data-drop="drop-profil"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><span class="sb-dot"></span></button>
+    </nav>
+    <div class="sb-bottom">
+      <div class="sb-divider"></div>
+      <button class="sb-btn" data-tip="Kontak" data-href="index.html#kontak"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></button>
+      <button class="sb-btn sb-has-drop sb-info-btn" data-tip="Info Desa" data-drop="drop-info"><svg width="18" height="18" viewBox="0 0 34 34" fill="none"><circle cx="17" cy="17" r="16" fill="rgba(90,158,106,0.25)" stroke="#5A9E6A" stroke-width="1.5"/><path d="M17 6 L19.5 11.5 L25.5 11.5 L20.5 15.5 L22 21 L17 18 L12 21 L13.5 15.5 L8.5 11.5 L14.5 11.5 Z" fill="#5A9E6A"/><circle cx="17" cy="15" r="2.5" fill="#E0A848"/></svg></button>
+    </div>
+  </aside>
+
+  <!-- DROPDOWNS -->
+  <div class="sb-dropdown" id="drop-layanan">
+    <div class="sbd-head"><span class="sbd-title">Layanan Cepat</span><span class="sbd-sub">Akses layanan desa</span></div>
+    <div class="sbd-list">
+      <a href="surat_online.html" class="sbd-item"><div class="sbd-ico" style="--ic:#E0A848;--ib:rgba(224,168,72,0.12)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--ic)" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><line x1="9" y1="15" x2="15" y2="15"/></svg></div><div><span class="sbd-iname">Surat Online</span><span class="sbd-idesc">Pengajuan surat keterangan</span></div></a>
+      <a href="kependudukan_digital.html" class="sbd-item"><div class="sbd-ico" style="--ic:#50C8B8;--ib:rgba(80,200,184,0.12)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--ic)" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div><div><span class="sbd-iname">Kependudukan Digital</span><span class="sbd-idesc">Ruang penyimpanan digital</span></div></a>
+      <a href="pusat_aduan.html" class="sbd-item"><div class="sbd-ico" style="--ic:#D48060;--ib:rgba(212,128,96,0.12)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--ic)" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div><div><span class="sbd-iname">Pusat Aduan</span><span class="sbd-idesc">Laporan & aspirasi warga</span></div></a>
+      <a href="lapak_desa.html" class="sbd-item"><div class="sbd-ico" style="--ic:#C8884A;--ib:rgba(200,136,74,0.12)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--ic)" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg></div><div><span class="sbd-iname">Lapak Desa</span><span class="sbd-idesc">UMKM & produk lokal</span></div></a>
+    </div>
+  </div>
+  <div class="sb-dropdown" id="drop-profil">
+    <div class="sbd-head"><span class="sbd-title">Profil Desa</span><span class="sbd-sub">Tentang Desa Lambai</span></div>
+    <div class="sbd-list">
+      <a href="tentang_desa.html" class="sbd-item"><div class="sbd-ico" style="--ic:#5A9E6A;--ib:rgba(90,158,106,0.12)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--ic)" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></div><div><span class="sbd-iname">Tentang Desa</span><span class="sbd-idesc">Sejarah & Visi Misi</span></div></a>
+      <a href="struktur_pemerintahan.html" class="sbd-item"><div class="sbd-ico" style="--ic:#E0A848;--ib:rgba(224,168,72,0.12)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--ic)" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg></div><div><span class="sbd-iname">Perangkat Desa</span><span class="sbd-idesc">Struktur pemerintahan</span></div></a>
+      <a href="potensi_desa.html" class="sbd-item"><div class="sbd-ico" style="--ic:#1A7888;--ib:rgba(26,120,136,0.12)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--ic)" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div><div><span class="sbd-iname">Potensi Desa</span><span class="sbd-idesc">Ekonomi & wisata</span></div></a>
+    </div>
+  </div>
+  <div class="sb-dropdown" id="drop-info">
+    <div class="sbd-info-card">
+      <div class="sbd-logo-row"><svg width="36" height="36" viewBox="0 0 34 34" fill="none"><circle cx="17" cy="17" r="17" fill="rgba(90,158,106,0.18)"/><circle cx="17" cy="17" r="17" stroke="#5A9E6A" stroke-width="1" fill="none"/><path d="M17 5 L20.5 12.5 L28.5 12.5 L22.5 17.5 L24.5 25 L17 21 L9.5 25 L11.5 17.5 L5.5 12.5 L13.5 12.5 Z" fill="#5A9E6A" opacity="0.9"/><circle cx="17" cy="17" r="3.5" fill="#E0A848"/></svg><div><div class="sbd-vname">Desa Lambai</div><div class="sbd-vtype">Pemerintah Desa Resmi</div></div></div>
+      <div class="sbd-vdesc">Kecamatan Lambai · Kab. Kolaka Utara · Sulawesi Tenggara</div>
+    </div>
+    <div class="sbd-stats-row"><div class="sbd-stat"><span class="sbd-sn">3.247</span><span class="sbd-sl">Jiwa</span></div><div class="sbd-stat"><span class="sbd-sn">896</span><span class="sbd-sl">KK</span></div><div class="sbd-stat"><span class="sbd-sn">4</span><span class="sbd-sl">Dusun</span></div></div>
+    <div class="sbd-links"><span class="sbd-link sbd-version">v1.0 · 2024</span></div>
+  </div>
+
+  <div class="sb-tooltip" id="sbTooltip"></div>
+  <div class="sb-overlay" id="sbOverlay"></div>
+  <button class="mob-toggle" id="mobToggle"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
+
+  <main class="page-wrapper">
+
+    <!-- ═══ HERO ═══ -->
+    <section class="ld-hero">
+      <div class="ld-hero-bg"></div>
+      <div class="ld-hero-pattern"></div>
+      <div class="container">
+        <div class="ld-breadcrumb"><a href="index.html">Beranda</a><span>›</span><span>Lapak Desa</span></div>
+        <div class="ld-hero-top">
+          <div>
+            <div class="ld-kicker">Produk Lokal Lambai</div>
+            <h1>Lapak <span class="accent">Desa</span><br>Lambai</h1>
+            <p class="ld-hero-desc">Temukan produk unggulan, UMKM, dan usaha warga Desa Lambai. Beli langsung dari sumbernya — dukung ekonomi lokal, bangun desa bersama.</p>
+          </div>
+          <div class="ld-hero-stats">
+            <div class="ld-hstat">
+              <div class="ld-hstat-n">47<span>+</span></div>
+              <div class="ld-hstat-l">UMKM Aktif</div>
+            </div>
+            <div class="ld-hstat">
+              <div class="ld-hstat-n">120<span>+</span></div>
+              <div class="ld-hstat-l">Produk Terdaftar</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ FILTER ═══ -->
+    <div class="ld-filter-wrap">
+      <div class="container">
+        <div class="ld-filter-inner">
+          <div class="ld-search-wrap">
+            <svg class="ld-search-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input class="ld-search" id="searchInput" type="text" placeholder="Cari UMKM atau produk..." oninput="filterLapak()"/>
+          </div>
+          <div class="ld-cats" id="catFilter">
+            <button class="ld-cat active" data-cat="semua" onclick="setCat(this)">Semua</button>
+            <button class="ld-cat" data-cat="kuliner" onclick="setCat(this)">🍚 Kuliner</button>
+            <button class="ld-cat" data-cat="perkebunan" onclick="setCat(this)">🌿 Perkebunan</button>
+            <button class="ld-cat" data-cat="kerajinan" onclick="setCat(this)">🧵 Kerajinan</button>
+            <button class="ld-cat" data-cat="perikanan" onclick="setCat(this)">🐟 Perikanan</button>
+            <button class="ld-cat" data-cat="jasa" onclick="setCat(this)">🔧 Jasa</button>
+            <button class="ld-cat" data-cat="bumdes" onclick="setCat(this)">🏛️ BUMDes</button>
+          </div>
+          <div class="ld-sort">
+            Urutkan:
+            <select id="sortSelect" onchange="filterLapak()">
+              <option value="default">Terbaru</option>
+              <option value="nama">A–Z</option>
+              <option value="top">Unggulan</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ KONTEN ═══ -->
+    <div class="ld-grid-wrap">
+      <div class="container">
+
+        <!-- BUMDes Banner -->
+        <div class="ld-bumdes-banner ld-fi">
+          <div class="ld-bumdes-ico">🏛️</div>
+          <div class="ld-bumdes-body">
+            <div class="ld-bumdes-tag">BUMDes Lambai Jaya</div>
+            <div class="ld-bumdes-title">Badan Usaha Milik Desa Lambai</div>
+            <div class="ld-bumdes-desc">Mengelola 4 unit usaha desa: Simpan Pinjam, Pengelolaan Air Bersih, Toko Desa, dan Agrowisata Kakao. Bergabunglah sebagai anggota untuk akses modal dan pasar yang lebih luas.</div>
+            <div class="ld-bumdes-stats">
+              <div class="ld-bumdes-stat"><div class="ld-bumdes-stat-n">127</div><div class="ld-bumdes-stat-l">Anggota</div></div>
+              <div class="ld-bumdes-stat"><div class="ld-bumdes-stat-n">4</div><div class="ld-bumdes-stat-l">Unit Usaha</div></div>
+              <div class="ld-bumdes-stat"><div class="ld-bumdes-stat-n" style="font-size:14px">Rp 280 Jt</div><div class="ld-bumdes-stat-l">Total Aset</div></div>
+              <div class="ld-bumdes-stat"><div class="ld-bumdes-stat-n" style="color:var(--green-bright)">🏆</div><div class="ld-bumdes-stat-l">Terbaik Kab. 2023</div></div>
+            </div>
+          </div>
+          <div class="ld-bumdes-cta">
+            <a href="#" class="ld-btn-teal" onclick="showToast('💬','Hubungi BUMDes: (0405) 21 5678'); return false;">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              Hubungi BUMDes
+            </a>
+          </div>
+        </div>
+
+        <!-- Unggulan strip -->
+        <div class="ld-featured ld-fi" style="transition-delay:.08s">
+          <div class="ld-section-head">
+            <div class="ld-section-title">⭐ Produk Unggulan</div>
+            <button class="ld-see-all" onclick="setCatById('semua')">Lihat semua →</button>
+          </div>
+          <div class="ld-strip" id="featuredStrip">
+            <!-- JS -->
+          </div>
+        </div>
+
+        <!-- Count -->
+        <div class="ld-count" id="gridCount"></div>
+
+        <!-- Grid -->
+        <div class="ld-grid" id="lapakGrid"></div>
+        <div class="ld-empty" id="emptyState">
+          <div class="ld-empty-ico">🔍</div>
+          <div class="ld-empty-title">Tidak Ditemukan</div>
+          <div class="ld-empty-sub">Coba kata kunci lain atau pilih kategori berbeda.</div>
+        </div>
+
+        <!-- Daftar UMKM CTA -->
+        <div class="ld-daftar-section" style="margin-top:48px">
+          <div class="ld-daftar-card ld-fi">
+            <div>
+              <div class="ld-daftar-kicker">Daftarkan Usaha Anda</div>
+              <div class="ld-daftar-title">Punya usaha di Desa Lambai?</div>
+              <div class="ld-daftar-desc">Daftarkan UMKM atau usaha Anda ke Lapak Desa secara gratis. Jangkau lebih banyak pembeli, dapatkan dukungan dari BUMDes, dan ikut memajukan ekonomi Desa Lambai.</div>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:10px; align-items:flex-start;">
+              <button class="ld-btn-warm" onclick="showDaftarInfo()">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                Daftarkan Usaha Saya
+              </button>
+              <div style="font-family:var(--font-body); font-size:12px; color:var(--text-muted);">Gratis · Proses 1–2 hari kerja</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-top"><div class="container"><div class="footer-grid">
+      <div class="f-brand"><div class="f-logo-row"><svg width="38" height="38" viewBox="0 0 34 34" fill="none"><circle cx="17" cy="17" r="17" fill="rgba(90,158,106,0.18)"/><circle cx="17" cy="17" r="17" stroke="#5A9E6A" stroke-width="1" fill="none"/><path d="M17 5 L20.5 12.5 L28.5 12.5 L22.5 17.5 L24.5 25 L17 21 L9.5 25 L11.5 17.5 L5.5 12.5 L13.5 12.5 Z" fill="#5A9E6A" opacity="0.9"/><circle cx="17" cy="17" r="3.5" fill="#E0A848"/></svg><div><span class="f-name">Desa Lambai</span><span class="f-subname">Kab. Kolaka Utara</span></div></div><p class="f-desc">Website resmi Pemerintah Desa Lambai, Kecamatan Lambai, Kabupaten Kolaka Utara, Provinsi Sulawesi Tenggara.</p><p class="f-motto">"Bersatu Membangun Desa Lambai yang Maju dan Sejahtera"</p></div>
+      <div class="f-col"><h4>Navigasi</h4><ul><li><a href="index.html">Beranda</a></li><li><a href="lapak_desa.html">Lapak Desa</a></li><li><a href="surat_online.html">Surat Online</a></li><li><a href="potensi_desa.html">Potensi Desa</a></li></ul></div>
+      <div class="f-col"><h4>Kategori Lapak</h4><ul><li><a href="lapak_desa.html">Kuliner & Makanan</a></li><li><a href="lapak_desa.html">Perkebunan Kakao</a></li><li><a href="lapak_desa.html">Kerajinan Tangan</a></li><li><a href="lapak_desa.html">Perikanan Tambak</a></li><li><a href="lapak_desa.html">Jasa & Usaha Lain</a></li></ul></div>
+      <div class="f-col"><h4>Kontak</h4><ul class="f-contact"><li><span>📍</span><span>Jl. Poros Lambai No. 01, Kec. Lambai</span></li><li><span>📞</span><span>(0405) 21 1234</span></li><li><span>✉️</span><span>desalambai@kolakautarakab.go.id</span></li><li><span>🕐</span><span>Senin–Jumat 08.00–16.00 WITA</span></li></ul></div>
+    </div></div></div>
+    <div class="footer-bot"><div class="container"><div class="footer-bot-inner"><p>© 2024 Pemerintah Desa Lambai. Hak Cipta Dilindungi.</p><p>Dibuat dengan ❤️ untuk kemajuan Desa Lambai</p></div></div></div>
+  </footer>
+
+  <button class="top-btn" id="topBtn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="18 15 12 9 6 15"/></svg></button>
+  <div class="scroll-hint" id="scrollHint"><div class="sh-inner"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg><span>Gulir ke bawah</span></div></div>
+
+  <!-- MODAL -->
+  <div class="ld-modal-bg" id="lapakModal">
+    <div class="ld-modal">
+      <button class="ld-modal-close" onclick="closeModal()">×</button>
+      <div class="ld-modal-thumb" id="modalThumb"></div>
+      <div class="ld-modal-body">
+        <div class="ld-modal-title" id="modalTitle">—</div>
+        <div class="ld-modal-owner" id="modalOwner">—</div>
+        <div class="ld-modal-desc" id="modalDesc">—</div>
+        <div class="ld-modal-section">
+          <div class="ld-modal-section-title">Produk / Layanan</div>
+          <div class="ld-modal-tags" id="modalTags"></div>
+        </div>
+        <div class="ld-modal-section">
+          <div class="ld-modal-info-grid" id="modalInfo"></div>
+        </div>
+        <div class="ld-modal-cta" id="modalCta"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="ld-toast" id="toast"><span id="toastIco">✅</span> <span id="toastMsg">—</span></div>
+
+  <script src="script.js"></script>
+  <script>
+    'use strict';
+
+    /* ═══════════════════════════════════════
+       DATA UMKM
+    ═══════════════════════════════════════ */
+    const LAPAK = [
+      {
+        id:1, nama:'Kopi Robusta Lambai', pemilik:'Hj. Sitti Hajar', cat:'perkebunan',
+        ico:'☕', bg:'linear-gradient(135deg,#2A1A0A 0%,#4A2C10 100%)',
+        desc:'Kopi robusta pilihan dari kebun sendiri, dipetik merah, diproses natural. Rasa coklat pekat dengan aroma kayu manis alami khas pegunungan Lambai.',
+        produk:['Biji Kopi Mentah','Kopi Sangrai','Bubuk Kopi','Cold Brew'],
+        dusun:'Dusun Sejahtera', wa:'6285xxxxxxxxx', harga:'Rp 65.000–150.000/kg',
+        berdiri:'2018', jam:'07.00–17.00', top:true, badge:'top',
+        info:{ 'Lokasi':'Dusun Sejahtera RT 002', 'Jam Buka':'07.00–17.00 WITA', 'Min. Order':'500 gram', 'Pengiriman':'Tersedia' }
+      },
+      {
+        id:2, nama:'Kakao Lambai Organik', pemilik:'Kelompok Tani Maju Jaya', cat:'perkebunan',
+        ico:'🍫', bg:'linear-gradient(135deg,#1A0E08 0%,#3D2010 100%)',
+        desc:'Biji kakao fermentasi grade A dari 214 petani desa. Diolah tanpa pestisida kimia, tersertifikasi organik lokal. Diminati pembeli dari Makassar & Kendari.',
+        produk:['Biji Kakao Kering','Kakao Fermentasi','Bubuk Kakao','Nibs Kakao'],
+        dusun:'Dusun Makmur', wa:'6285xxxxxxxxx', harga:'Rp 45.000–80.000/kg',
+        berdiri:'2015', jam:'08.00–16.00', top:true, badge:'top',
+        info:{ 'Lokasi':'Pusat Pengolahan Dusun Makmur', 'Kapasitas':'48 ton/tahun', 'Sertifikat':'Organik Lokal', 'Ekspor':'Sulawesi Selatan' }
+      },
+      {
+        id:3, nama:'WarMak Bu Rahma', pemilik:'Rahma Situru', cat:'kuliner',
+        ico:'🍲', bg:'linear-gradient(135deg,#0A1A0A 0%,#1A3A18 100%)',
+        desc:'Warung makan masakan rumahan khas Sulawesi. Spesialis ikan bakar Lambai, sup konro desa, dan nasi kuning setiap hari Jumat. Menerima pesanan hajatan.',
+        produk:['Ikan Bakar Lambai','Nasi Kuning','Sup Konro','Catering Hajatan'],
+        dusun:'Dusun Makmur', wa:'6285xxxxxxxxx', harga:'Rp 15.000–45.000/porsi',
+        berdiri:'2019', jam:'07.00–20.00', top:false, badge:'new',
+        info:{ 'Lokasi':'Jl. Poros Lambai No. 14', 'Jam Buka':'07.00–20.00 WITA', 'Kapasitas':'50 porsi/hari', 'Catering':'Ada, min. 50 porsi' }
+      },
+      {
+        id:4, nama:'Anyaman Daun Lambai', pemilik:'Ibu PKK Dusun Damai', cat:'kerajinan',
+        ico:'🧺', bg:'linear-gradient(135deg,#0A1A14 0%,#1A3A28 100%)',
+        desc:'Kerajinan tangan anyaman daun pandan dan bambu lokal. Produksi topi, tas, tikar, dan wadah dekorasi. Setiap produk dibuat tangan oleh ibu-ibu PKK Dusun Damai.',
+        produk:['Topi Anyaman','Tas Pandan','Tikar Bambu','Wadah Dekorasi','Tempat Buah'],
+        dusun:'Dusun Damai', wa:'6285xxxxxxxxx', harga:'Rp 25.000–180.000/pcs',
+        berdiri:'2017', jam:'08.00–15.00', top:true, badge:'top',
+        info:{ 'Lokasi':'Balai PKK Dusun Damai', 'Anggota':'22 pengrajin', 'Proses':'Handmade', 'Pengiriman':'Tersedia' }
+      },
+      {
+        id:5, nama:'Tambak Udang Lambai Segar', pemilik:'Koperasi Nelayan Lambai', cat:'perikanan',
+        ico:'🦐', bg:'linear-gradient(135deg,#080E1A 0%,#102038 100%)',
+        desc:'Udang vaname & bandeng segar langsung dari 85 hektar tambak Desa Lambai. Siap konsumsi atau untuk kebutuhan restoran & pasar. Tersedia fresh dan beku.',
+        produk:['Udang Vaname Segar','Ikan Bandeng','Udang Beku','Paket Campuran'],
+        dusun:'Dusun Harapan', wa:'6285xxxxxxxxx', harga:'Rp 55.000–90.000/kg',
+        berdiri:'2014', jam:'05.00–10.00', top:true, badge:'top',
+        info:{ 'Lokasi':'Kawasan Tambak Dusun Harapan', 'Luas Tambak':'85 Ha', 'Kapasitas':'12 ton/siklus', 'Anggota':'68 pembudidaya' }
+      },
+      {
+        id:6, nama:'Bengkel Las & Fabrikasi Syarif', pemilik:'Syarifuddin', cat:'jasa',
+        ico:'⚙️', bg:'linear-gradient(135deg,#0E0E0E 0%,#252520 100%)',
+        desc:'Jasa las, fabrikasi besi, perbaikan alat pertanian dan mesin pompa air. Melayani seluruh wilayah Kecamatan Lambai dengan tarif terjangkau dan cepat.',
+        produk:['Las Listrik','Fabrikasi Pagar','Perbaikan Alat Tani','Instalasi Pompa Air'],
+        dusun:'Dusun Sejahtera', wa:'6285xxxxxxxxx', harga:'Mulai Rp 50.000',
+        berdiri:'2016', jam:'07.00–17.00', top:false, badge:null,
+        info:{ 'Lokasi':'Dusun Sejahtera, dekat masjid', 'Jam Kerja':'07.00–17.00 WITA', 'Layanan':'Seluruh Kec. Lambai', 'Pengalaman':'8 tahun' }
+      },
+      {
+        id:7, nama:'Gula Aren Asli Lambai', pemilik:'La Ode Hamid', cat:'perkebunan',
+        ico:'🍯', bg:'linear-gradient(135deg,#1A1000 0%,#3A2400 100%)',
+        desc:'Gula aren murni tanpa campuran, disadap dari pohon enau berumur 15–20 tahun di kawasan perbukitan Lambai. Cocok untuk masakan, minuman herbal, dan oleh-oleh.',
+        produk:['Gula Aren Cetak','Gula Cair','Gula Semut','Paket Oleh-oleh'],
+        dusun:'Dusun Harapan', wa:'6285xxxxxxxxx', harga:'Rp 30.000–60.000/kg',
+        berdiri:'2020', jam:'Setiap hari', top:false, badge:'new',
+        info:{ 'Lokasi':'Dusun Harapan RT 003', 'Bahan':'Nira enau murni', 'Tanpa Pengawet':'Ya', 'Kemasan':'Plastik & karton' }
+      },
+      {
+        id:8, nama:'Toko BUMDes Lambai Jaya', pemilik:'BUMDes Lambai Jaya', cat:'bumdes',
+        ico:'🏪', bg:'linear-gradient(135deg,#081818 0%,#103030 100%)',
+        desc:'Toko serba ada milik BUMDes yang menyediakan kebutuhan pokok, bibit unggul, pupuk organik, dan produk UMKM desa. Harga bersaing, membantu warga dan petani desa.',
+        produk:['Kebutuhan Pokok','Bibit Kakao Unggul','Pupuk Organik','Produk UMKM Desa'],
+        dusun:'Pusat Desa', wa:'6285xxxxxxxxx', harga:'Harga pasar',
+        berdiri:'2021', jam:'08.00–20.00', top:false, badge:'bumdes',
+        info:{ 'Lokasi':'Jl. Poros Lambai No. 02', 'Jam Buka':'08.00–20.00 WITA', 'Anggota':'127 warga', 'Unit':'BUMDes Lambai Jaya' }
+      },
+      {
+        id:9, nama:'Keripik Pisang & Singkong Bunda', pemilik:'Hj. Nur Aisyah', cat:'kuliner',
+        ico:'🍟', bg:'linear-gradient(135deg,#1A1500 0%,#352800 100%)',
+        desc:'Keripik pisang kepok dan singkong produksi rumahan. Tersedia rasa original, balado, dan keju. Dikemas higienis, cocok untuk oleh-oleh khas Lambai.',
+        produk:['Keripik Pisang Original','Keripik Balado','Keripik Keju','Paket Camilan'],
+        dusun:'Dusun Makmur', wa:'6285xxxxxxxxx', harga:'Rp 15.000–35.000/bungkus',
+        berdiri:'2022', jam:'Setiap hari', top:false, badge:'new',
+        info:{ 'Lokasi':'Dusun Makmur RT 001', 'Produksi':'Rumahan higienis', 'Kemasan':'Zipper bag kedap udara', 'Shelf Life':'3 bulan' }
+      },
+      {
+        id:10, nama:'Jasa Ojek & Antar Barang Harapan', pemilik:'Komunitas Ojek Desa', cat:'jasa',
+        ico:'🛵', bg:'linear-gradient(135deg,#0E0A18 0%,#201430 100%)',
+        desc:'Layanan ojek dan pengiriman barang antar dusun, ke Lasusua dan Kolaka. Tarif transparan, pengiriman produk UMKM dengan aman dan tepat waktu.',
+        produk:['Ojek Penumpang','Antar Barang','Pengiriman UMKM','Jemput Antar'],
+        dusun:'Seluruh Dusun', wa:'6285xxxxxxxxx', harga:'Mulai Rp 10.000',
+        berdiri:'2023', jam:'05.00–22.00', top:false, badge:'new',
+        info:{ 'Layanan':'Seluruh Kec. Lambai', 'Jam Operasi':'05.00–22.00 WITA', 'Armada':'12 motor', 'Pesan':'Via WhatsApp' }
+      },
+      {
+        id:11, nama:'Tenun Sutera Lambai', pemilik:'Kelompok Pengrajin Adat', cat:'kerajinan',
+        ico:'🪡', bg:'linear-gradient(135deg,#180A18 0%,#301830 100%)',
+        desc:'Kain tenun sutera bermotif tradisional bugis-tolaki karya pengrajin Desa Lambai. Setiap lembar dikerjakan 3–7 hari dengan alat tenun tradisional. Terdaftar sebagai warisan budaya lokal.',
+        produk:['Sarung Sutera','Selendang Tenun','Kain Meteran','Bahan Baju Adat'],
+        dusun:'Dusun Sejahtera', wa:'6285xxxxxxxxx', harga:'Rp 350.000–1.200.000/lembar',
+        berdiri:'2012', jam:'08.00–17.00', top:true, badge:'top',
+        info:{ 'Lokasi':'Sanggar Tenun Dusun Sejahtera', 'Teknik':'Tenun ATBM tradisional', 'Bahan':'Sutera & benang emas', 'Waktu':'3–7 hari per lembar' }
+      },
+      {
+        id:12, nama:'Benih Padi Unggul Lambai Seed', pemilik:'Kelompok Tani Damai', cat:'perkebunan',
+        ico:'🌾', bg:'linear-gradient(135deg,#0A1400 0%,#1E2C00 100%)',
+        desc:'Benih padi varietas unggul adaptasi lokal, dihasilkan dari lahan sawah organik Dusun Damai. Produktivitas 6–7 ton/Ha, tahan kekeringan ringan.',
+        produk:['Benih Padi Ciherang','Benih Padi Inpari','Pupuk Organik Cair','Paket Pertanian'],
+        dusun:'Dusun Damai', wa:'6285xxxxxxxxx', harga:'Rp 20.000–45.000/kg',
+        berdiri:'2019', jam:'08.00–16.00', top:false, badge:null,
+        info:{ 'Lokasi':'Balai Pertanian Dusun Damai', 'Varietas':'Ciherang, Inpari 32', 'Produktivitas':'6–7 ton/Ha', 'Sertifikat':'BPSB Sultra' }
+      },
+    ];
+
+    let activeCat = 'semua';
+    let activeQuery = '';
+
+    /* ═══════════════════════════════════════
+       FILTER & RENDER
+    ═══════════════════════════════════════ */
+    function getFiltered() {
+      const sort = document.getElementById('sortSelect').value;
+      let data = [...LAPAK];
+      if (activeCat !== 'semua') data = data.filter(l => l.cat === activeCat);
+      if (activeQuery) data = data.filter(l =>
+        l.nama.toLowerCase().includes(activeQuery) ||
+        l.desc.toLowerCase().includes(activeQuery) ||
+        l.produk.join(' ').toLowerCase().includes(activeQuery)
+      );
+      if (sort === 'nama') data.sort((a,b) => a.nama.localeCompare(b.nama));
+      if (sort === 'top') data.sort((a,b) => (b.top?1:0) - (a.top?1:0));
+      return data;
+    }
+
+    function filterLapak() {
+      activeQuery = document.getElementById('searchInput').value.toLowerCase().trim();
+      renderGrid();
+    }
+
+    function setCat(btn) {
+      document.querySelectorAll('.ld-cat').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      activeCat = btn.dataset.cat;
+      renderGrid();
+    }
+
+    function setCatById(catId) {
+      const btn = document.querySelector(`.ld-cat[data-cat="${catId}"]`);
+      if (btn) setCat(btn);
+    }
+
+    const CAT_BG = {
+      kuliner:    'linear-gradient(135deg,#1A1200 0%,#3A2800 100%)',
+      perkebunan: 'linear-gradient(135deg,#0A1A08 0%,#1A3A14 100%)',
+      kerajinan:  'linear-gradient(135deg,#0A0A1A 0%,#1A1A38 100%)',
+      perikanan:  'linear-gradient(135deg,#081018 0%,#102030 100%)',
+      jasa:       'linear-gradient(135deg,#0E0E0E 0%,#222222 100%)',
+      bumdes:     'linear-gradient(135deg,#081818 0%,#103030 100%)',
+    };
+
+    function renderGrid() {
+      const data = getFiltered();
+      const grid = document.getElementById('lapakGrid');
+      const empty = document.getElementById('emptyState');
+      const count = document.getElementById('gridCount');
+
+      grid.innerHTML = '';
+      empty.classList.toggle('show', data.length === 0);
+      count.innerHTML = data.length > 0
+        ? `Menampilkan <span>${data.length}</span> usaha / UMKM`
+        : '';
+
+      data.forEach((l, i) => {
+        const card = document.createElement('div');
+        card.className = 'ld-card ld-fi';
+        card.style.transitionDelay = (i * 0.04) + 's';
+
+        const badges = [];
+        if (l.badge === 'top')    badges.push('<span class="ld-badge ld-badge-top">⭐ Unggulan</span>');
+        if (l.badge === 'new')    badges.push('<span class="ld-badge ld-badge-new">✨ Baru</span>');
+        if (l.badge === 'bumdes') badges.push('<span class="ld-badge ld-badge-bumdes">🏛️ BUMDes</span>');
+        badges.push(`<span class="ld-badge ld-badge-cat">${l.cat}</span>`);
+
+        const produkTags = l.produk.slice(0,3).map(p => `<span class="ld-produk-tag">${p}</span>`).join('');
+
+        card.innerHTML = `
+          <div class="ld-card-thumb">
+            <div class="ld-thumb-bg" style="background:${l.bg || CAT_BG[l.cat]}">${l.ico}</div>
+            <div class="ld-card-badge-wrap">${badges.join('')}</div>
+            <a href="https://wa.me/${l.wa}?text=Halo, saya tertarik dengan ${encodeURIComponent(l.nama)}" target="_blank" class="ld-wa-btn" onclick="event.stopPropagation()">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+              WA Sekarang
+            </a>
+          </div>
+          <div class="ld-card-body">
+            <div class="ld-card-name">${l.nama}</div>
+            <div class="ld-card-owner">👤 ${l.pemilik}</div>
+            <div class="ld-card-desc">${l.desc.length > 110 ? l.desc.slice(0,110) + '…' : l.desc}</div>
+            <div class="ld-card-produk">${produkTags}${l.produk.length > 3 ? `<span class="ld-produk-tag">+${l.produk.length-3} lagi</span>` : ''}</div>
+          </div>
+          <div class="ld-card-foot">
+            <div class="ld-card-loc">📍 ${l.dusun}</div>
+            <div class="ld-card-action">
+              <button class="ld-act-btn detail" onclick="openModal(${l.id})">Detail</button>
+              <a href="https://wa.me/${l.wa}?text=Halo, saya tertarik dengan ${encodeURIComponent(l.nama)}" target="_blank" class="ld-act-btn wa" style="text-decoration:none">WA</a>
+            </div>
+          </div>
+        `;
+
+        card.addEventListener('click', (e) => {
+          if (!e.target.closest('a') && !e.target.closest('button')) openModal(l.id);
+        });
+
+        grid.appendChild(card);
+        setTimeout(() => card.classList.add('ld-fi--v'), 30 + i * 40);
+      });
+    }
+
+    /* ═══════════════════════════════════════
+       FEATURED STRIP
+    ═══════════════════════════════════════ */
+    function renderFeatured() {
+      const strip = document.getElementById('featuredStrip');
+      strip.innerHTML = '';
+      LAPAK.filter(l => l.top).forEach(l => {
+        const card = document.createElement('div');
+        card.className = 'ld-strip-card';
+        card.innerHTML = `<div class="ld-strip-ico">${l.ico}</div><div class="ld-strip-name">${l.nama}</div><div class="ld-strip-lbl">${l.cat}</div>`;
+        card.onclick = () => openModal(l.id);
+        strip.appendChild(card);
+      });
+    }
+
+    /* ═══════════════════════════════════════
+       MODAL
+    ═══════════════════════════════════════ */
+    function openModal(id) {
+      const l = LAPAK.find(x => x.id === id);
+      if (!l) return;
+
+      document.getElementById('modalThumb').style.background = l.bg || 'rgba(255,255,255,.04)';
+      document.getElementById('modalThumb').innerHTML = `
+        <span style="font-size:72px">${l.ico}</span>
+        <div class="ld-modal-badge-row">
+          ${l.badge === 'top' ? '<span class="ld-badge ld-badge-top">⭐ Unggulan</span>' : ''}
+          ${l.badge === 'new' ? '<span class="ld-badge ld-badge-new">✨ Baru</span>' : ''}
+          ${l.badge === 'bumdes' ? '<span class="ld-badge ld-badge-bumdes">🏛️ BUMDes</span>' : ''}
+        </div>
+      `;
+      document.getElementById('modalTitle').textContent = l.nama;
+      document.getElementById('modalOwner').innerHTML = `👤 ${l.pemilik} · <span style="opacity:.6">Berdiri ${l.berdiri}</span>`;
+      document.getElementById('modalDesc').textContent = l.desc;
+
+      document.getElementById('modalTags').innerHTML = l.produk.map(p => `<span class="ld-modal-tag">${p}</span>`).join('');
+
+      document.getElementById('modalInfo').innerHTML = Object.entries(l.info).map(([k,v]) => `
+        <div class="ld-modal-info-item">
+          <div class="ld-modal-info-lbl">${k}</div>
+          <div class="ld-modal-info-val">${v}</div>
+        </div>
+      `).join('') + `
+        <div class="ld-modal-info-item">
+          <div class="ld-modal-info-lbl">Harga</div>
+          <div class="ld-modal-info-val" style="color:var(--warm2)">${l.harga}</div>
+        </div>
+        <div class="ld-modal-info-item">
+          <div class="ld-modal-info-lbl">Jam Operasional</div>
+          <div class="ld-modal-info-val">${l.jam}</div>
+        </div>
+      `;
+
+      document.getElementById('modalCta').innerHTML = `
+        <a href="https://wa.me/${l.wa}?text=Halo, saya tertarik dengan produk ${encodeURIComponent(l.nama)}" target="_blank" class="ld-modal-wa">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Hubungi via WhatsApp
+        </a>
+        <button class="ld-modal-share" onclick="shareUMKM('${l.nama}')">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+          Bagikan
+        </button>
+      `;
+
+      document.getElementById('lapakModal').classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+      document.getElementById('lapakModal').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    document.getElementById('lapakModal').addEventListener('click', e => {
+      if (e.target === document.getElementById('lapakModal')) closeModal();
+    });
+
+    function shareUMKM(nama) {
+      if (navigator.share) {
+        navigator.share({ title: nama, text: 'Lihat UMKM ini di Lapak Desa Lambai!', url: window.location.href });
+      } else {
+        navigator.clipboard.writeText(window.location.href);
+        showToast('📋', 'Link disalin ke clipboard!');
+        closeModal();
+      }
+    }
+
+    /* ═══════════════════════════════════════
+       DAFTAR INFO
+    ═══════════════════════════════════════ */
+    function showDaftarInfo() {
+      showToast('📝', 'Hubungi kantor desa: (0405) 21 1234 untuk pendaftaran UMKM');
+    }
+
+    /* ═══════════════════════════════════════
+       TOAST
+    ═══════════════════════════════════════ */
+    let toastTimer;
+    function showToast(ico, msg) {
+      clearTimeout(toastTimer);
+      document.getElementById('toastIco').textContent = ico;
+      document.getElementById('toastMsg').textContent = msg;
+      const t = document.getElementById('toast');
+      t.classList.add('show');
+      toastTimer = setTimeout(() => t.classList.remove('show'), 3500);
+    }
+
+    /* ═══════════════════════════════════════
+       MISC
+    ═══════════════════════════════════════ */
+    renderFeatured();
+    renderGrid();
+
+    document.querySelectorAll('.ld-fi').forEach(el => {
+      new IntersectionObserver(([e]) => { if (e.isIntersecting) el.classList.add('ld-fi--v'); }, { threshold:.07 }).observe(el);
+    });
+
+    const bar = document.getElementById('scrollBar');
+    if (bar) window.addEventListener('scroll', () => { const h = document.documentElement.scrollHeight - window.innerHeight; bar.style.width = (h>0 ? window.scrollY/h*100 : 0)+'%'; }, {passive:true});
+
+    const topBtn = document.getElementById('topBtn');
+    if (topBtn) { window.addEventListener('scroll', () => topBtn.classList.toggle('visible', window.scrollY>400), {passive:true}); topBtn.addEventListener('click', () => window.scrollTo({top:0,behavior:'smooth'})); }
+
+    const hint = document.getElementById('scrollHint');
+    if (hint) { hint.classList.add('sh-visible'); window.addEventListener('scroll', () => hint.classList.remove('sh-visible'), {passive:true,once:true}); }
+  </script>
+
+  <!-- Lenis smooth scroll + GSAP ScrollTrigger -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="scroll-animations.js"></script>
+</body>
+</html>

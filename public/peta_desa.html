@@ -1,0 +1,1547 @@
+<!doctype html>
+<html lang="id">
+<head>
+<style id="body-hidden">body{opacity:0!important;transition:none!important}</style>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="Peta Desa Lambai — Geografi Wilayah, Batas Desa, Fasilitas Umum & Rute Akses"/>
+  <title>Peta Desa Lambai — Geografi & Wilayah</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Nunito:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+
+  <style>
+    /* ============================================================
+       peta_desa.css — Halaman Peta Desa Lambai
+       ============================================================ */
+
+    /* ── Fade-in ── */
+    .pm-fi {
+      opacity: 0; transform: translateY(24px);
+      transition: opacity 0.55s cubic-bezier(0.22,1,0.36,1), transform 0.55s cubic-bezier(0.22,1,0.36,1);
+    }
+    .pm-fi--visible { opacity: 1; transform: translateY(0); }
+    .pm-fi-r {
+      opacity: 0; transform: translateX(20px);
+      transition: opacity 0.5s cubic-bezier(0.22,1,0.36,1), transform 0.5s cubic-bezier(0.22,1,0.36,1);
+    }
+    .pm-fi-r--visible { opacity: 1; transform: translateX(0); }
+
+    /* ══════════════════════════════════════
+       HERO
+    ══════════════════════════════════════ */
+    .pm-hero {
+      position: relative; padding: 120px 0 80px; overflow: hidden;
+    }
+    .pm-hero-bg {
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 70% 60% at 20% 30%, rgba(168,152,120,0.1) 0%, transparent 55%),
+        radial-gradient(ellipse 50% 50% at 80% 70%, rgba(90,158,106,0.08) 0%, transparent 55%),
+        radial-gradient(ellipse 40% 40% at 50% 10%, rgba(26,120,136,0.06) 0%, transparent 60%),
+        linear-gradient(180deg, var(--bg-base) 0%, var(--bg-alt) 100%);
+      z-index: 0;
+    }
+    /* Subtle grid pattern */
+    .pm-hero-grid {
+      position: absolute; inset: 0; z-index: 0; opacity: 0.04;
+      background-image:
+        linear-gradient(rgba(168,152,120,0.8) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(168,152,120,0.8) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 30%, transparent 80%);
+    }
+    .pm-hero-grain {
+      position: absolute; inset: 0; z-index: 0; opacity: 0.025;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E");
+    }
+    .pm-hero .container { position: relative; z-index: 1; }
+
+    .pm-breadcrumb {
+      display: flex; align-items: center; gap: 8px;
+      font-family: var(--font-display); font-size: 11px; font-weight: 700;
+      letter-spacing: 1.5px; text-transform: uppercase;
+      color: var(--text-dim); margin-bottom: 24px;
+    }
+    .pm-breadcrumb a { color: #A89878; text-decoration: none; transition: var(--t); }
+    .pm-breadcrumb a:hover { color: #C8B898; }
+    .pm-breadcrumb span { color: var(--text-dim); }
+
+    .pm-hero-kicker {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-family: var(--font-display); font-size: 11px; font-weight: 700;
+      letter-spacing: 2px; text-transform: uppercase;
+      color: #A89878; margin-bottom: 20px;
+    }
+    .pm-hero-kicker::before {
+      content: ''; width: 6px; height: 6px; border-radius: 50%;
+      background: #A89878; box-shadow: 0 0 8px rgba(168,152,120,0.8);
+      animation: pulse 2.2s ease infinite;
+    }
+
+    .pm-hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(30px, 4.5vw, 52px);
+      font-weight: 900; letter-spacing: -0.03em;
+      color: var(--text-bright); line-height: 1.1; margin-bottom: 20px;
+    }
+    .pm-hero h1 em {
+      font-style: normal;
+      background: linear-gradient(135deg, #C8B898 0%, var(--green-bright) 60%, var(--teal-bright) 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .pm-hero-desc {
+      font-family: var(--font-body); font-size: 16px;
+      color: var(--text-secondary); line-height: 1.9;
+      max-width: 580px; margin-bottom: 40px;
+    }
+
+    /* Coordinate pills */
+    .pm-coords {
+      display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 32px;
+    }
+    .pm-coord-pill {
+      display: inline-flex; align-items: center; gap: 7px;
+      background: rgba(168,152,120,0.08); border: 1px solid rgba(168,152,120,0.2);
+      border-radius: 10px; padding: 8px 14px;
+      font-family: var(--font-display); font-size: 11px; font-weight: 700;
+      color: #A89878; letter-spacing: 0.5px;
+    }
+    .pm-coord-pill svg { flex-shrink: 0; opacity: 0.7; }
+
+    .pm-hero-meta {
+      display: flex; gap: 24px; flex-wrap: wrap; align-items: center;
+    }
+    .pm-meta-item {
+      display: flex; align-items: center; gap: 8px;
+      font-family: var(--font-display); font-size: 12px; font-weight: 600;
+      color: var(--text-secondary);
+    }
+    .pm-meta-dot {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: #A89878; box-shadow: 0 0 6px rgba(168,152,120,0.5);
+    }
+
+    /* ══════════════════════════════════════
+       SECTION BASE
+    ══════════════════════════════════════ */
+    .pm-sec { padding: 72px 0; position: relative; }
+    .pm-sec-alt { background: var(--bg-alt); }
+    .pm-sec-head { margin-bottom: 40px; }
+    .pm-sec-label {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-family: var(--font-display); font-size: 10px; font-weight: 800;
+      letter-spacing: 2.5px; text-transform: uppercase; margin-bottom: 12px;
+    }
+    .pm-sec-label::before { content: ''; display: inline-block; width: 20px; height: 2px; border-radius: 2px; }
+    .label-sand { color: #A89878; }
+    .label-sand::before { background: #A89878; }
+    .label-green { color: var(--green-bright); }
+    .label-green::before { background: var(--green); }
+    .label-teal { color: var(--teal-bright); }
+    .label-teal::before { background: var(--teal); }
+    .label-gold { color: var(--gold); }
+    .label-gold::before { background: var(--gold); }
+
+    .pm-sec-title {
+      font-family: var(--font-display); font-size: clamp(22px, 3vw, 32px);
+      font-weight: 800; color: var(--text-bright);
+      letter-spacing: -0.02em; margin-bottom: 10px;
+    }
+    .pm-sec-sub {
+      font-family: var(--font-body); font-size: 15px;
+      color: var(--text-secondary); max-width: 560px; line-height: 1.8;
+    }
+
+    /* ══════════════════════════════════════
+       PETA INTERAKTIF
+    ══════════════════════════════════════ */
+    .pm-map-wrap {
+      background: var(--bg-surface);
+      border: 1px solid rgba(168,152,120,0.2);
+      border-radius: 20px; overflow: hidden;
+      box-shadow: 0 8px 48px rgba(0,0,0,0.25);
+    }
+    .pm-map-toolbar {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 14px 20px;
+      background: rgba(255,255,255,0.03);
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+      flex-wrap: wrap; gap: 12px;
+    }
+    .pm-map-title-row {
+      display: flex; align-items: center; gap: 10px;
+    }
+    .pm-map-dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: #A89878; box-shadow: 0 0 6px rgba(168,152,120,0.7);
+      animation: pulse 2.2s ease infinite;
+    }
+    .pm-map-label {
+      font-family: var(--font-display); font-size: 12px; font-weight: 700;
+      color: var(--text-secondary); letter-spacing: 0.5px;
+    }
+    .pm-map-tabs {
+      display: flex; gap: 4px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 10px; padding: 4px;
+    }
+    .pm-map-tab {
+      font-family: var(--font-display); font-size: 11px; font-weight: 700;
+      padding: 6px 14px; border-radius: 7px; cursor: pointer;
+      color: var(--text-dim); transition: all 0.2s ease; border: none;
+      background: transparent; letter-spacing: 0.5px;
+    }
+    .pm-map-tab:hover { color: var(--text-secondary); }
+    .pm-map-tab.active {
+      background: rgba(168,152,120,0.15); color: #C8B898;
+      border: 1px solid rgba(168,152,120,0.25);
+    }
+    .pm-map-frame {
+      position: relative; width: 100%; height: 480px;
+    }
+    .pm-map-frame iframe {
+      display: block; width: 100%; height: 100%;
+      border: none;
+      filter: grayscale(20%) brightness(0.82) contrast(1.1) saturate(0.9);
+    }
+    /* Coordinate overlay */
+    .pm-map-overlay {
+      position: absolute; bottom: 16px; left: 16px;
+      background: rgba(16,14,10,0.82); backdrop-filter: blur(8px);
+      border: 1px solid rgba(168,152,120,0.22);
+      border-radius: 10px; padding: 10px 14px;
+      font-family: var(--font-display); font-size: 10px; font-weight: 700;
+      color: #A89878; letter-spacing: 0.5px;
+      display: flex; flex-direction: column; gap: 3px;
+    }
+    .pm-map-info {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      border-top: 1px solid rgba(255,255,255,0.06);
+    }
+    .pm-map-info-item {
+      display: flex; align-items: center; gap: 12px;
+      padding: 16px 20px;
+      border-right: 1px solid rgba(255,255,255,0.06);
+      font-family: var(--font-body); font-size: 13px;
+    }
+    .pm-map-info-item:last-child { border-right: none; }
+    .pm-map-info-item > span:first-child { font-size: 20px; flex-shrink: 0; }
+    .pm-map-info-item > div { display: flex; flex-direction: column; }
+    .pm-map-info-item strong {
+      font-family: var(--font-display); font-weight: 700; font-size: 11px;
+      color: var(--text-bright); margin-bottom: 2px; letter-spacing: 0.5px;
+    }
+    .pm-map-info-item span:last-child {
+      font-family: var(--font-body); color: var(--text-secondary); font-size: 12px;
+    }
+
+    /* ══════════════════════════════════════
+       GEOGRAFI WILAYAH
+    ══════════════════════════════════════ */
+    .pm-geo-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start;
+    }
+    .pm-geo-stats {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
+    }
+    .pm-gstat {
+      background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 14px; padding: 18px;
+      transition: all 0.25s ease;
+    }
+    .pm-gstat:hover { background: rgba(168,152,120,0.06); border-color: rgba(168,152,120,0.2); }
+    .pm-gstat-ico { font-size: 22px; margin-bottom: 8px; }
+    .pm-gstat-val {
+      font-family: var(--font-display); font-size: 20px; font-weight: 900;
+      color: var(--text-bright); line-height: 1; margin-bottom: 4px;
+    }
+    .pm-gstat-lbl {
+      font-family: var(--font-display); font-size: 10px; font-weight: 700;
+      letter-spacing: 1px; text-transform: uppercase; color: var(--text-muted);
+    }
+
+    /* Batas wilayah card */
+    .pm-bounds {
+      background: rgba(168,152,120,0.06); border: 1px solid rgba(168,152,120,0.15);
+      border-radius: 18px; padding: 28px; display: flex; flex-direction: column; gap: 0;
+    }
+    .pm-bounds-title {
+      font-family: var(--font-display); font-size: 13px; font-weight: 800;
+      color: var(--text-bright); letter-spacing: 0.5px; margin-bottom: 18px;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .pm-bounds-title svg { opacity: 0.7; }
+    .pm-bound-item {
+      display: flex; align-items: center; gap: 14px;
+      padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+    .pm-bound-item:last-child { border-bottom: none; padding-bottom: 0; }
+    .pm-bound-dir {
+      width: 36px; height: 36px; border-radius: 9px; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      background: rgba(168,152,120,0.1); border: 1px solid rgba(168,152,120,0.18);
+      font-family: var(--font-display); font-size: 11px; font-weight: 800;
+      color: #A89878; letter-spacing: 0.5px;
+    }
+    .pm-bound-name {
+      font-family: var(--font-display); font-size: 13px; font-weight: 700;
+      color: var(--text-bright); margin-bottom: 2px;
+    }
+    .pm-bound-detail {
+      font-family: var(--font-body); font-size: 12px; color: var(--text-muted);
+    }
+
+    /* Tata guna lahan */
+    .pm-lahan-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 12px;
+      margin-top: 24px;
+    }
+    .pm-lahan-card {
+      background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 14px; padding: 18px; text-align: center;
+      transition: all 0.25s ease;
+    }
+    .pm-lahan-card:hover { background: rgba(255,255,255,0.06); transform: translateY(-2px); }
+    .pm-lahan-ico { font-size: 28px; margin-bottom: 8px; }
+    .pm-lahan-pct {
+      font-family: var(--font-display); font-size: 22px; font-weight: 900;
+      line-height: 1; margin-bottom: 4px;
+    }
+    .pm-lahan-name {
+      font-family: var(--font-display); font-size: 10px; font-weight: 700;
+      letter-spacing: 1px; text-transform: uppercase; color: var(--text-muted);
+    }
+    .pm-lahan-bar {
+      height: 3px; border-radius: 3px; margin-top: 10px;
+    }
+
+    /* ══════════════════════════════════════
+       FASILITAS UMUM
+    ══════════════════════════════════════ */
+    .pm-fas-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px;
+    }
+    .pm-fas-card {
+      background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 16px; padding: 20px;
+      display: flex; gap: 14px; align-items: flex-start;
+      transition: all 0.25s ease;
+    }
+    .pm-fas-card:hover { background: rgba(255,255,255,0.05); transform: translateY(-2px); }
+    .pm-fas-ico {
+      width: 44px; height: 44px; border-radius: 12px; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center; font-size: 20px;
+    }
+    .pm-fas-body {}
+    .pm-fas-category {
+      font-family: var(--font-display); font-size: 9px; font-weight: 800;
+      letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 4px;
+    }
+    .pm-fas-name {
+      font-family: var(--font-display); font-size: 14px; font-weight: 700;
+      color: var(--text-bright); margin-bottom: 4px;
+    }
+    .pm-fas-detail {
+      font-family: var(--font-body); font-size: 12px; color: var(--text-muted); line-height: 1.5;
+    }
+    .pm-fas-loc {
+      display: inline-flex; align-items: center; gap: 4px;
+      font-family: var(--font-display); font-size: 10px; font-weight: 600;
+      color: var(--text-dim); margin-top: 6px;
+    }
+
+    /* ══════════════════════════════════════
+       DUSUN MAP — SVG illustration
+    ══════════════════════════════════════ */
+    .pm-dusun-layout {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: start;
+    }
+    .pm-dusun-map {
+      background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 20px; padding: 32px; position: relative; overflow: hidden;
+    }
+    .pm-dusun-map::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse 60% 60% at 50% 50%, rgba(168,152,120,0.04) 0%, transparent 70%);
+    }
+    /* SVG Wilayah Dusun */
+    .pm-svg-map { width: 100%; height: auto; display: block; position: relative; }
+    .pm-dusun-region {
+      fill-opacity: 0.15; stroke-width: 1.5; stroke-dasharray: none;
+      transition: fill-opacity 0.2s ease, stroke-opacity 0.2s ease;
+      cursor: pointer;
+    }
+    .pm-dusun-region:hover { fill-opacity: 0.28; }
+    .pm-dusun-label-text {
+      font-family: var(--font-display); font-size: 11px; font-weight: 700;
+      fill: rgba(240,234,216,0.7); pointer-events: none;
+    }
+
+    /* Dusun list */
+    .pm-dusun-list { display: flex; flex-direction: column; gap: 14px; }
+    .pm-dusun-item {
+      display: flex; align-items: center; gap: 14px;
+      background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 14px; padding: 16px 18px;
+      transition: all 0.25s ease; cursor: default;
+    }
+    .pm-dusun-item:hover { background: rgba(255,255,255,0.06); transform: translateX(4px); }
+    .pm-dusun-color {
+      width: 12px; height: 36px; border-radius: 6px; flex-shrink: 0;
+    }
+    .pm-dusun-info { flex: 1; }
+    .pm-dusun-name {
+      font-family: var(--font-display); font-size: 14px; font-weight: 800;
+      color: var(--text-bright); margin-bottom: 3px;
+    }
+    .pm-dusun-sub {
+      font-family: var(--font-body); font-size: 12px; color: var(--text-muted);
+    }
+    .pm-dusun-pop {
+      font-family: var(--font-display); font-size: 13px; font-weight: 700;
+      color: var(--text-secondary); text-align: right;
+    }
+    .pm-dusun-pop span {
+      display: block; font-size: 10px; font-weight: 600;
+      color: var(--text-muted); margin-top: 2px;
+    }
+
+    /* ══════════════════════════════════════
+       RUTE AKSES
+    ══════════════════════════════════════ */
+    .pm-rute-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px;
+    }
+    .pm-rute-card {
+      background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 16px; overflow: hidden;
+      transition: all 0.28s ease;
+    }
+    .pm-rute-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(0,0,0,0.25); }
+    .pm-rute-header {
+      padding: 16px 20px;
+      display: flex; align-items: center; gap: 12px;
+    }
+    .pm-rute-ico {
+      width: 40px; height: 40px; border-radius: 10px; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center; font-size: 20px;
+    }
+    .pm-rute-from {
+      font-family: var(--font-display); font-size: 14px; font-weight: 800;
+      color: var(--text-bright); line-height: 1.3;
+    }
+    .pm-rute-mode {
+      font-family: var(--font-display); font-size: 10px; font-weight: 700;
+      letter-spacing: 1px; text-transform: uppercase; color: var(--text-muted);
+      margin-top: 2px;
+    }
+    .pm-rute-steps {
+      padding: 0 20px 20px; display: flex; flex-direction: column; gap: 0;
+    }
+    .pm-rute-step {
+      display: flex; align-items: flex-start; gap: 12px;
+      padding: 8px 0; position: relative;
+    }
+    .pm-rute-step:not(:last-child)::after {
+      content: ''; position: absolute; left: 14px; top: 30px;
+      width: 1px; height: calc(100% - 10px);
+      background: rgba(255,255,255,0.08);
+    }
+    .pm-step-dot {
+      width: 28px; height: 28px; border-radius: 50%; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-display); font-size: 10px; font-weight: 800;
+      color: var(--text-bright); background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      position: relative; z-index: 1;
+    }
+    .pm-step-text {
+      font-family: var(--font-body); font-size: 13px; color: var(--text-secondary);
+      line-height: 1.6; padding-top: 4px;
+    }
+    .pm-step-time {
+      font-family: var(--font-display); font-size: 10px; font-weight: 700;
+      color: var(--text-muted); margin-top: 2px;
+    }
+    .pm-rute-footer {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 12px 20px; border-top: 1px solid rgba(255,255,255,0.06);
+      background: rgba(255,255,255,0.02);
+    }
+    .pm-rute-total {
+      font-family: var(--font-display); font-size: 12px; font-weight: 700;
+      color: var(--text-secondary);
+    }
+    .pm-rute-total strong { color: var(--text-bright); }
+
+    /* ══════════════════════════════════════
+       CTA
+    ══════════════════════════════════════ */
+    .pm-cta-bar {
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 20px;
+      background: rgba(168,152,120,0.07);
+      border: 1px solid rgba(168,152,120,0.18);
+      border-radius: 18px; padding: 28px 32px;
+    }
+    .pm-cta-text {}
+    .pm-cta-title {
+      font-family: var(--font-display); font-size: 17px; font-weight: 800;
+      color: var(--text-bright); margin-bottom: 6px;
+    }
+    .pm-cta-sub {
+      font-family: var(--font-body); font-size: 13px; color: var(--text-secondary);
+    }
+    .pm-cta-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    .pm-btn-primary {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: linear-gradient(135deg, #A89878 0%, #C8B898 100%);
+      color: #100E0A; font-family: var(--font-display); font-size: 12px; font-weight: 800;
+      letter-spacing: 0.5px; padding: 11px 22px; border-radius: 11px;
+      text-decoration: none; transition: all 0.25s ease;
+      box-shadow: 0 4px 20px rgba(168,152,120,0.2);
+    }
+    .pm-btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(168,152,120,0.3); }
+    .pm-btn-ghost {
+      display: inline-flex; align-items: center; gap: 7px;
+      background: transparent; color: var(--text-secondary);
+      border: 1px solid rgba(255,255,255,0.13);
+      font-family: var(--font-display); font-size: 12px; font-weight: 700;
+      padding: 11px 20px; border-radius: 11px;
+      text-decoration: none; transition: all 0.25s ease;
+    }
+    .pm-btn-ghost:hover { border-color: rgba(255,255,255,0.25); color: var(--text-bright); background: rgba(255,255,255,0.05); }
+
+    /* ── Responsive ── */
+    @media (max-width: 900px) {
+      .pm-geo-grid { grid-template-columns: 1fr; }
+      .pm-dusun-layout { grid-template-columns: 1fr; }
+      .pm-map-info { grid-template-columns: 1fr; }
+      .pm-map-info-item { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.06); }
+      .pm-map-info-item:last-child { border-bottom: none; }
+      .pm-cta-bar { flex-direction: column; align-items: flex-start; }
+    }
+    @media (max-width: 640px) {
+      .pm-hero h1 { font-size: 26px; }
+      .pm-map-frame { height: 340px; }
+      .pm-map-toolbar { flex-direction: column; align-items: flex-start; }
+      .pm-geo-stats { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+<script src="loader.js"></script>
+<!-- Global mesh orb layer — covers entire page -->
+<div class="global-orb-layer" aria-hidden="true">
+  <div class="global-orb global-orb--1"></div>
+  <div class="global-orb global-orb--2"></div>
+  <div class="global-orb global-orb--3"></div>
+  <div class="global-orb global-orb--4"></div>
+</div>
+<!-- ═══ TOP NAVBAR ═══ -->
+<header class="topnav" id="topnav">
+  <div class="topnav-inner">
+
+    <!-- KIRI: Logo -->
+    <a class="topnav-logo" href="#home">
+      <div class="topnav-logo-emblem">
+        <svg fill="none" viewBox="0 0 34 34" width="34" height="34">
+          <circle cx="17" cy="17" r="17" fill="rgba(0,196,238,0.15)"/>
+          <circle cx="17" cy="17" r="17" fill="none" stroke="#00C4EE" stroke-width="1.2"/>
+          <path d="M17 5 L20.5 12.5 L28.5 12.5 L22.5 17.5 L24.5 25 L17 21 L9.5 25 L11.5 17.5 L5.5 12.5 L13.5 12.5 Z" fill="#00C4EE" opacity="0.9"/>
+          <circle cx="17" cy="17" r="3.5" fill="#00E8D8"/>
+        </svg>
+      </div>
+      <div class="topnav-logo-text">
+        <span class="topnav-logo-name">Desa Lambai</span>
+        <span class="topnav-logo-sub">Kab. Kolaka Utara</span>
+      </div>
+    </a>
+
+    <!-- TENGAH: Menu utama -->
+    <nav class="topnav-menu">
+      <a class="topnav-link topnav-link--active" href="#home">Beranda</a>
+      <div class="topnav-dropdown">
+        <a class="topnav-link topnav-link--arrow">Profile Desa <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></a>
+        <div class="topnav-dropdown-panel">
+          <a class="topnav-dropdown-item" href="tentang_desa.html">🏡 Tentang Desa</a>
+          <a class="topnav-dropdown-item" href="struktur_pemerintahan.html">👥 Perangkat Desa</a>
+          <a class="topnav-dropdown-item" href="potensi_desa.html">🌿 Potensi Desa</a>
+          <a class="topnav-dropdown-item" href="peta_desa.html">🗺️ Peta Desa</a>
+        </div>
+      </div>
+      <a class="topnav-link" href="#layanan">Layanan</a>
+      <a class="topnav-link" href="#berita">Berita</a>
+      <a class="topnav-link" href="#lapak">Lapak Desa</a>
+      <a class="topnav-link" href="#statistik">Statistik</a>
+      <a class="topnav-link" href="#potensi">Potensi</a>
+      <a class="topnav-link" href="#galeri">Galeri</a>
+    </nav>
+
+    <!-- KANAN: CTA + utilities -->
+    <div class="topnav-right">
+      <a class="topnav-btn-surat" href="surat_online.html">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+        Surat Online
+      </a>
+      <div class="topnav-util-divider"></div>
+      <!-- Globe / bahasa -->
+      <button class="topnav-util-btn" id="ftLang" data-tooltip="Bahasa Indonesia" aria-label="Ganti Bahasa">
+        <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+        <span class="topnav-util-label">ID</span>
+      </button>
+      <!-- Theme toggle -->
+      <button class="topnav-util-btn" id="ftTheme" data-tooltip="Mode Gelap" aria-label="Ganti Tema">
+        <svg class="ft-icon-moon" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="ft-icon-sun" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" style="display:none"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+      </button>
+      <!-- User -->
+      <button class="topnav-util-btn" id="ftUser" data-tooltip="Akun" aria-label="Akun">
+        <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      </button>
+      <!-- Mobile hamburger -->
+      <button class="topnav-hamburger" id="topnavHamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+
+  </div>
+</header>
+<!-- Mobile menu overlay -->
+<div class="topnav-mobile-menu" id="topnavMobile">
+  <a href="#home">Beranda</a>
+  <a href="#layanan">Layanan</a>
+  <a href="semua_berita.html">Berita Desa</a>
+  <a href="potensi_desa.html">Potensi Desa</a>
+  <a href="tentang_desa.html">Tentang Desa</a>
+  <a href="struktur_pemerintahan.html">Pemerintahan</a>
+  <a href="kependudukan_digital.html">Kependudukan</a>
+  <a href="lapak_desa.html">Lapak Desa</a>
+  <a href="pusat_aduan.html">Aduan</a>
+  <a href="surat_online.html" class="topnav-mobile-cta">Surat Online</a>
+</div>
+
+<!-- Scroll progress -->
+<div class="scroll-progress"><div class="scroll-progress-bar" id="scrollBar"></div></div>
+<!-- Custom scrollbar -->
+<div class="custom-scrollbar" id="customScrollbar">
+  <div class="custom-scrollbar-thumb" id="customScrollThumb"></div>
+</div>
+
+<!-- Sidebar -->
+<aside class="sidebar" id="sidebar">
+<!-- Logo -->
+
+<div class="sb-divider"></div>
+<!-- Nav icons -->
+<nav class="sb-nav">
+<!-- Beranda -->
+<button class="sb-btn sb-active" data-href="#home" data-tip="Beranda">
+<svg fill="none" height="18" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="18"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+</button>
+<!-- Layanan — dropdown -->
+<button class="sb-btn sb-has-drop" data-drop="drop-layanan" data-tip="Layanan">
+<svg fill="none" height="18" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="18"><rect height="14" rx="2" width="20" x="2" y="3"></rect><path d="M8 21h8M12 17v4"></path></svg>
+<span class="sb-dot"></span>
+</button>
+<!-- Berita -->
+<button class="sb-btn" data-href="#berita" data-tip="Berita">
+<svg fill="none" height="18" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="18"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" x2="8" y1="13" y2="13"></line><line x1="16" x2="8" y1="17" y2="17"></line></svg>
+</button>
+<!-- Statistik -->
+<button class="sb-btn" data-href="#statistik" data-tip="Statistik">
+<svg fill="none" height="18" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="18"><line x1="18" x2="18" y1="20" y2="10"></line><line x1="12" x2="12" y1="20" y2="4"></line><line x1="6" x2="6" y1="20" y2="14"></line></svg>
+</button>
+<!-- Potensi -->
+<button class="sb-btn" data-href="#potensi" data-tip="Potensi">
+<svg fill="none" height="18" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="18"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+</button>
+<!-- Galeri -->
+<button class="sb-btn" data-href="#galeri" data-tip="Galeri">
+<svg fill="none" height="18" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="18"><rect height="18" rx="2" width="18" x="3" y="3"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
+</button>
+<!-- Peta -->
+<button class="sb-btn" data-href="#peta" data-tip="Peta">
+<svg fill="none" height="18" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="18"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"></polygon><line x1="8" x2="8" y1="2" y2="18"></line><line x1="16" x2="16" y1="6" y2="22"></line></svg>
+</button>
+<!-- Profil Desa — dropdown -->
+<button class="sb-btn sb-has-drop" data-drop="drop-profil" data-tip="Profil Desa">
+<svg fill="none" height="18" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="18"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+<span class="sb-dot"></span>
+</button>
+</nav>
+<!-- Bottom: kontak + info desa -->
+<div class="sb-bottom">
+<div class="sb-divider"></div>
+<button class="sb-btn" data-href="#kontak" data-tip="Kontak">
+<svg fill="none" height="18" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="18"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+</button>
+<!-- Info desa — dropdown -->
+<button class="sb-btn sb-has-drop sb-info-btn" data-drop="drop-info" data-tip="Info Desa">
+<svg fill="none" height="18" viewbox="0 0 34 34" width="18">
+<circle cx="17" cy="17" fill="rgba(90,158,106,0.25)" r="16" stroke="#5A9E6A" stroke-width="1.5"></circle>
+<path d="M17 6 L19.5 11.5 L25.5 11.5 L20.5 15.5 L22 21 L17 18 L12 21 L13.5 15.5 L8.5 11.5 L14.5 11.5 Z" fill="#5A9E6A"></path>
+<circle cx="17" cy="15" fill="#E0A848" r="2.5"></circle>
+</svg>
+</button>
+</div>
+</aside>
+
+  <!-- ═══ DROPDOWNS ═══ -->
+  <div class="sb-dropdown" id="drop-layanan">
+    <div class="sbd-head"><span class="sbd-title">Layanan Cepat</span><span class="sbd-sub">Akses layanan desa</span></div>
+    <div class="sbd-list">
+      <a href="index.html#layanan" class="sbd-item">
+        <div class="sbd-ico" style="--ic:#E0A848;--ib:rgba(224,168,72,0.12)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--ic)" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><line x1="9" y1="15" x2="15" y2="15"/></svg></div>
+        <div><span class="sbd-iname">Surat Online</span><span class="sbd-idesc">Pengajuan surat keterangan</span></div>
+      </a>
+      <a href="index.html#kontak" class="sbd-item">
+        <div class="sbd-ico" style="--ic:#50C8B8;--ib:rgba(80,200,184,0.12)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--ic)" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+        <div><span class="sbd-iname">Aspirasi</span><span class="sbd-idesc">Sampaikan pendapat</span></div>
+      </a>
+    </div>
+  </div>
+  <div class="sb-dropdown" id="drop-profil">
+    <div class="sbd-head"><span class="sbd-title">Profil Desa</span><span class="sbd-sub">Tentang Desa Lambai</span></div>
+    <div class="sbd-list">
+      <a href="tentang_desa.html" class="sbd-item">
+        <div class="sbd-ico" style="--ic:#5A9E6A;--ib:rgba(90,158,106,0.12)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--ic)" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></div>
+        <div><span class="sbd-iname">Tentang Desa</span><span class="sbd-idesc">Sejarah & Visi Misi</span></div>
+      </a>
+      <a href="struktur_pemerintahan.html" class="sbd-item">
+        <div class="sbd-ico" style="--ic:#E0A848;--ib:rgba(224,168,72,0.12)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--ic)" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg></div>
+        <div><span class="sbd-iname">Perangkat Desa</span><span class="sbd-idesc">Struktur pemerintahan</span></div>
+      </a>
+      <a href="potensi_desa.html" class="sbd-item">
+        <div class="sbd-ico" style="--ic:#1A7888;--ib:rgba(26,120,136,0.12)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--ic)" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+        <div><span class="sbd-iname">Potensi Desa</span><span class="sbd-idesc">Ekonomi & wisata</span></div>
+      </a>
+      <a href="peta_desa.html" class="sbd-item">
+        <div class="sbd-ico" style="--ic:#A89878;--ib:rgba(168,152,120,0.12)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--ic)" stroke-width="2"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/></svg></div>
+        <div><span class="sbd-iname">Peta Desa</span><span class="sbd-idesc">Geografi & wilayah</span></div>
+      </a>
+    </div>
+  </div>
+  <div class="sb-dropdown" id="drop-info">
+    <div class="sbd-info-card">
+      <div class="sbd-logo-row">
+        <svg width="36" height="36" viewBox="0 0 34 34" fill="none"><circle cx="17" cy="17" r="17" fill="rgba(90,158,106,0.18)"/><circle cx="17" cy="17" r="17" stroke="#5A9E6A" stroke-width="1" fill="none"/><path d="M17 5 L20.5 12.5 L28.5 12.5 L22.5 17.5 L24.5 25 L17 21 L9.5 25 L11.5 17.5 L5.5 12.5 L13.5 12.5 Z" fill="#5A9E6A" opacity="0.9"/><circle cx="17" cy="17" r="3.5" fill="#E0A848"/></svg>
+        <div><div class="sbd-vname">Desa Lambai</div><div class="sbd-vtype">Pemerintah Desa Resmi</div></div>
+      </div>
+      <div class="sbd-vdesc">Kecamatan Lambai · Kab. Kolaka Utara · Sulawesi Tenggara</div>
+    </div>
+    <div class="sbd-stats-row">
+      <div class="sbd-stat"><span class="sbd-sn">3.247</span><span class="sbd-sl">Jiwa</span></div>
+      <div class="sbd-stat"><span class="sbd-sn">896</span><span class="sbd-sl">KK</span></div>
+      <div class="sbd-stat"><span class="sbd-sn">4</span><span class="sbd-sl">Dusun</span></div>
+    </div>
+    <div class="sbd-links">
+      <a href="tel:040521234" class="sbd-link"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>(0405) 21 1234</a>
+      <span class="sbd-link sbd-version">v1.0 · 2024</span>
+    </div>
+  </div>
+
+  <div class="sb-tooltip" id="sbTooltip"></div>
+  <div class="sb-overlay" id="sbOverlay"></div>
+  <button class="mob-toggle" id="mobToggle" aria-label="Menu">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+  </button>
+
+  <main class="page-wrapper">
+
+    <!-- ═══ HERO ═══ -->
+    <section class="pm-hero">
+      <div class="pm-hero-bg"></div>
+      <div class="pm-hero-grid"></div>
+      <div class="pm-hero-grain"></div>
+      <div class="container">
+        <div class="pm-breadcrumb">
+          <a href="index.html">Beranda</a><span>›</span>
+          <a href="tentang_desa.html">Profil Desa</a><span>›</span>
+          <span>Peta Desa</span>
+        </div>
+        <div class="pm-hero-kicker">Geografi Wilayah</div>
+        <h1>Peta <em>Desa Lambai</em></h1>
+        <p class="pm-hero-desc">
+          Desa Lambai terletak di jantung Kecamatan Lambai, Kabupaten Kolaka Utara, Sulawesi Tenggara — dikelilingi perbukitan tropis, dialiri Sungai Lambai, dan tersebar dalam 4 dusun yang menempati lahan seluas 1.247 hektar.
+        </p>
+        <div class="pm-coords">
+          <div class="pm-coord-pill">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            3°58'S / 121°31'E
+          </div>
+          <div class="pm-coord-pill">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+            Ketinggian ±120 – 450 mdpl
+          </div>
+          <div class="pm-coord-pill">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/></svg>
+            Luas 1.247 Ha
+          </div>
+        </div>
+        <div class="pm-hero-meta">
+          <div class="pm-meta-item"><div class="pm-meta-dot"></div>Kecamatan Lambai</div>
+          <div class="pm-meta-item"><div class="pm-meta-dot" style="background:var(--green);box-shadow:0 0 6px rgba(90,158,106,0.5)"></div>Kabupaten Kolaka Utara</div>
+          <div class="pm-meta-item"><div class="pm-meta-dot" style="background:var(--teal);box-shadow:0 0 6px rgba(26,120,136,0.5)"></div>Sulawesi Tenggara</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ PETA INTERAKTIF ═══ -->
+    <section class="pm-sec">
+      <div class="container">
+        <div class="pm-sec-head pm-fi">
+          <span class="pm-sec-label label-sand">Lokasi</span>
+          <h2 class="pm-sec-title">Peta Interaktif</h2>
+          <p class="pm-sec-sub">Temukan lokasi kantor desa, fasilitas umum, dan batas wilayah Desa Lambai.</p>
+        </div>
+        <div class="pm-map-wrap pm-fi">
+          <div class="pm-map-toolbar">
+            <div class="pm-map-title-row">
+              <div class="pm-map-dot"></div>
+              <span class="pm-map-label">Desa Lambai, Kec. Lambai, Kab. Kolaka Utara</span>
+            </div>
+            <div class="pm-map-tabs">
+              <button class="pm-map-tab active" onclick="switchMap('standard', this)">Standar</button>
+              <button class="pm-map-tab" onclick="switchMap('satellite', this)">Satelit</button>
+              <button class="pm-map-tab" onclick="switchMap('terrain', this)">Terrain</button>
+            </div>
+          </div>
+          <div class="pm-map-frame" id="mapFrame">
+            <iframe
+              id="mapIframe"
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15924.539375!2d121.5050!3d-3.9550!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2d9b3cfd8e0b1a01%3A0x1a2b3c4d5e6f7890!2sLambai%2C%20Kolaka%20Utara%2C%20Sulawesi%20Tenggara!5e0!3m2!1sid!2sid!4v1700000000000!5m2!1sid!2sid"
+              allowfullscreen="" loading="lazy" title="Peta Desa Lambai">
+            </iframe>
+            <div class="pm-map-overlay">
+              <div>📍 Kantor Desa Lambai</div>
+              <div style="opacity:0.6; font-size:9px; margin-top:2px;">3°57'19"S 121°31'14"E</div>
+            </div>
+          </div>
+          <div class="pm-map-info">
+            <div class="pm-map-info-item">
+              <span>📍</span>
+              <div>
+                <strong>Alamat</strong>
+                <span>Jl. Poros Lambai No. 01, Kec. Lambai, Kab. Kolaka Utara 93561</span>
+              </div>
+            </div>
+            <div class="pm-map-info-item">
+              <span>🕐</span>
+              <div>
+                <strong>Jam Pelayanan</strong>
+                <span>Senin–Jumat: 08.00–16.00 WITA</span>
+              </div>
+            </div>
+            <div class="pm-map-info-item">
+              <span>📞</span>
+              <div>
+                <strong>Kontak</strong>
+                <span>(0405) 21 1234 · desalambai@kolakautarakab.go.id</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ GEOGRAFI WILAYAH ═══ -->
+    <section class="pm-sec pm-sec-alt">
+      <div class="container">
+        <div class="pm-sec-head pm-fi">
+          <span class="pm-sec-label label-sand">Geografi</span>
+          <h2 class="pm-sec-title">Kondisi Geografis</h2>
+          <p class="pm-sec-sub">Profil topografi, batas wilayah, dan pembagian tata guna lahan Desa Lambai.</p>
+        </div>
+
+        <div class="pm-geo-grid">
+          <!-- Stat grid -->
+          <div>
+            <div class="pm-geo-stats pm-fi">
+              <div class="pm-gstat">
+                <div class="pm-gstat-ico">🗺️</div>
+                <div class="pm-gstat-val">1.247 Ha</div>
+                <div class="pm-gstat-lbl">Luas Wilayah</div>
+              </div>
+              <div class="pm-gstat">
+                <div class="pm-gstat-ico">⛰️</div>
+                <div class="pm-gstat-val">120–450</div>
+                <div class="pm-gstat-lbl">Ketinggian (mdpl)</div>
+              </div>
+              <div class="pm-gstat">
+                <div class="pm-gstat-ico">🌊</div>
+                <div class="pm-gstat-val">12 km</div>
+                <div class="pm-gstat-lbl">Aliran Sungai</div>
+              </div>
+              <div class="pm-gstat">
+                <div class="pm-gstat-ico">🌡️</div>
+                <div class="pm-gstat-val">24–32°C</div>
+                <div class="pm-gstat-lbl">Suhu Rata-rata</div>
+              </div>
+              <div class="pm-gstat">
+                <div class="pm-gstat-ico">🌧️</div>
+                <div class="pm-gstat-val">2.100 mm</div>
+                <div class="pm-gstat-lbl">Curah Hujan/Tahun</div>
+              </div>
+              <div class="pm-gstat">
+                <div class="pm-gstat-ico">🏘️</div>
+                <div class="pm-gstat-val">4</div>
+                <div class="pm-gstat-lbl">Dusun</div>
+              </div>
+            </div>
+
+            <!-- Tata guna lahan -->
+            <div style="margin-top: 24px;" class="pm-fi">
+              <div style="font-family:var(--font-display); font-size:11px; font-weight:800; letter-spacing:1px; text-transform:uppercase; color:var(--text-muted); margin-bottom:14px;">Tata Guna Lahan</div>
+              <div class="pm-lahan-grid">
+                <div class="pm-lahan-card">
+                  <div class="pm-lahan-ico">🌿</div>
+                  <div class="pm-lahan-pct" style="color:var(--green-bright)">51%</div>
+                  <div class="pm-lahan-name">Perkebunan</div>
+                  <div class="pm-lahan-bar" style="background:var(--green); opacity:0.5;"></div>
+                </div>
+                <div class="pm-lahan-card">
+                  <div class="pm-lahan-ico">🌾</div>
+                  <div class="pm-lahan-pct" style="color:var(--gold)">15%</div>
+                  <div class="pm-lahan-name">Pertanian</div>
+                  <div class="pm-lahan-bar" style="background:var(--gold); opacity:0.5;"></div>
+                </div>
+                <div class="pm-lahan-card">
+                  <div class="pm-lahan-ico">🌲</div>
+                  <div class="pm-lahan-pct" style="color:var(--teal-bright)">20%</div>
+                  <div class="pm-lahan-name">Hutan</div>
+                  <div class="pm-lahan-bar" style="background:var(--teal); opacity:0.5;"></div>
+                </div>
+                <div class="pm-lahan-card">
+                  <div class="pm-lahan-ico">🐟</div>
+                  <div class="pm-lahan-pct" style="color:#50C8B8">7%</div>
+                  <div class="pm-lahan-name">Tambak</div>
+                  <div class="pm-lahan-bar" style="background:#50C8B8; opacity:0.5;"></div>
+                </div>
+                <div class="pm-lahan-card">
+                  <div class="pm-lahan-ico">🏘️</div>
+                  <div class="pm-lahan-pct" style="color:#A89878">7%</div>
+                  <div class="pm-lahan-name">Permukiman</div>
+                  <div class="pm-lahan-bar" style="background:#A89878; opacity:0.5;"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Batas wilayah -->
+          <div class="pm-bounds pm-fi" style="transition-delay:0.1s">
+            <div class="pm-bounds-title">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg>
+              Batas Wilayah Desa
+            </div>
+            <div class="pm-bound-item">
+              <div class="pm-bound-dir">U</div>
+              <div>
+                <div class="pm-bound-name">Desa Lambai Utama</div>
+                <div class="pm-bound-detail">Kecamatan Lambai · Berbatasan langsung di jalur sungai</div>
+              </div>
+            </div>
+            <div class="pm-bound-item">
+              <div class="pm-bound-dir">S</div>
+              <div>
+                <div class="pm-bound-name">Desa Tiwu</div>
+                <div class="pm-bound-detail">Kecamatan Lambai · Batas berupa perbukitan hutan lindung</div>
+              </div>
+            </div>
+            <div class="pm-bound-item">
+              <div class="pm-bound-dir">T</div>
+              <div>
+                <div class="pm-bound-name">Desa Puulemo</div>
+                <div class="pm-bound-detail">Kecamatan Lambai · Batas mengikuti aliran anak sungai</div>
+              </div>
+            </div>
+            <div class="pm-bound-item">
+              <div class="pm-bound-dir">B</div>
+              <div>
+                <div class="pm-bound-name">Hutan Negara</div>
+                <div class="pm-bound-detail">Kawasan KPHP Kolaka Utara · Hutan produksi terbatas</div>
+              </div>
+            </div>
+
+            <!-- Tipe tanah -->
+            <div style="margin-top:20px; padding-top:20px; border-top:1px solid rgba(255,255,255,0.07);">
+              <div style="font-family:var(--font-display); font-size:11px; font-weight:800; letter-spacing:1px; text-transform:uppercase; color:var(--text-muted); margin-bottom:14px;">Jenis & Kondisi Tanah</div>
+              <div style="display:flex; flex-direction:column; gap:8px;">
+                <div style="display:flex; justify-content:space-between; align-items:center; font-family:var(--font-body); font-size:13px;">
+                  <span style="color:var(--text-secondary)">🟫 Latosol (Tanah Merah)</span>
+                  <span style="font-family:var(--font-display); font-weight:700; font-size:11px; color:var(--green-bright); background:rgba(90,158,106,0.1); padding:3px 9px; border-radius:99px; border:1px solid rgba(90,158,106,0.2)">Sangat Subur</span>
+                </div>
+                <div style="display:flex; justify-content:space-between; align-items:center; font-family:var(--font-body); font-size:13px;">
+                  <span style="color:var(--text-secondary)">🟤 Podsolik Merah Kuning</span>
+                  <span style="font-family:var(--font-display); font-weight:700; font-size:11px; color:var(--gold); background:rgba(224,168,72,0.1); padding:3px 9px; border-radius:99px; border:1px solid rgba(224,168,72,0.2)">Subur</span>
+                </div>
+                <div style="display:flex; justify-content:space-between; align-items:center; font-family:var(--font-body); font-size:13px;">
+                  <span style="color:var(--text-secondary)">⬛ Alluvial (Tepi Sungai)</span>
+                  <span style="font-family:var(--font-display); font-weight:700; font-size:11px; color:var(--teal-bright); background:rgba(26,120,136,0.1); padding:3px 9px; border-radius:99px; border:1px solid rgba(26,120,136,0.2)">Cocok Sawah</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ PETA DUSUN ═══ -->
+    <section class="pm-sec">
+      <div class="container">
+        <div class="pm-sec-head pm-fi">
+          <span class="pm-sec-label label-green">Pembagian Wilayah</span>
+          <h2 class="pm-sec-title">4 Dusun Desa Lambai</h2>
+          <p class="pm-sec-sub">Wilayah desa dibagi menjadi 4 dusun dengan karakteristik topografi dan aktivitas ekonomi yang berbeda.</p>
+        </div>
+
+        <div class="pm-dusun-layout">
+          <!-- SVG Ilustrasi Peta Dusun -->
+          <div class="pm-dusun-map pm-fi">
+            <svg class="pm-svg-map" viewBox="0 0 360 300" xmlns="http://www.w3.org/2000/svg">
+              <!-- Background subtle -->
+              <rect width="360" height="300" fill="rgba(255,255,255,0.01)" rx="8"/>
+
+              <!-- Grid lines subtle -->
+              <g stroke="rgba(255,255,255,0.04)" stroke-width="1">
+                <line x1="0" y1="75" x2="360" y2="75"/>
+                <line x1="0" y1="150" x2="360" y2="150"/>
+                <line x1="0" y1="225" x2="360" y2="225"/>
+                <line x1="90" y1="0" x2="90" y2="300"/>
+                <line x1="180" y1="0" x2="180" y2="300"/>
+                <line x1="270" y1="0" x2="270" y2="300"/>
+              </g>
+
+              <!-- DUSUN SEJAHTERA (hijau) — kiri atas -->
+              <path class="pm-dusun-region"
+                d="M 20 20 L 160 20 L 170 60 L 140 100 L 100 120 L 50 110 L 20 80 Z"
+                fill="#5A9E6A" stroke="#8FD890" stroke-width="1.5"/>
+
+              <!-- DUSUN MAKMUR (teal) — kanan atas -->
+              <path class="pm-dusun-region"
+                d="M 160 20 L 340 20 L 340 110 L 270 130 L 200 120 L 170 60 Z"
+                fill="#1A7888" stroke="#50C8B8" stroke-width="1.5"/>
+
+              <!-- DUSUN DAMAI (gold) — kiri bawah -->
+              <path class="pm-dusun-region"
+                d="M 20 80 L 50 110 L 100 120 L 140 100 L 160 140 L 120 180 L 70 200 L 20 170 Z"
+                fill="#E0A848" stroke="#F0C870" stroke-width="1.5"/>
+
+              <!-- DUSUN HARAPAN (warm) — kanan bawah -->
+              <path class="pm-dusun-region"
+                d="M 140 100 L 170 60 L 200 120 L 270 130 L 280 200 L 200 240 L 120 220 L 120 180 L 160 140 Z"
+                fill="#D48060" stroke="#E89878" stroke-width="1.5"/>
+
+              <!-- Lahan hutan bawah -->
+              <path
+                d="M 20 170 L 70 200 L 120 220 L 200 240 L 280 200 L 340 210 L 340 280 L 20 280 Z"
+                fill="rgba(26,120,136,0.08)" stroke="rgba(26,120,136,0.15)" stroke-width="1" stroke-dasharray="4 3"/>
+
+              <!-- Sungai Lambai -->
+              <path d="M 30 50 Q 80 80 110 130 Q 150 180 180 240 Q 210 270 260 280"
+                fill="none" stroke="rgba(80,200,184,0.5)" stroke-width="3"
+                stroke-linecap="round" stroke-linejoin="round"/>
+              <!-- Sungai label -->
+              <text x="195" y="218" fill="rgba(80,200,184,0.6)" font-size="8" font-family="Outfit, sans-serif" font-weight="600" transform="rotate(-60 195 218)">Sungai Lambai</text>
+
+              <!-- Jalan utama -->
+              <path d="M 20 150 L 340 150"
+                fill="none" stroke="rgba(168,152,120,0.4)" stroke-width="2.5"
+                stroke-dasharray="none"/>
+              <text x="270" y="146" fill="rgba(168,152,120,0.55)" font-size="8" font-family="Outfit, sans-serif" font-weight="700">Jl. Poros Lambai</text>
+
+              <!-- Dusun label texts -->
+              <text class="pm-dusun-label-text" x="68" y="68" text-anchor="middle">Sejahtera</text>
+              <text class="pm-dusun-label-text" x="240" y="68" text-anchor="middle">Makmur</text>
+              <text class="pm-dusun-label-text" x="72" y="148" text-anchor="middle">Damai</text>
+              <text class="pm-dusun-label-text" x="206" y="170" text-anchor="middle">Harapan</text>
+
+              <!-- Hutan label -->
+              <text x="180" y="258" fill="rgba(26,120,136,0.4)" font-size="8.5" font-family="Outfit, sans-serif" font-weight="700" text-anchor="middle" letter-spacing="2">KAWASAN HUTAN</text>
+
+              <!-- Kantor Desa marker -->
+              <circle cx="160" cy="148" r="7" fill="rgba(224,168,72,0.2)" stroke="#E0A848" stroke-width="1.5"/>
+              <circle cx="160" cy="148" r="3" fill="#E0A848"/>
+              <text x="170" y="152" fill="rgba(224,168,72,0.8)" font-size="8" font-family="Outfit, sans-serif" font-weight="700">Kantor Desa</text>
+
+              <!-- Air terjun marker -->
+              <circle cx="48" cy="92" r="5" fill="rgba(80,200,184,0.2)" stroke="#50C8B8" stroke-width="1.5"/>
+              <circle cx="48" cy="92" r="2.5" fill="#50C8B8"/>
+              <text x="56" y="96" fill="rgba(80,200,184,0.7)" font-size="7.5" font-family="Outfit, sans-serif" font-weight="700">Air Terjun</text>
+
+              <!-- Compass rose — pojok kanan bawah -->
+              <g transform="translate(320, 260)">
+                <circle r="16" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.08)"/>
+                <text y="-7" text-anchor="middle" fill="rgba(240,234,216,0.6)" font-size="8" font-family="Outfit, sans-serif" font-weight="800">U</text>
+                <text y="12" text-anchor="middle" fill="rgba(240,234,216,0.3)" font-size="6.5" font-family="Outfit, sans-serif" font-weight="700">S</text>
+                <text x="9" y="3" fill="rgba(240,234,216,0.3)" font-size="6.5" font-family="Outfit, sans-serif" font-weight="700">T</text>
+                <text x="-14" y="3" fill="rgba(240,234,216,0.3)" font-size="6.5" font-family="Outfit, sans-serif" font-weight="700">B</text>
+                <line y1="-10" y2="10" stroke="rgba(240,234,216,0.25)" stroke-width="0.8"/>
+                <line x1="-10" x2="10" stroke="rgba(240,234,216,0.25)" stroke-width="0.8"/>
+              </g>
+
+              <!-- Scale bar -->
+              <g transform="translate(20, 268)">
+                <line x1="0" y1="0" x2="60" y2="0" stroke="rgba(168,152,120,0.5)" stroke-width="1.5"/>
+                <line x1="0" y1="-4" x2="0" y2="4" stroke="rgba(168,152,120,0.5)" stroke-width="1.5"/>
+                <line x1="60" y1="-4" x2="60" y2="4" stroke="rgba(168,152,120,0.5)" stroke-width="1.5"/>
+                <text x="30" y="-6" text-anchor="middle" fill="rgba(168,152,120,0.6)" font-size="7" font-family="Outfit, sans-serif" font-weight="700">± 2 km</text>
+              </g>
+            </svg>
+          </div>
+
+          <!-- Dusun list -->
+          <div class="pm-dusun-list pm-fi" style="transition-delay:0.12s">
+            <div class="pm-dusun-item">
+              <div class="pm-dusun-color" style="background:linear-gradient(180deg,#5A9E6A,#8FD890)"></div>
+              <div class="pm-dusun-info">
+                <div class="pm-dusun-name">Dusun Sejahtera</div>
+                <div class="pm-dusun-sub">Wilayah barat laut · Dominan perkebunan kakao</div>
+              </div>
+              <div class="pm-dusun-pop">812 jiwa<span>224 KK · ±280 Ha</span></div>
+            </div>
+            <div class="pm-dusun-item">
+              <div class="pm-dusun-color" style="background:linear-gradient(180deg,#1A7888,#50C8B8)"></div>
+              <div class="pm-dusun-info">
+                <div class="pm-dusun-name">Dusun Makmur</div>
+                <div class="pm-dusun-sub">Wilayah timur laut · Pusat ekonomi & perdagangan</div>
+              </div>
+              <div class="pm-dusun-pop">890 jiwa<span>245 KK · ±320 Ha</span></div>
+            </div>
+            <div class="pm-dusun-item">
+              <div class="pm-dusun-color" style="background:linear-gradient(180deg,#E0A848,#F0C870)"></div>
+              <div class="pm-dusun-info">
+                <div class="pm-dusun-name">Dusun Damai</div>
+                <div class="pm-dusun-sub">Wilayah barat daya · Lahan sawah & perikanan</div>
+              </div>
+              <div class="pm-dusun-pop">768 jiwa<span>210 KK · ±310 Ha</span></div>
+            </div>
+            <div class="pm-dusun-item">
+              <div class="pm-dusun-color" style="background:linear-gradient(180deg,#D48060,#E89878)"></div>
+              <div class="pm-dusun-info">
+                <div class="pm-dusun-name">Dusun Harapan</div>
+                <div class="pm-dusun-sub">Wilayah tenggara · Berdekatan kawasan hutan</div>
+              </div>
+              <div class="pm-dusun-pop">777 jiwa<span>217 KK · ±337 Ha</span></div>
+            </div>
+
+            <!-- Legenda -->
+            <div style="background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.07); border-radius:12px; padding:14px 16px; margin-top:4px;">
+              <div style="font-family:var(--font-display); font-size:10px; font-weight:800; letter-spacing:1px; text-transform:uppercase; color:var(--text-muted); margin-bottom:10px;">Legenda Peta</div>
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+                <div style="display:flex; align-items:center; gap:7px; font-family:var(--font-display); font-size:11px; color:var(--text-secondary);">
+                  <div style="width:16px; height:3px; background:rgba(80,200,184,0.6); border-radius:2px; flex-shrink:0;"></div>
+                  Sungai Lambai
+                </div>
+                <div style="display:flex; align-items:center; gap:7px; font-family:var(--font-display); font-size:11px; color:var(--text-secondary);">
+                  <div style="width:16px; height:3px; background:rgba(168,152,120,0.5); flex-shrink:0;"></div>
+                  Jalan Utama
+                </div>
+                <div style="display:flex; align-items:center; gap:7px; font-family:var(--font-display); font-size:11px; color:var(--text-secondary);">
+                  <div style="width:10px; height:10px; border-radius:50%; background:rgba(224,168,72,0.3); border:1.5px solid #E0A848; flex-shrink:0;"></div>
+                  Kantor Desa
+                </div>
+                <div style="display:flex; align-items:center; gap:7px; font-family:var(--font-display); font-size:11px; color:var(--text-secondary);">
+                  <div style="width:10px; height:10px; border-radius:50%; background:rgba(80,200,184,0.3); border:1.5px solid #50C8B8; flex-shrink:0;"></div>
+                  Air Terjun
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ FASILITAS UMUM ═══ -->
+    <section class="pm-sec pm-sec-alt">
+      <div class="container">
+        <div class="pm-sec-head pm-fi">
+          <span class="pm-sec-label label-teal">Infrastruktur</span>
+          <h2 class="pm-sec-title">Fasilitas Umum Desa</h2>
+          <p class="pm-sec-sub">Sarana dan prasarana publik yang tersebar di seluruh wilayah Desa Lambai.</p>
+        </div>
+        <div class="pm-fas-grid">
+          <!-- Pendidikan -->
+          <div class="pm-fas-card pm-fi">
+            <div class="pm-fas-ico" style="background:rgba(90,158,106,0.1); border:1px solid rgba(90,158,106,0.2)">🏫</div>
+            <div class="pm-fas-body">
+              <div class="pm-fas-category" style="color:var(--green-bright)">Pendidikan</div>
+              <div class="pm-fas-name">SD Negeri Lambai</div>
+              <div class="pm-fas-detail">SD Negeri Lambai 01 & 02 · 324 siswa · Akreditasi B</div>
+              <div class="pm-fas-loc">
+                <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="10" r="3"/><path d="M12 2a8 8 0 0 0-8 8c0 5.4 7.05 11.5 7.72 12.06a.5.5 0 0 0 .56 0C12.95 21.5 20 15.4 20 10a8 8 0 0 0-8-8z"/></svg>
+                Dusun Makmur
+              </div>
+            </div>
+          </div>
+          <div class="pm-fas-card pm-fi" style="transition-delay:0.06s">
+            <div class="pm-fas-ico" style="background:rgba(90,158,106,0.1); border:1px solid rgba(90,158,106,0.2)">🎒</div>
+            <div class="pm-fas-body">
+              <div class="pm-fas-category" style="color:var(--green-bright)">Pendidikan</div>
+              <div class="pm-fas-name">TK & PAUD</div>
+              <div class="pm-fas-detail">2 unit PAUD Desa Lambai · 68 anak usia dini</div>
+              <div class="pm-fas-loc">
+                <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="10" r="3"/><path d="M12 2a8 8 0 0 0-8 8c0 5.4 7.05 11.5 7.72 12.06a.5.5 0 0 0 .56 0C12.95 21.5 20 15.4 20 10a8 8 0 0 0-8-8z"/></svg>
+                Dusun Sejahtera & Damai
+              </div>
+            </div>
+          </div>
+          <!-- Kesehatan -->
+          <div class="pm-fas-card pm-fi" style="transition-delay:0.12s">
+            <div class="pm-fas-ico" style="background:rgba(212,128,96,0.1); border:1px solid rgba(212,128,96,0.2)">🏥</div>
+            <div class="pm-fas-body">
+              <div class="pm-fas-category" style="color:#D48060">Kesehatan</div>
+              <div class="pm-fas-name">Puskesmas Pembantu</div>
+              <div class="pm-fas-detail">Pustu Desa Lambai · Buka Senin–Sabtu · 1 bidan, 2 perawat</div>
+              <div class="pm-fas-loc">
+                <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="10" r="3"/><path d="M12 2a8 8 0 0 0-8 8c0 5.4 7.05 11.5 7.72 12.06a.5.5 0 0 0 .56 0C12.95 21.5 20 15.4 20 10a8 8 0 0 0-8-8z"/></svg>
+                Pusat Desa
+              </div>
+            </div>
+          </div>
+          <div class="pm-fas-card pm-fi" style="transition-delay:0.18s">
+            <div class="pm-fas-ico" style="background:rgba(212,128,96,0.1); border:1px solid rgba(212,128,96,0.2)">💊</div>
+            <div class="pm-fas-body">
+              <div class="pm-fas-category" style="color:#D48060">Kesehatan</div>
+              <div class="pm-fas-name">Posyandu</div>
+              <div class="pm-fas-detail">4 unit posyandu aktif · Satu per dusun · Pelayanan bulanan</div>
+              <div class="pm-fas-loc">
+                <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="10" r="3"/><path d="M12 2a8 8 0 0 0-8 8c0 5.4 7.05 11.5 7.72 12.06a.5.5 0 0 0 .56 0C12.95 21.5 20 15.4 20 10a8 8 0 0 0-8-8z"/></svg>
+                Seluruh 4 Dusun
+              </div>
+            </div>
+          </div>
+          <!-- Ibadah -->
+          <div class="pm-fas-card pm-fi" style="transition-delay:0.24s">
+            <div class="pm-fas-ico" style="background:rgba(224,168,72,0.1); border:1px solid rgba(224,168,72,0.2)">🕌</div>
+            <div class="pm-fas-body">
+              <div class="pm-fas-category" style="color:var(--gold)">Ibadah</div>
+              <div class="pm-fas-name">Masjid & Musala</div>
+              <div class="pm-fas-detail">2 masjid + 5 musala aktif · Kapasitas total ±800 jamaah</div>
+              <div class="pm-fas-loc">
+                <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="10" r="3"/><path d="M12 2a8 8 0 0 0-8 8c0 5.4 7.05 11.5 7.72 12.06a.5.5 0 0 0 .56 0C12.95 21.5 20 15.4 20 10a8 8 0 0 0-8-8z"/></svg>
+                Tersebar di semua dusun
+              </div>
+            </div>
+          </div>
+          <!-- Pemerintahan -->
+          <div class="pm-fas-card pm-fi" style="transition-delay:0.30s">
+            <div class="pm-fas-ico" style="background:rgba(168,152,120,0.1); border:1px solid rgba(168,152,120,0.2)">🏛️</div>
+            <div class="pm-fas-body">
+              <div class="pm-fas-category" style="color:#A89878">Pemerintahan</div>
+              <div class="pm-fas-name">Kantor Desa</div>
+              <div class="pm-fas-detail">Jl. Poros Lambai No. 01 · Dilengkapi aula & ruang pelayanan digital</div>
+              <div class="pm-fas-loc">
+                <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="10" r="3"/><path d="M12 2a8 8 0 0 0-8 8c0 5.4 7.05 11.5 7.72 12.06a.5.5 0 0 0 .56 0C12.95 21.5 20 15.4 20 10a8 8 0 0 0-8-8z"/></svg>
+                Pusat Desa
+              </div>
+            </div>
+          </div>
+          <!-- Ekonomi -->
+          <div class="pm-fas-card pm-fi" style="transition-delay:0.36s">
+            <div class="pm-fas-ico" style="background:rgba(26,120,136,0.1); border:1px solid rgba(26,120,136,0.2)">🏪</div>
+            <div class="pm-fas-body">
+              <div class="pm-fas-category" style="color:var(--teal-bright)">Ekonomi</div>
+              <div class="pm-fas-name">Pasar Desa & Kios BUMDes</div>
+              <div class="pm-fas-detail">Pasar mingguan setiap Sabtu · Kios saprotan BUMDes Lambai Jaya</div>
+              <div class="pm-fas-loc">
+                <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="10" r="3"/><path d="M12 2a8 8 0 0 0-8 8c0 5.4 7.05 11.5 7.72 12.06a.5.5 0 0 0 .56 0C12.95 21.5 20 15.4 20 10a8 8 0 0 0-8-8z"/></svg>
+                Dusun Makmur
+              </div>
+            </div>
+          </div>
+          <!-- Olahraga -->
+          <div class="pm-fas-card pm-fi" style="transition-delay:0.42s">
+            <div class="pm-fas-ico" style="background:rgba(90,158,106,0.1); border:1px solid rgba(90,158,106,0.2)">⚽</div>
+            <div class="pm-fas-body">
+              <div class="pm-fas-category" style="color:var(--green-bright)">Olahraga & Sosial</div>
+              <div class="pm-fas-name">Lapangan & Balai Dusun</div>
+              <div class="pm-fas-detail">2 lapangan sepak bola · 4 balai dusun untuk pertemuan warga</div>
+              <div class="pm-fas-loc">
+                <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="10" r="3"/><path d="M12 2a8 8 0 0 0-8 8c0 5.4 7.05 11.5 7.72 12.06a.5.5 0 0 0 .56 0C12.95 21.5 20 15.4 20 10a8 8 0 0 0-8-8z"/></svg>
+                Dusun Sejahtera & Harapan
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ RUTE AKSES ═══ -->
+    <section class="pm-sec">
+      <div class="container">
+        <div class="pm-sec-head pm-fi">
+          <span class="pm-sec-label label-gold">Transportasi</span>
+          <h2 class="pm-sec-title">Rute Menuju Desa Lambai</h2>
+          <p class="pm-sec-sub">Panduan rute perjalanan dari beberapa kota terdekat menuju Desa Lambai.</p>
+        </div>
+        <div class="pm-rute-grid">
+
+          <!-- Dari Kolaka -->
+          <div class="pm-rute-card pm-fi">
+            <div class="pm-rute-header" style="background:rgba(90,158,106,0.06); border-bottom:1px solid rgba(255,255,255,0.06);">
+              <div class="pm-rute-ico" style="background:rgba(90,158,106,0.1); border:1px solid rgba(90,158,106,0.2);">🏙️</div>
+              <div>
+                <div class="pm-rute-from">Dari Kolaka</div>
+                <div class="pm-rute-mode">Ibu kota kabupaten</div>
+              </div>
+            </div>
+            <div class="pm-rute-steps">
+              <div class="pm-rute-step">
+                <div class="pm-step-dot" style="background:rgba(90,158,106,0.15); border-color:rgba(90,158,106,0.3); color:var(--green-bright);">1</div>
+                <div>
+                  <div class="pm-step-text">Ambil Jl. Trans-Sulawesi arah Kolaka Utara dari pusat kota Kolaka.</div>
+                  <div class="pm-step-time">± 15 menit pertama</div>
+                </div>
+              </div>
+              <div class="pm-rute-step">
+                <div class="pm-step-dot" style="background:rgba(90,158,106,0.15); border-color:rgba(90,158,106,0.3); color:var(--green-bright);">2</div>
+                <div>
+                  <div class="pm-step-text">Lanjut ke arah Kota Lasusua (ibu kota Kab. Kolaka Utara) melalui jalan provinsi.</div>
+                  <div class="pm-step-time">± 2,5 jam</div>
+                </div>
+              </div>
+              <div class="pm-rute-step">
+                <div class="pm-step-dot" style="background:rgba(90,158,106,0.15); border-color:rgba(90,158,106,0.3); color:var(--green-bright);">3</div>
+                <div>
+                  <div class="pm-step-text">Dari Lasusua belok arah Kecamatan Lambai, ikuti Jl. Poros Lambai ±12 km.</div>
+                  <div class="pm-step-time">± 30 menit</div>
+                </div>
+              </div>
+            </div>
+            <div class="pm-rute-footer">
+              <div class="pm-rute-total">Total: <strong>±3,5 jam</strong></div>
+              <div style="font-family:var(--font-display); font-size:10px; font-weight:700; color:var(--text-muted);">±180 km</div>
+            </div>
+          </div>
+
+          <!-- Dari Kendari -->
+          <div class="pm-rute-card pm-fi" style="transition-delay:0.1s">
+            <div class="pm-rute-header" style="background:rgba(26,120,136,0.06); border-bottom:1px solid rgba(255,255,255,0.06);">
+              <div class="pm-rute-ico" style="background:rgba(26,120,136,0.1); border:1px solid rgba(26,120,136,0.2);">✈️</div>
+              <div>
+                <div class="pm-rute-from">Dari Kendari</div>
+                <div class="pm-rute-mode">Ibu kota provinsi</div>
+              </div>
+            </div>
+            <div class="pm-rute-steps">
+              <div class="pm-rute-step">
+                <div class="pm-step-dot" style="background:rgba(26,120,136,0.15); border-color:rgba(26,120,136,0.3); color:var(--teal-bright);">1</div>
+                <div>
+                  <div class="pm-step-text">Dari Bandara Haluoleo Kendari, naik kendaraan umum atau sewa ke terminal Bus Puwatu.</div>
+                  <div class="pm-step-time">± 30 menit</div>
+                </div>
+              </div>
+              <div class="pm-rute-step">
+                <div class="pm-step-dot" style="background:rgba(26,120,136,0.15); border-color:rgba(26,120,136,0.3); color:var(--teal-bright);">2</div>
+                <div>
+                  <div class="pm-step-text">Naik bus Kendari–Lasusua (tersedia pagi & siang hari) atau sewa kendaraan langsung.</div>
+                  <div class="pm-step-time">± 5–6 jam</div>
+                </div>
+              </div>
+              <div class="pm-rute-step">
+                <div class="pm-step-dot" style="background:rgba(26,120,136,0.15); border-color:rgba(26,120,136,0.3); color:var(--teal-bright);">3</div>
+                <div>
+                  <div class="pm-step-text">Dari Lasusua lanjut ojek atau angkot ke Kecamatan Lambai, kemudian ke desa.</div>
+                  <div class="pm-step-time">± 45 menit</div>
+                </div>
+              </div>
+            </div>
+            <div class="pm-rute-footer">
+              <div class="pm-rute-total">Total: <strong>±7 jam</strong></div>
+              <div style="font-family:var(--font-display); font-size:10px; font-weight:700; color:var(--text-muted);">±320 km</div>
+            </div>
+          </div>
+
+          <!-- Dari Lasusua -->
+          <div class="pm-rute-card pm-fi" style="transition-delay:0.2s">
+            <div class="pm-rute-header" style="background:rgba(224,168,72,0.06); border-bottom:1px solid rgba(255,255,255,0.06);">
+              <div class="pm-rute-ico" style="background:rgba(224,168,72,0.1); border:1px solid rgba(224,168,72,0.2);">🚗</div>
+              <div>
+                <div class="pm-rute-from">Dari Lasusua</div>
+                <div class="pm-rute-mode">Kota terdekat · ±42 km</div>
+              </div>
+            </div>
+            <div class="pm-rute-steps">
+              <div class="pm-rute-step">
+                <div class="pm-step-dot" style="background:rgba(224,168,72,0.15); border-color:rgba(224,168,72,0.3); color:var(--gold);">1</div>
+                <div>
+                  <div class="pm-step-text">Dari pusat Kota Lasusua, ambil jalan arah selatan menuju Kecamatan Lambai (ada penunjuk arah).</div>
+                  <div class="pm-step-time">± 10 menit</div>
+                </div>
+              </div>
+              <div class="pm-rute-step">
+                <div class="pm-step-dot" style="background:rgba(224,168,72,0.15); border-color:rgba(224,168,72,0.3); color:var(--gold);">2</div>
+                <div>
+                  <div class="pm-step-text">Ikuti Jl. Poros Lambai — jalan aspal mulus sepanjang ±30 km melewati persawahan dan perkebunan.</div>
+                  <div class="pm-step-time">± 45 menit</div>
+                </div>
+              </div>
+              <div class="pm-rute-step">
+                <div class="pm-step-dot" style="background:rgba(224,168,72,0.15); border-color:rgba(224,168,72,0.3); color:var(--gold);">3</div>
+                <div>
+                  <div class="pm-step-text">Masuk Desa Lambai — kantor desa ada di kiri jalan, setelah melewati pasar mingguan.</div>
+                  <div class="pm-step-time">Tiba</div>
+                </div>
+              </div>
+            </div>
+            <div class="pm-rute-footer">
+              <div class="pm-rute-total">Total: <strong>±1 jam</strong></div>
+              <div style="font-family:var(--font-display); font-size:10px; font-weight:700; color:var(--text-muted);">±42 km</div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- CTA Bar -->
+        <div class="pm-cta-bar pm-fi" style="margin-top:40px; transition-delay:0.1s">
+          <div class="pm-cta-text">
+            <div class="pm-cta-title">Butuh Petunjuk Arah Lebih Lanjut?</div>
+            <div class="pm-cta-sub">Hubungi kantor desa atau buka Google Maps untuk navigasi langsung ke Desa Lambai.</div>
+          </div>
+          <div class="pm-cta-actions">
+            <a href="https://maps.google.com/?q=Desa+Lambai+Kolaka+Utara+Sulawesi+Tenggara" target="_blank" rel="noopener" class="pm-btn-primary">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg>
+              Buka Google Maps
+            </a>
+            <a href="index.html#kontak" class="pm-btn-ghost">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              Hubungi Desa
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ═══ FOOTER ═══ -->
+  <footer class="footer">
+    <div class="footer-top">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="f-brand">
+            <div class="f-logo-row">
+              <svg width="38" height="38" viewBox="0 0 34 34" fill="none"><circle cx="17" cy="17" r="17" fill="rgba(90,158,106,0.18)"/><circle cx="17" cy="17" r="17" stroke="#5A9E6A" stroke-width="1" fill="none"/><path d="M17 5 L20.5 12.5 L28.5 12.5 L22.5 17.5 L24.5 25 L17 21 L9.5 25 L11.5 17.5 L5.5 12.5 L13.5 12.5 Z" fill="#5A9E6A" opacity="0.9"/><circle cx="17" cy="17" r="3.5" fill="#E0A848"/></svg>
+              <div><span class="f-name">Desa Lambai</span><span class="f-subname">Kab. Kolaka Utara</span></div>
+            </div>
+            <p class="f-desc">Website resmi Pemerintah Desa Lambai, Kecamatan Lambai, Kabupaten Kolaka Utara, Provinsi Sulawesi Tenggara.</p>
+            <p class="f-motto">"Bersatu Membangun Desa Lambai yang Maju dan Sejahtera"</p>
+          </div>
+          <div class="f-col">
+            <h4>Navigasi</h4>
+            <ul>
+              <li><a href="index.html">Beranda</a></li>
+              <li><a href="tentang_desa.html">Tentang Desa</a></li>
+              <li><a href="struktur_pemerintahan.html">Perangkat Desa</a></li>
+              <li><a href="potensi_desa.html">Potensi Desa</a></li>
+              <li><a href="peta_desa.html">Peta Desa</a></li>
+              <li><a href="index.html#kontak">Kontak</a></li>
+            </ul>
+          </div>
+          <div class="f-col">
+            <h4>Layanan Online</h4>
+            <ul>
+              <li><a href="#">Surat Ket. Domisili</a></li>
+              <li><a href="#">Surat Ket. Usaha</a></li>
+              <li><a href="#">Surat Pengantar KTP</a></li>
+              <li><a href="#">Laporan Aspirasi</a></li>
+              <li><a href="#">Transparansi APBDes</a></li>
+            </ul>
+          </div>
+          <div class="f-col">
+            <h4>Kontak</h4>
+            <ul class="f-contact">
+              <li><span>📍</span><span>Jl. Poros Lambai No. 01, Kec. Lambai, Kab. Kolaka Utara 93561</span></li>
+              <li><span>📞</span><span>(0405) 21 1234</span></li>
+              <li><span>✉️</span><span>desalambai@kolakautarakab.go.id</span></li>
+              <li><span>🕐</span><span>Senin–Jumat 08.00–16.00 WITA</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bot">
+      <div class="container">
+        <div class="footer-bot-inner">
+          <p>© 2024 Pemerintah Desa Lambai. Hak Cipta Dilindungi.</p>
+          <p>Dibuat dengan ❤️ untuk kemajuan Desa Lambai</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <button class="top-btn" id="topBtn" aria-label="Kembali ke atas">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="18 15 12 9 6 15"/></svg>
+  </button>
+  <div class="scroll-hint" id="scrollHint">
+    <div class="sh-inner">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg>
+      <span>Gulir ke bawah</span>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+  <script>
+    'use strict';
+
+    /* ── Fade-in on scroll ── */
+    const fiEls = document.querySelectorAll('.pm-fi, .pm-fi-r');
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          const el = e.target;
+          const d = parseFloat(el.style.transitionDelay || '0') * 1000;
+          const cls = el.classList.contains('pm-fi-r') ? 'pm-fi-r--visible' : 'pm-fi--visible';
+          setTimeout(() => el.classList.add(cls), d);
+          obs.unobserve(el);
+        }
+      });
+    }, { threshold: 0.08 });
+    fiEls.forEach(el => obs.observe(el));
+
+    /* ── Map tab switcher ── */
+    function switchMap(type, btn) {
+      const iframe = document.getElementById('mapIframe');
+      const base = 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15924.539375!2d121.5050!3d-3.9550!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f';
+      const suffix = '13.1!3m3!1m2!1s0x2d9b3cfd8e0b1a01%3A0x1a2b3c4d5e6f7890!2sLambai%2C%20Kolaka%20Utara%2C%20Sulawesi%20Tenggara!5e';
+      const mapTypes = { standard: '0', satellite: '1', terrain: '0' };
+      const tileFlag = type === 'satellite' ? '1' : '0';
+      iframe.src = base + mapTypes[type] + suffix + tileFlag + '!3m2!1sid!2sid!4v1700000000000!5m2!1sid!2sid';
+      document.querySelectorAll('.pm-map-tab').forEach(t => t.classList.remove('active'));
+      btn.classList.add('active');
+    }
+
+    /* ── Scroll progress ── */
+    const bar = document.getElementById('scrollBar');
+    if (bar) window.addEventListener('scroll', () => {
+      const h = document.documentElement.scrollHeight - window.innerHeight;
+      bar.style.width = (h > 0 ? (window.scrollY / h) * 100 : 0) + '%';
+    }, { passive: true });
+
+    /* ── Back to top ── */
+    const topBtn = document.getElementById('topBtn');
+    if (topBtn) {
+      window.addEventListener('scroll', () => topBtn.classList.toggle('visible', window.scrollY > 400), { passive: true });
+      topBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+    }
+
+    /* ── Scroll hint ── */
+    const hint = document.getElementById('scrollHint');
+    if (hint) {
+      hint.classList.add('sh-visible');
+      window.addEventListener('scroll', () => hint.classList.remove('sh-visible'), { passive: true, once: true });
+    }
+  </script>
+
+  <!-- Lenis smooth scroll + GSAP ScrollTrigger -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="scroll-animations.js"></script>
+</body>
+</html>

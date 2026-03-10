@@ -1,0 +1,621 @@
+<!doctype html>
+<html lang="id">
+<head>
+<style id="body-hidden">body{opacity:0!important;transition:none!important}</style>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="Profil lengkap Desa Lambai — Sejarah, Visi Misi, dan Struktur Pemerintahan Desa"/>
+  <title>Tentang Desa Lambai — Profil & Sejarah</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Nunito:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <!-- Global styles -->
+  <link rel="stylesheet" href="style.css"/>
+  <!-- Page-specific styles -->
+  <link rel="stylesheet" href="tentang_desa.css"/>
+  <style>
+    /* Fade-in utility untuk halaman ini */
+    .td-fi {
+      opacity: 0; transform: translateY(20px);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+    .td-fi--visible { opacity: 1; transform: translateY(0); }
+    .td-tl-item {
+      opacity: 0; transform: translateX(-16px);
+      transition: opacity 0.45s ease, transform 0.45s ease;
+    }
+    .td-tl-item.td-tl--visible { opacity: 1; transform: translateX(0); }
+  </style>
+</head>
+<body>
+<script src="loader.js"></script>
+<!-- Global mesh orb layer — covers entire page -->
+<div class="global-orb-layer" aria-hidden="true">
+  <div class="global-orb global-orb--1"></div>
+  <div class="global-orb global-orb--2"></div>
+  <div class="global-orb global-orb--3"></div>
+  <div class="global-orb global-orb--4"></div>
+</div>
+<!-- ═══ TOP NAVBAR ═══ -->
+<header class="topnav" id="topnav">
+  <div class="topnav-inner">
+
+    <!-- KIRI: Logo -->
+    <a class="topnav-logo" href="#home">
+      <div class="topnav-logo-emblem">
+        <svg fill="none" viewBox="0 0 34 34" width="34" height="34">
+          <circle cx="17" cy="17" r="17" fill="rgba(0,196,238,0.15)"/>
+          <circle cx="17" cy="17" r="17" fill="none" stroke="#00C4EE" stroke-width="1.2"/>
+          <path d="M17 5 L20.5 12.5 L28.5 12.5 L22.5 17.5 L24.5 25 L17 21 L9.5 25 L11.5 17.5 L5.5 12.5 L13.5 12.5 Z" fill="#00C4EE" opacity="0.9"/>
+          <circle cx="17" cy="17" r="3.5" fill="#00E8D8"/>
+        </svg>
+      </div>
+      <div class="topnav-logo-text">
+        <span class="topnav-logo-name">Desa Lambai</span>
+        <span class="topnav-logo-sub">Kab. Kolaka Utara</span>
+      </div>
+    </a>
+
+    <!-- TENGAH: Menu utama -->
+    <nav class="topnav-menu">
+      <a class="topnav-link topnav-link--active" href="#home">Beranda</a>
+      <div class="topnav-dropdown">
+        <a class="topnav-link topnav-link--arrow">Profile Desa <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></a>
+        <div class="topnav-dropdown-panel">
+          <a class="topnav-dropdown-item" href="tentang_desa.html">🏡 Tentang Desa</a>
+          <a class="topnav-dropdown-item" href="struktur_pemerintahan.html">👥 Perangkat Desa</a>
+          <a class="topnav-dropdown-item" href="potensi_desa.html">🌿 Potensi Desa</a>
+          <a class="topnav-dropdown-item" href="peta_desa.html">🗺️ Peta Desa</a>
+        </div>
+      </div>
+      <a class="topnav-link" href="#layanan">Layanan</a>
+      <a class="topnav-link" href="#berita">Berita</a>
+      <a class="topnav-link" href="#lapak">Lapak Desa</a>
+      <a class="topnav-link" href="#statistik">Statistik</a>
+      <a class="topnav-link" href="#potensi">Potensi</a>
+      <a class="topnav-link" href="#galeri">Galeri</a>
+    </nav>
+
+    <!-- KANAN: CTA + utilities -->
+    <div class="topnav-right">
+      <a class="topnav-btn-surat" href="surat_online.html">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+        Surat Online
+      </a>
+      <div class="topnav-util-divider"></div>
+      <!-- Globe / bahasa -->
+      <button class="topnav-util-btn" id="ftLang" data-tooltip="Bahasa Indonesia" aria-label="Ganti Bahasa">
+        <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+        <span class="topnav-util-label">ID</span>
+      </button>
+      <!-- Theme toggle -->
+      <button class="topnav-util-btn" id="ftTheme" data-tooltip="Mode Gelap" aria-label="Ganti Tema">
+        <svg class="ft-icon-moon" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="ft-icon-sun" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" style="display:none"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+      </button>
+      <!-- User -->
+      <button class="topnav-util-btn" id="ftUser" data-tooltip="Akun" aria-label="Akun">
+        <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      </button>
+      <!-- Mobile hamburger -->
+      <button class="topnav-hamburger" id="topnavHamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+
+  </div>
+</header>
+<!-- Mobile menu overlay -->
+<div class="topnav-mobile-menu" id="topnavMobile">
+  <a href="#home">Beranda</a>
+  <a href="#layanan">Layanan</a>
+  <a href="semua_berita.html">Berita Desa</a>
+  <a href="potensi_desa.html">Potensi Desa</a>
+  <a href="tentang_desa.html">Tentang Desa</a>
+  <a href="struktur_pemerintahan.html">Pemerintahan</a>
+  <a href="kependudukan_digital.html">Kependudukan</a>
+  <a href="lapak_desa.html">Lapak Desa</a>
+  <a href="pusat_aduan.html">Aduan</a>
+  <a href="surat_online.html" class="topnav-mobile-cta">Surat Online</a>
+</div>
+
+<!-- Scroll progress -->
+<div class="scroll-progress"><div class="scroll-progress-bar" id="scrollBar"></div></div>
+<!-- Custom scrollbar -->
+<div class="custom-scrollbar" id="customScrollbar">
+  <div class="custom-scrollbar-thumb" id="customScrollThumb"></div>
+</div>
+
+<!-- Sidebar -->
+<aside class="sidebar" id="sidebar">
+<!-- Logo -->
+
+<div class="sb-divider"></div>
+<!-- Nav icons -->
+<nav class="sb-nav">
+<!-- Beranda -->
+<button class="sb-btn sb-active" data-href="#home" data-tip="Beranda">
+<svg fill="none" height="18" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="18"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+</button>
+<!-- Layanan — dropdown -->
+<button class="sb-btn sb-has-drop" data-drop="drop-layanan" data-tip="Layanan">
+<svg fill="none" height="18" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="18"><rect height="14" rx="2" width="20" x="2" y="3"></rect><path d="M8 21h8M12 17v4"></path></svg>
+<span class="sb-dot"></span>
+</button>
+<!-- Berita -->
+<button class="sb-btn" data-href="#berita" data-tip="Berita">
+<svg fill="none" height="18" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="18"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" x2="8" y1="13" y2="13"></line><line x1="16" x2="8" y1="17" y2="17"></line></svg>
+</button>
+<!-- Statistik -->
+<button class="sb-btn" data-href="#statistik" data-tip="Statistik">
+<svg fill="none" height="18" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="18"><line x1="18" x2="18" y1="20" y2="10"></line><line x1="12" x2="12" y1="20" y2="4"></line><line x1="6" x2="6" y1="20" y2="14"></line></svg>
+</button>
+<!-- Potensi -->
+<button class="sb-btn" data-href="#potensi" data-tip="Potensi">
+<svg fill="none" height="18" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="18"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+</button>
+<!-- Galeri -->
+<button class="sb-btn" data-href="#galeri" data-tip="Galeri">
+<svg fill="none" height="18" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="18"><rect height="18" rx="2" width="18" x="3" y="3"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
+</button>
+<!-- Peta -->
+<button class="sb-btn" data-href="#peta" data-tip="Peta">
+<svg fill="none" height="18" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="18"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"></polygon><line x1="8" x2="8" y1="2" y2="18"></line><line x1="16" x2="16" y1="6" y2="22"></line></svg>
+</button>
+<!-- Profil Desa — dropdown -->
+<button class="sb-btn sb-has-drop" data-drop="drop-profil" data-tip="Profil Desa">
+<svg fill="none" height="18" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="18"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+<span class="sb-dot"></span>
+</button>
+</nav>
+<!-- Bottom: kontak + info desa -->
+<div class="sb-bottom">
+<div class="sb-divider"></div>
+<button class="sb-btn" data-href="#kontak" data-tip="Kontak">
+<svg fill="none" height="18" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="18"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+</button>
+<!-- Info desa — dropdown -->
+<button class="sb-btn sb-has-drop sb-info-btn" data-drop="drop-info" data-tip="Info Desa">
+<svg fill="none" height="18" viewbox="0 0 34 34" width="18">
+<circle cx="17" cy="17" fill="rgba(90,158,106,0.25)" r="16" stroke="#5A9E6A" stroke-width="1.5"></circle>
+<path d="M17 6 L19.5 11.5 L25.5 11.5 L20.5 15.5 L22 21 L17 18 L12 21 L13.5 15.5 L8.5 11.5 L14.5 11.5 Z" fill="#5A9E6A"></path>
+<circle cx="17" cy="15" fill="#E0A848" r="2.5"></circle>
+</svg>
+</button>
+</div>
+</aside>
+
+<!-- ═══ DROPDOWN CARDS ═══ -->
+
+  <!-- Layanan dropdown -->
+  <div class="sb-dropdown" id="drop-layanan">
+    <div class="sbd-head">
+      <span class="sbd-title">Layanan Cepat</span>
+      <span class="sbd-sub">Akses layanan desa</span>
+    </div>
+    <div class="sbd-list">
+      <a href="#layanan" class="sbd-item">
+        <div class="sbd-ico" style="--ic:#E0A848;--ib:rgba(224,168,72,0.12)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--ic)" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><line x1="9" y1="15" x2="15" y2="15"/></svg></div>
+        <div><span class="sbd-iname">Surat Online</span><span class="sbd-idesc">Pengajuan surat keterangan</span></div>
+      </a>
+      <a href="#statistik" class="sbd-item">
+        <div class="sbd-ico" style="--ic:#1A7888;--ib:rgba(26,120,136,0.12)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--ic)" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></div>
+        <div><span class="sbd-iname">Statistik Desa</span><span class="sbd-idesc">Data kependudukan</span></div>
+      </a>
+      <a href="#kontak" class="sbd-item">
+        <div class="sbd-ico" style="--ic:#50C8B8;--ib:rgba(80,200,184,0.12)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--ic)" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+        <div><span class="sbd-iname">Aspirasi</span><span class="sbd-idesc">Sampaikan pendapat</span></div>
+      </a>
+      <a href="#potensi" class="sbd-item">
+        <div class="sbd-ico" style="--ic:#D48060;--ib:rgba(212,128,96,0.12)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--ic)" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg></div>
+        <div><span class="sbd-iname">Lapak Desa</span><span class="sbd-idesc">Produk lokal UMKM</span></div>
+      </a>
+      <a href="#kontak" class="sbd-item sbd-cta">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+        Layanan Online →
+      </a>
+    </div>
+  </div>
+  <!-- Profil Desa dropdown -->
+  <div class="sb-dropdown" id="drop-profil">
+    <div class="sbd-head">
+      <span class="sbd-title">Profil Desa</span>
+      <span class="sbd-sub">Tentang Desa Lambai</span>
+    </div>
+    <div class="sbd-list">
+      <a href="tentang_desa.html" class="sbd-item">
+        <div class="sbd-ico" style="--ic:#5A9E6A;--ib:rgba(90,158,106,0.12)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--ic)" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></div>
+        <div><span class="sbd-iname">Tentang Desa</span><span class="sbd-idesc">Sejarah, Visi Misi, & Pemerintahan</span></div>
+      </a>
+      <a href="struktur_pemerintahan.html" class="sbd-item">
+        <div class="sbd-ico" style="--ic:#E0A848;--ib:rgba(224,168,72,0.12)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--ic)" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg></div>
+        <div><span class="sbd-iname">Perangkat Desa</span><span class="sbd-idesc">Struktur pemerintahan</span></div>
+      </a>
+      <a href="potensi_desa.html" class="sbd-item">
+        <div class="sbd-ico" style="--ic:#1A7888;--ib:rgba(26,120,136,0.12)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--ic)" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+        <div><span class="sbd-iname">Potensi Desa</span><span class="sbd-idesc">Ekonomi & wisata</span></div>
+      </a>
+      <a href="peta_desa.html" class="sbd-item">
+        <div class="sbd-ico" style="--ic:#A89878;--ib:rgba(168,152,120,0.12)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--ic)" stroke-width="2"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/></svg></div>
+        <div><span class="sbd-iname">Peta Desa</span><span class="sbd-idesc">Wilayah & lokasi</span></div>
+      </a>
+    </div>
+  </div>
+  <!-- Info Desa dropdown -->
+  <div class="sb-dropdown" id="drop-info">
+    <div class="sbd-info-card">
+      <div class="sbd-logo-row">
+        <svg width="36" height="36" viewBox="0 0 34 34" fill="none"><circle cx="17" cy="17" r="17" fill="rgba(90,158,106,0.18)"/><circle cx="17" cy="17" r="17" stroke="#5A9E6A" stroke-width="1" fill="none"/><path d="M17 5 L20.5 12.5 L28.5 12.5 L22.5 17.5 L24.5 25 L17 21 L9.5 25 L11.5 17.5 L5.5 12.5 L13.5 12.5 Z" fill="#5A9E6A" opacity="0.9"/><circle cx="17" cy="17" r="3.5" fill="#E0A848"/></svg>
+        <div>
+          <div class="sbd-vname">Desa Lambai</div>
+          <div class="sbd-vtype">Pemerintah Desa Resmi</div>
+        </div>
+      </div>
+      <div class="sbd-vdesc">Kecamatan Lambai · Kab. Kolaka Utara · Sulawesi Tenggara</div>
+    </div>
+    <div class="sbd-stats-row">
+      <div class="sbd-stat"><span class="sbd-sn">3.247</span><span class="sbd-sl">Jiwa</span></div>
+      <div class="sbd-stat"><span class="sbd-sn">896</span><span class="sbd-sl">KK</span></div>
+      <div class="sbd-stat"><span class="sbd-sn">4</span><span class="sbd-sl">Dusun</span></div>
+    </div>
+    <div class="sbd-links">
+      <a href="tel:040521234" class="sbd-link"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>(0405) 21 1234</a>
+      <a href="mailto:desalambai@kolakautarakab.go.id" class="sbd-link"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>Email Desa</a>
+      <span class="sbd-link sbd-version">v1.0 · 2024</span>
+    </div>
+  </div>
+<!-- CATATAN -->
+<!-- Droptdown di atas akan membuat tampilan seperti yang ada di index.html, artinya kita sedang menduplikat tampilan khusus yang memang perlu di tampilkan di halaman selain index. -->
+
+
+
+<!-- Tooltip -->
+  <div class="sb-tooltip" id="sbTooltip"></div>
+  <!-- Overlay to close dropdowns -->
+  <div class="sb-overlay" id="sbOverlay"></div>
+  <!-- Mobile toggle button -->
+  <button class="mob-toggle" id="mobToggle" aria-label="Menu">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+  </button>
+  <main class="page-wrapper">
+
+    <!-- ═══ HERO ═══ -->
+    <section class="td-hero">
+      <div class="td-hero-bg"></div>
+      <div class="td-hero-grain"></div>
+      <div class="container">
+
+        <div class="td-breadcrumb">
+          <a href="index.html">Beranda</a>
+          <span>›</span>
+          <span>Tentang Desa</span>
+        </div>
+
+        <div class="td-hero-kicker">Profil Resmi</div>
+        <h1>Desa <em>Lambai</em></h1>
+        <p class="td-hero-desc">
+          Desa yang kaya budaya, subur lahannya, dan kokoh tradisinya — terletak di jantung Kecamatan Lambai, Kabupaten Kolaka Utara, Sulawesi Tenggara.
+        </p>
+
+        <div class="td-hero-meta">
+          <div class="td-meta-item"><div class="td-meta-dot"></div>Kec. Lambai, Kab. Kolaka Utara</div>
+          <div class="td-meta-item"><div class="td-meta-dot" style="background:var(--teal)"></div>Sulawesi Tenggara</div>
+          <div class="td-meta-item"><div class="td-meta-dot" style="background:var(--gold)"></div>Berdiri sejak 1952</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ INFO CARDS ═══ -->
+    <section class="td-sec">
+      <div class="container">
+        <div class="td-info-row">
+          <div class="td-info-card td-fi">
+            <div class="td-info-ico">📍</div>
+            <div>
+              <div class="td-info-label">Lokasi</div>
+              <div class="td-info-value">Kec. Lambai</div>
+            </div>
+          </div>
+          <div class="td-info-card td-fi">
+            <div class="td-info-ico">🗺️</div>
+            <div>
+              <div class="td-info-label">Luas Wilayah</div>
+              <div class="td-info-value"><span class="td-counter" data-target="1247">0</span> Ha</div>
+            </div>
+          </div>
+          <div class="td-info-card td-fi">
+            <div class="td-info-ico">👥</div>
+            <div>
+              <div class="td-info-label">Total Penduduk</div>
+              <div class="td-info-value"><span class="td-counter" data-target="3247">0</span> Jiwa</div>
+            </div>
+          </div>
+          <div class="td-info-card td-fi">
+            <div class="td-info-ico">🏘️</div>
+            <div>
+              <div class="td-info-label">Jumlah Dusun</div>
+              <div class="td-info-value">4 Dusun</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ═══ TAB NAVIGASI ═══ -->
+        <div class="td-tabs td-fi">
+          <button class="td-tab active" data-tab="sejarah">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            Sejarah
+          </button>
+          <button class="td-tab" data-tab="visi">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            Visi & Misi
+          </button>
+          <button class="td-tab" data-tab="pemerintahan">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            Pemerintahan
+          </button>
+        </div>
+
+        <!-- ═══ PANEL: SEJARAH ═══ -->
+        <div class="td-panel active" id="panel-sejarah">
+          <div class="td-timeline">
+
+            <div class="td-tl-item">
+              <div class="td-tl-dot"></div>
+              <div class="td-tl-year">1952</div>
+              <div class="td-tl-title">Pembentukan Desa Lambai</div>
+              <div class="td-tl-body">
+                Desa Lambai resmi berdiri sebagai satuan administrasi pemerintahan di bawah Kecamatan Lambai. Dipimpin oleh Kepala Desa pertama, Bapak La Ode Sumardin, desa ini terbentuk dari pemukiman warga yang telah mendiami kawasan aliran Sungai Lambai sejak generasi sebelumnya.
+              </div>
+              <span class="td-tl-badge">Tonggak Sejarah</span>
+            </div>
+
+            <div class="td-tl-item">
+              <div class="td-tl-dot" style="border-color:var(--teal);box-shadow:0 0 10px rgba(26,120,136,0.4)"><div style="width:6px;height:6px;border-radius:50%;background:var(--teal-bright)"></div></div>
+              <div class="td-tl-year" style="color:var(--teal-bright)">1975</div>
+              <div class="td-tl-title">Pemekaran Wilayah Dusun</div>
+              <div class="td-tl-body">
+                Seiring pertumbuhan penduduk yang pesat, wilayah desa dimekarkan menjadi 4 dusun: Dusun Sejahtera, Dusun Makmur, Dusun Damai, dan Dusun Harapan. Pemekaran ini mempermudah tata kelola pemerintahan dan pelayanan kepada masyarakat.
+              </div>
+              <span class="td-tl-badge" style="background:var(--teal-glow);color:var(--teal-bright);border-color:rgba(26,120,136,0.3)">Pengembangan Wilayah</span>
+            </div>
+
+            <div class="td-tl-item">
+              <div class="td-tl-dot" style="border-color:var(--gold);box-shadow:0 0 10px rgba(224,168,72,0.4)"><div style="width:6px;height:6px;border-radius:50%;background:var(--gold)"></div></div>
+              <div class="td-tl-year" style="color:var(--gold)">1998</div>
+              <div class="td-tl-title">Era Reformasi & Otonomi Daerah</div>
+              <div class="td-tl-body">
+                Pasca reformasi, Desa Lambai mendapat kewenangan lebih luas dalam pengelolaan anggaran dan program pembangunan desa. Periode ini menjadi titik awal modernisasi infrastruktur dan pemberdayaan ekonomi masyarakat lokal.
+              </div>
+              <span class="td-tl-badge" style="background:var(--gold-glow);color:var(--gold);border-color:var(--gold-border)">Reformasi</span>
+            </div>
+
+            <div class="td-tl-item">
+              <div class="td-tl-dot"></div>
+              <div class="td-tl-year">2015</div>
+              <div class="td-tl-title">Dana Desa & Percepatan Pembangunan</div>
+              <div class="td-tl-body">
+                Implementasi UU Desa No. 6/2014 membawa Dana Desa yang mengakselerasi pembangunan. Jalan desa, drainase, posyandu, dan fasilitas umum dibangun bertahap. BUMDes Lambai Jaya didirikan untuk mengelola unit usaha desa secara profesional.
+              </div>
+              <span class="td-tl-badge">Dana Desa</span>
+            </div>
+
+            <div class="td-tl-item">
+              <div class="td-tl-dot" style="border-color:var(--gold);box-shadow:0 0 10px rgba(224,168,72,0.4)"><div style="width:6px;height:6px;border-radius:50%;background:var(--gold)"></div></div>
+              <div class="td-tl-year" style="color:var(--gold)">2024</div>
+              <div class="td-tl-title">Desa Digital & Kakao Organik</div>
+              <div class="td-tl-body">
+                Desa Lambai meraih pencapaian bersejarah: panen perdana kakao organik bersertifikat membuka peluang ekspor langsung ke pasar Eropa. Lapak digital UMKM diluncurkan, menjadikan Lambai salah satu desa pelopor ekonomi digital di Sulawesi Tenggara.
+              </div>
+              <span class="td-tl-badge" style="background:var(--gold-glow);color:var(--gold);border-color:var(--gold-border)">Milestone 2024</span>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- ═══ PANEL: VISI MISI ═══ -->
+        <div class="td-panel" id="panel-visi">
+          <div class="td-vm-grid">
+            <div class="td-vm-card td-vm-visi td-fi">
+              <div class="td-vm-label">Visi</div>
+              <p class="td-vm-text">
+                "Terwujudnya Desa Lambai yang Maju, Mandiri, dan Sejahtera Berbasis Sumber Daya Alam dan Kearifan Lokal"
+              </p>
+            </div>
+            <div class="td-vm-card td-vm-misi td-fi">
+              <div class="td-vm-label">Misi</div>
+              <div class="td-misi-list">
+                <div class="td-misi-item">
+                  <div class="td-misi-num">1</div>
+                  <div class="td-misi-text">Meningkatkan kualitas tata kelola pemerintahan yang transparan dan akuntabel.</div>
+                </div>
+                <div class="td-misi-item">
+                  <div class="td-misi-num">2</div>
+                  <div class="td-misi-text">Mengembangkan potensi pertanian, perkebunan, dan perikanan secara berkelanjutan.</div>
+                </div>
+                <div class="td-misi-item">
+                  <div class="td-misi-num">3</div>
+                  <div class="td-misi-text">Meningkatkan kualitas pendidikan, kesehatan, dan kesejahteraan seluruh warga.</div>
+                </div>
+                <div class="td-misi-item">
+                  <div class="td-misi-num">4</div>
+                  <div class="td-misi-text">Melestarikan budaya dan kearifan lokal sebagai identitas Desa Lambai.</div>
+                </div>
+                <div class="td-misi-item">
+                  <div class="td-misi-num">5</div>
+                  <div class="td-misi-text">Mendorong pemberdayaan ekonomi warga melalui UMKM dan BUMDes.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="td-sec-head">
+            <span class="td-sec-label">Nilai Desa</span>
+            <h2 class="td-sec-title">Nilai-Nilai yang Kami Junjung</h2>
+          </div>
+          <div class="td-values-grid">
+            <div class="td-val-card td-fi"><div class="td-val-icon">🤝</div><div class="td-val-name">Gotong Royong</div><div class="td-val-desc">Kebersamaan dalam setiap langkah pembangunan desa</div></div>
+            <div class="td-val-card td-fi"><div class="td-val-icon">⚖️</div><div class="td-val-name">Keadilan</div><div class="td-val-desc">Pemerataan manfaat pembangunan untuk seluruh warga</div></div>
+            <div class="td-val-card td-fi"><div class="td-val-icon">🔍</div><div class="td-val-name">Transparansi</div><div class="td-val-desc">Keterbukaan dalam pengelolaan anggaran dan program desa</div></div>
+            <div class="td-val-card td-fi"><div class="td-val-icon">🌿</div><div class="td-val-name">Keberlanjutan</div><div class="td-val-desc">Menjaga alam untuk generasi mendatang</div></div>
+            <div class="td-val-card td-fi"><div class="td-val-icon">📚</div><div class="td-val-name">Pendidikan</div><div class="td-val-desc">Investasi SDM sebagai fondasi kemajuan desa</div></div>
+            <div class="td-val-card td-fi"><div class="td-val-icon">🏛️</div><div class="td-val-name">Budaya Lokal</div><div class="td-val-desc">Merawat warisan leluhur sebagai kekayaan identitas</div></div>
+          </div>
+        </div>
+
+        <!-- ═══ PANEL: PEMERINTAHAN ═══ -->
+        <div class="td-panel" id="panel-pemerintahan">
+          <div class="td-gov-head td-fi">
+            <div class="td-sec-head" style="margin-bottom:0">
+              <span class="td-sec-label">Struktur</span>
+              <h2 class="td-sec-title">Perangkat Desa Lambai</h2>
+            </div>
+            <span class="td-period-badge">Periode 2022 – 2028</span>
+          </div>
+
+          <div class="td-officials-grid">
+            <div class="td-official-card td-oc-featured td-fi">
+              <div class="td-official-avatar">👨‍💼</div>
+              <div class="td-official-role">Kepala Desa</div>
+              <div class="td-official-name">Ahmad Sulaiman</div>
+              <div class="td-official-since">Menjabat sejak 2022</div>
+            </div>
+            <div class="td-official-card td-fi">
+              <div class="td-official-avatar">📋</div>
+              <div class="td-official-role">Sekretaris Desa</div>
+              <div class="td-official-name">Rahmat Hidayat</div>
+              <div class="td-official-since">Menjabat sejak 2020</div>
+            </div>
+            <div class="td-official-card td-fi">
+              <div class="td-official-avatar">💰</div>
+              <div class="td-official-role">Kaur Keuangan</div>
+              <div class="td-official-name">Siti Aminah</div>
+              <div class="td-official-since">Menjabat sejak 2022</div>
+            </div>
+            <div class="td-official-card td-fi">
+              <div class="td-official-avatar">📐</div>
+              <div class="td-official-role">Kaur Perencanaan</div>
+              <div class="td-official-name">Baharuddin</div>
+              <div class="td-official-since">Menjabat sejak 2022</div>
+            </div>
+            <div class="td-official-card td-fi">
+              <div class="td-official-avatar">🏗️</div>
+              <div class="td-official-role">Kasi Pembangunan</div>
+              <div class="td-official-name">La Ode Bakri</div>
+              <div class="td-official-since">Menjabat sejak 2019</div>
+            </div>
+            <div class="td-official-card td-fi">
+              <div class="td-official-avatar">🤲</div>
+              <div class="td-official-role">Kasi Kesejahteraan</div>
+              <div class="td-official-name">Nurhayati</div>
+              <div class="td-official-since">Menjabat sejak 2022</div>
+            </div>
+            <div class="td-official-card td-fi">
+              <div class="td-official-avatar">⚙️</div>
+              <div class="td-official-role">Kasi Pemerintahan</div>
+              <div class="td-official-name">Syarifuddin</div>
+              <div class="td-official-since">Menjabat sejak 2021</div>
+            </div>
+            <div class="td-official-card td-fi">
+              <div class="td-official-avatar">🌐</div>
+              <div class="td-official-role">Operator Desa</div>
+              <div class="td-official-name">Muh. Arif</div>
+              <div class="td-official-since">Menjabat sejak 2023</div>
+            </div>
+          </div>
+
+          <!-- Kadus -->
+          <div class="td-sec-head td-fi" style="margin-top:16px">
+            <span class="td-sec-label">Kepala Dusun</span>
+            <h2 class="td-sec-title">4 Kepala Dusun</h2>
+          </div>
+          <div class="td-officials-grid" style="grid-template-columns:repeat(auto-fill,minmax(180px,1fr))">
+            <div class="td-official-card td-fi">
+              <div class="td-official-avatar" style="background:rgba(90,158,106,0.1);border-color:rgba(90,158,106,0.25)">🏡</div>
+              <div class="td-official-role" style="color:var(--green-bright)">Dusun Sejahtera</div>
+              <div class="td-official-name">Ahmad Sulaiman</div>
+            </div>
+            <div class="td-official-card td-fi">
+              <div class="td-official-avatar" style="background:rgba(26,120,136,0.1);border-color:rgba(26,120,136,0.25)">🏡</div>
+              <div class="td-official-role" style="color:var(--teal-bright)">Dusun Makmur</div>
+              <div class="td-official-name">Rahmat Hidayat</div>
+            </div>
+            <div class="td-official-card td-fi">
+              <div class="td-official-avatar" style="background:rgba(224,168,72,0.1);border-color:rgba(224,168,72,0.25)">🏡</div>
+              <div class="td-official-role" style="color:var(--gold)">Dusun Damai</div>
+              <div class="td-official-name">Syarifuddin</div>
+            </div>
+            <div class="td-official-card td-fi">
+              <div class="td-official-avatar" style="background:rgba(212,128,96,0.1);border-color:rgba(212,128,96,0.25)">🏡</div>
+              <div class="td-official-role" style="color:#D48060">Dusun Harapan</div>
+              <div class="td-official-name">La Ode Bakri</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+<footer class="footer">
+    <div class="footer-top">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="f-brand">
+            <div class="f-logo-row">
+              <svg width="38" height="38" viewBox="0 0 34 34" fill="none"><circle cx="17" cy="17" r="17" fill="rgba(90,158,106,0.18)"/><circle cx="17" cy="17" r="17" stroke="#5A9E6A" stroke-width="1" fill="none"/><path d="M17 5 L20.5 12.5 L28.5 12.5 L22.5 17.5 L24.5 25 L17 21 L9.5 25 L11.5 17.5 L5.5 12.5 L13.5 12.5 Z" fill="#5A9E6A" opacity="0.9"/><circle cx="17" cy="17" r="3.5" fill="#E0A848"/></svg>
+              <div><span class="f-name">Desa Lambai</span><span class="f-subname">Kab. Kolaka Utara</span></div>
+            </div>
+            <p class="f-desc">Website resmi Pemerintah Desa Lambai, Kecamatan Lambai, Kabupaten Kolaka Utara, Provinsi Sulawesi Tenggara.</p>
+            <p class="f-motto">"Bersatu Membangun Desa Lambai yang Maju dan Sejahtera"</p>
+          </div>
+          <div class="f-col">
+            <h4>Navigasi</h4>
+            <ul><li><a href="#home">Beranda</a></li><li><a href="#berita">Berita & Pengumuman</a></li><li><a href="#statistik">Statistik Desa</a></li><li><a href="#potensi">Potensi Desa</a></li><li><a href="#galeri">Galeri</a></li><li><a href="#kontak">Kontak</a></li></ul>
+          </div>
+          <div class="f-col">
+            <h4>Layanan Online</h4>
+            <ul><li><a href="#">Surat Ket. Domisili</a></li><li><a href="#">Surat Ket. Usaha</a></li><li><a href="#">Surat Pengantar KTP</a></li><li><a href="#">Laporan Aspirasi</a></li><li><a href="#">Transparansi APBDes</a></li><li><a href="#">Data Kependudukan</a></li></ul>
+          </div>
+          <div class="f-col">
+            <h4>Kontak</h4>
+            <ul class="f-contact"><li><span>📍</span><span>Jl. Poros Lambai No. 01, Kec. Lambai, Kab. Kolaka Utara 93561</span></li><li><span>📞</span><span>(0405) 21 1234</span></li><li><span>✉️</span><span>desalambai@kolakautarakab.go.id</span></li><li><span>🕐</span><span>Senin–Jumat 08.00–16.00 WITA</span></li></ul>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bot">
+      <div class="container">
+        <div class="footer-bot-inner">
+          <p>© 2024 Pemerintah Desa Lambai. Hak Cipta Dilindungi.</p>
+          <p>Dibuat dengan ❤️ untuk kemajuan Desa Lambai</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Back to top -->
+  <button class="top-btn" id="topBtn" aria-label="Kembali ke atas">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="18 15 12 9 6 15"/></svg>
+  </button>
+
+  <!-- Scroll hint -->
+  <div class="scroll-hint" id="scrollHint">
+    <div class="sh-inner">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg>
+      <span>Gulir ke bawah</span>
+    </div>
+  </div>
+
+  <!-- Global JS (sidebar, toolbar, scroll, dll) -->
+  <script src="script.js"></script>
+  <!-- Page-specific JS -->
+   <script src="tentang_desa.js"></script>
+
+
+  <!-- Lenis smooth scroll + GSAP ScrollTrigger -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="scroll-animations.js"></script>
+</body>
+</html>
